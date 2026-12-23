@@ -1,6 +1,6 @@
 # How to Write an Issue File
 
-Every daily issue is one JSON file. The website reads the file, checks it, and turns it into pages.
+Every issue is one JSON file. The website reads the file, checks it, and turns it into pages.
 
 - **Where it goes:** the `content` folder.
 - **What it is called:** the issue date, such as `content/2027-01-05.json`.
@@ -28,7 +28,7 @@ python scripts/validate.py
 
 | `type` | When to use it | What it needs |
 | --- | --- | --- |
-| `"full"` | The normal daily issue | Every field in the next table, except those marked optional |
+| `"full"` | The normal issue | Every field in the next table, except those marked optional |
 | `"brief"` | No story merits full analysis, or verification failed | Only `date`, `type`, `headline`, `global_brief`, and `sources` |
 
 A brief may also have a `primary_topic` and `secondary_topics`. It cannot have any other field.
@@ -47,7 +47,7 @@ A brief may also have a `primary_topic` and `secondary_topics`. It cannot have a
 | `key_judgment` | The main conclusion, in one to three sentences |
 | `global_brief` | Exactly five [news items](#news-items) |
 | `news_facts` | One or more [news items](#news-items) about the lead story |
-| `analysis` | A list of [paragraphs](#paragraphs). The target is 700-900 words in total. |
+| `analysis` | A list of [paragraphs](#paragraphs). The target is 1,200-1,600 words in total, with three to five [subheadings](#subheadings). |
 | `data_table` | *Optional.* A [table made from raw data](#data-table) |
 | `counterargument` | The strongest case against the analysis: `text` and `source_ids` |
 | `scenarios` | Two to five [scenarios](#scenarios) |
@@ -130,6 +130,21 @@ Used in `analysis` and in the `paragraphs` of each response.
 | `"fact"` | Something a source states or a document orders | At least one |
 | `"assessment"` | A judgment based on the facts | Cite the facts it rests on, or write `[]` |
 | `"speculation"` | A reasoned guess about what may happen | Cite the facts it rests on, or write `[]` |
+
+### Subheadings
+
+Any paragraph in `analysis` can also have a `heading`. Readers see it as a subheading above that paragraph.
+
+```json
+{
+  "heading": "What the Decree Changes",
+  "kind": "fact",
+  "text": "Decree 114 raises the charge on grain ships by half on January 1.",
+  "source_ids": ["s1"]
+}
+```
+
+Start the analysis without a `heading`, so that readers meet the main argument first. Under 60 characters reads best. The paragraphs of a response cannot have a `heading`.
 
 ## Data table
 
@@ -274,6 +289,7 @@ Add one entry for each correction, and fix the issue file in the same pull reque
 - A website blocked the link check (codes 401, 403, and 429), took too long, or had another technical problem. Many news sites do this. Open the link yourself.
 - A link leads to the outlet's home page instead of an article.
 - The analysis, a response, or the editor's note is outside its target length.
+- The analysis has fewer than three or more than five subheadings, or a subheading is long.
 - A direct quote has 15 words or more, or the text contains HTML or Markdown codes.
 - A source is dated after the issue.
 - A published issue was changed, but no correction was logged.

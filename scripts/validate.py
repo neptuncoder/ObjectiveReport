@@ -517,9 +517,16 @@ def length_reminders(issue: dict) -> list[str]:
     found = []
     if issue.get("type") != "full":
         return found
-    words = count_words(*(p.get("text") for _, p in dict_items(issue.get("analysis"))))
-    if not 700 <= words <= 900:
-        found.append(f"The lead analysis has {words} words. The target is 700-900.")
+    analysis = [paragraph for _, paragraph in dict_items(issue.get("analysis"))]
+    words = count_words(*(paragraph.get("text") for paragraph in analysis))
+    if not 1200 <= words <= 1600:
+        found.append(f"The lead analysis has {words:,} words. The target is 1,200-1,600.")
+    headings = [paragraph["heading"] for paragraph in analysis if isinstance(paragraph.get("heading"), str)]
+    if not 3 <= len(headings) <= 5:
+        found.append(f"The lead analysis has {plural(len(headings), 'subheading')}. The target is 3 to 5.")
+    for heading in headings:
+        if len(heading) > 60:
+            found.append(f"The subheading {show(heading)} has {len(heading)} characters. Under 60 reads better.")
     for number, response in dict_items(issue.get("responses")):
         words = count_words(*(p.get("text") for _, p in dict_items(response.get("paragraphs"))))
         if not 200 <= words <= 250:

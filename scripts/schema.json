@@ -39,7 +39,7 @@
         "analysis": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/paragraph" }
+          "items": { "$ref": "#/$defs/analysis_paragraph" }
         },
         "data_table": { "$ref": "#/$defs/data_table" },
         "counterargument": {
@@ -225,6 +225,18 @@
       "maxItems": 5,
       "items": { "$ref": "#/$defs/news_item" }
     },
+    "analysis_paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text", "source_ids"],
+      "properties": {
+        "heading": { "$ref": "#/$defs/text" },
+        "kind": { "enum": ["fact", "assessment", "speculation"] },
+        "text": { "$ref": "#/$defs/text" },
+        "source_ids": { "$ref": "#/$defs/source_ids" }
+      }
+    },
+
     "paragraph": {
       "type": "object",
       "additionalProperties": false,

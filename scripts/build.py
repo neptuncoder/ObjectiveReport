@@ -240,6 +240,7 @@ def prepare_issue(raw: dict, *, sample: bool, models: dict, topics: dict,
 
     def paragraphs(items: list[dict]) -> list[dict]:
         return [{
+            "heading": item.get("heading"),  # only the lead analysis has subheadings
             "text": item["text"], "label": item["kind"].capitalize(),
             "firmness": FIRMNESS[item["kind"]], "cites": cite(item),
         } for item in items]

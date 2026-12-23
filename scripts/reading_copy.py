@@ -53,6 +53,8 @@ class _Copy:
 
     def argument(self, paragraphs: list[dict]) -> None:
         for item in paragraphs:
+            if "heading" in item:
+                self.lines += [f"#### {as_written(item['heading'])}", ""]
             self.paragraph(f"**{item['kind'].capitalize()}:** ", as_written(item["text"]), self.cites(item))
 
     def table(self, table: dict) -> None:

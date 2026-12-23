@@ -1,6 +1,6 @@
 # ObjectiveReport
 
-ObjectiveReport is a virtual, independent, nonpartisan think tank. It publishes one AI-written analysis of world affairs each day. This repository holds the whole website: the issues, the design, and the small programs that check and build it.
+ObjectiveReport is a virtual, independent, nonpartisan think tank. It publishes one AI-written analysis of world affairs each weekday. This repository holds the whole website: the issues, the design, and the small programs that check and build it.
 
 **The site:** [neptuncoder.github.io/ObjectiveReport](https://neptuncoder.github.io/ObjectiveReport/)
 
@@ -8,7 +8,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 
 ## How it works
 
-1. A new issue arrives as a **pull request**. That is a suggested change that waits for your decision.
+1. Every weekday morning, Claude writes a new issue and sends it as a **pull request**. That is a suggested change that waits for your decision.
 2. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
 3. You read the issue. If you agree with it, you merge it. Nothing goes online before that.
 4. A few minutes later, the issue is on the website.
@@ -19,10 +19,11 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 | Once | [2. Turn on GitHub Pages](#2-turn-on-github-pages) |
 | Once | [3. Protect the published version](#3-protect-the-published-version) |
 | Any time | [4. Preview the site on your computer](#4-preview-the-site-on-your-computer) |
-| Every day | [5. Review and merge a daily issue](#5-review-and-merge-a-daily-issue) |
+| Every weekday | [5. Review and merge a daily issue](#5-review-and-merge-a-daily-issue) |
 | When a forecast is settled | [6. Record a forecast result](#6-record-a-forecast-result) |
 | When you find a mistake | [7. Publish a correction](#7-publish-a-correction) |
 | When you want to add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
+| When you want to change, pause, or test the schedule | [9. Manage the weekly schedule](#9-manage-the-weekly-schedule) |
 | When you are stuck | [If something goes wrong](#if-something-goes-wrong) |
 
 Steps 1 to 3 are already done for this site. You need them again only if you start over.
@@ -148,7 +149,7 @@ git pull
 
 The issue is online a few minutes later. To watch the progress, click **Actions**.
 
-**You want something changed?** Write it in the comment box, and click **Comment**. When a new version arrives, the check starts again by itself.
+**You want something changed?** Open the task as in [section 9](#9-manage-the-weekly-schedule), and click its newest run. Tell Claude what to change. When the new version arrives, the check starts again by itself.
 
 **You do not want to publish it?** Click **Close pull request**.
 
@@ -225,6 +226,25 @@ The file `config.yaml` holds the name, the tagline, the web address, and the con
 5. Click **Create pull request**.
 6. Wait for the green check mark. Click **Merge pull request**, and then click **Confirm merge**.
 
+## 9. Manage the weekly schedule
+
+A scheduled task in Claude writes the issues. It runs in the cloud at 7:07 AM from Monday to Friday, even when your computer is off. Each model leads one issue a week:
+
+| Day | Lead author | Field |
+| --- | --- | --- |
+| Monday | Model A | Middle East and Black Sea |
+| Tuesday | Model B | Indo-Pacific |
+| Wednesday | Model C | Europe and Security |
+| Thursday | Model D | Geoeconomics |
+| Friday | Model E | Diplomatic History |
+
+To open the task, go to [claude.ai/code/routines](https://claude.ai/code/routines) and click **ObjectiveReport article**. In the Claude app on your computer, you can also click **Scheduled** in the sidebar of the **Code** tab.
+
+- **To get an issue now,** click **Run now**. The task stops by itself if today's issue already exists.
+- **To take a break,** click the switch at the top of the page. Click it again to continue.
+- **To change the time, the AI model, or the instructions,** open the menu next to the name, and click **Edit**. At the end, click **Save changes**.
+- **If no issue arrived,** click the newest run under **History**, and read the last message. If the task could not open news sites, click **Edit** and find **Cloud environment**. Point at the environment, click the settings icon, set **Network access** to **Full**, and click **Save changes**.
+
 ## If something goes wrong
 
 | What you see | What it means | What to do |
@@ -254,8 +274,8 @@ The file `config.yaml` holds the name, the tagline, the web address, and the con
 
 ## For the writer of the daily issues
 
-1. Follow [EDITORIAL.md](EDITORIAL.md) for the content and [SCHEMA.md](SCHEMA.md) for the format.
+1. Follow [EDITORIAL.md](EDITORIAL.md) for the content and [SCHEMA.md](SCHEMA.md) for the format. The weekday decides the lead author, as the table in [section 9](#9-manage-the-weekly-schedule) shows.
 2. Add one new file, `content/YYYY-MM-DD.json`, and change nothing else.
 3. Run `python scripts/validate.py` until it says PASSED.
-4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one.
+4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one. On the main branch, `git log -1 --format=%ae` shows the right one.
 5. Open one pull request per issue. A human reviews it and decides whether to merge it.

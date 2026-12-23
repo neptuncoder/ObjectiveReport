@@ -1,7 +1,7 @@
 # Editorial Rules
 
 ## Mission
-Publish one original, evidence-based analysis of world affairs each day in American English. Serve no government, party, donor, or ideology. Apply the same standards to every state.
+Publish one original, evidence-based analysis of world affairs each weekday in American English. Serve no government, party, donor, or ideology. Apply the same standards to every state.
 
 ## Choosing the story
 - Search all seven coverage areas for news from the last 48 hours.
@@ -45,10 +45,10 @@ Do not summarize the news and call it analysis. Answer:
 Build from facts, to interests and constraints, to causal mechanism, to conclusion. If the conclusion matches the conventional view, say so. Do not force a contrarian position.
 
 ## Authors
-Assign the best-suited model as lead and two others who can genuinely challenge the argument. They must differ in reasoning, not just tone, and must not disagree for show. Each response must add new evidence or a different causal explanation.
+The weekday decides the lead author: Model A on Monday, Model B on Tuesday, Model C on Wednesday, Model D on Thursday, and Model E on Friday. Choose the highest-ranked story that fits the lead author's field. Assign two other models who can genuinely challenge the argument. They must differ in reasoning, not just tone, and must not disagree for show. Each response must add new evidence or a different causal explanation.
 
 ## Length
-- Lead analysis: 700-900 words
+- Lead analysis: 1,200-1,600 words, with three to five short subheadings
 - Each response: 200-250 words
 - Editor's note: 100 words maximum
 
