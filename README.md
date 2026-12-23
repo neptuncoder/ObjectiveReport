@@ -34,7 +34,7 @@ A repository is a project folder on GitHub. It remembers every earlier version o
 **On GitHub**
 
 1. Sign in at [github.com](https://github.com). If you do not have an account yet, create one. It is free.
-2. Open [github.com/settings/emails](https://github.com/settings/emails) and turn on **Keep my email addresses private**. Do not skip this step. Without it, GitHub writes your real email address into the changes that you suggest or merge, and anyone can find it there. GitHub now shows you an address that ends in `@users.noreply.github.com`. You will need it in step 11.
+2. Open [github.com/settings/emails](https://github.com/settings/emails) and turn on **Keep my email addresses private**. A second switch, **Block command line pushes that expose my email**, turns on with it. Leave both on. Without them, GitHub writes your real email address into the changes that you suggest or merge, and anyone can find it there. The same page shows an address that ends in `@users.noreply.github.com`. You will need it in step 11.
 3. In the upper-right corner of any page, click **+**, and then click **New repository**.
 4. Under **Repository name**, type `ObjectiveReport`. It becomes part of the site's address.
 5. Next to **Choose visibility**, select **Public**. GitHub Pages is free for public repositories.
