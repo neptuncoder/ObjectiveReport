@@ -52,7 +52,8 @@
     {
       "text": "Velmora announced the canal.",
       "source_ids": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "verification": "CONFIRMED"
     },
@@ -68,7 +69,9 @@
     {
       "kind": "fact",
       "text": "The law sets a budget.",
-      "source_ids": []
+      "source_ids": [
+        "s3"
+      ]
     },
     {
       "kind": "assessment",
@@ -121,7 +124,7 @@
     {
       "title": "Late",
       "description": "It opens late.",
-      "probability": 55,
+      "probability": 60,
       "indicators": [
         "Work stops."
       ]
@@ -143,7 +146,7 @@
   ],
   "responses": [
     {
-      "model": "Model A",
+      "model": "Model C",
       "challenged_claim": "The budget is too small.",
       "paragraphs": [
         {
@@ -189,7 +192,7 @@
       "outlet": "Ostmere Ledger",
       "title": "Report s2",
       "date": "2026-12-22",
-      "url": "https://neptuncoder.github.io/ObjectiveReport/no-such-page/",
+      "url": "https://example.com/?test-s2",
       "access": "full",
       "type": "news"
     },
@@ -198,7 +201,7 @@
       "outlet": "Parliament of Velmora",
       "title": "Report s3",
       "date": "2026-12-22",
-      "url": "https://www.velmora-courier.example/story",
+      "url": "https://example.com/?test-s3",
       "access": "full",
       "type": "primary"
     },
