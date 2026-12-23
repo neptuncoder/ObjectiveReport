@@ -32,7 +32,7 @@ Open these pages in every run, because they can change:
 1. [The editorial rules](https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/EDITORIAL.md)
 2. [The file format](https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/SCHEMA.md)
 3. [The five authors](https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/data/models.json), with the method and the blind spot of each one
-4. [A complete example](https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/content/samples/2026-12-21.json) about invented countries. Copy its structure, never its content. Leave out the line `"sample": true`.
+4. [A complete example](https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/content/samples/2026-12-21.json) about invented countries. Copy its structure, never its content. Leave out the line `"sample": true`, and write the forecast's `id` as `F-` and the date, such as `F-2027-01-05`.
 5. The last 14 files in the [content folder](https://github.com/neptuncoder/ObjectiveReport/tree/main/content), so that you do not repeat an argument
 
 ## 3. Choose the story
