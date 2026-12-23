@@ -5,7 +5,7 @@
 <channel>
 <title>{{ site.site_name|feed_title }}</title>
 <link>{{ absolute() }}</link>
-<description>{{ (site.tagline ~ ". AI models write every analysis. A person reviews each issue before it is published.")|feed_text }}</description>
+<description>{{ (site.tagline ~ ". AI models write every analysis. A person approves each issue before it is published.")|feed_text }}</description>
 <language>en-US</language>
 <atom:link href="{{ absolute('feed.xml') }}" rel="self" type="application/rss+xml"/>
 {% if issues %}

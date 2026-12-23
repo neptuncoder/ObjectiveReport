@@ -10,7 +10,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 
 1. Every weekday morning, Claude Duet writes a new issue and sends it as a **pull request**. That is a suggested change that waits for your decision.
 2. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
-3. You read the issue. If you agree with it, you merge it. Nothing goes online before that.
+3. When you want the issue online, tell Claude Duet to publish it. Nothing goes online before that.
 4. A few minutes later, the issue is on the website.
 
 | When | What to do |
@@ -19,7 +19,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 | Once | [2. Turn on GitHub Pages](#2-turn-on-github-pages) |
 | Once | [3. Protect the published version](#3-protect-the-published-version) |
 | Any time | [4. Preview the site on your computer](#4-preview-the-site-on-your-computer) |
-| Every weekday | [5. Review and merge a daily issue](#5-review-and-merge-a-daily-issue) |
+| Every weekday | [5. Publish a daily issue](#5-publish-a-daily-issue) |
 | When a forecast is settled | [6. Record a forecast result](#6-record-a-forecast-result) |
 | When you find a mistake | [7. Publish a correction](#7-publish-a-correction) |
 | When you want to add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
@@ -135,7 +135,13 @@ To copy the newest issues from GitHub to your computer first, use this one:
 git pull
 ```
 
-## 5. Review and merge a daily issue
+## 5. Publish a daily issue
+
+After each run, Claude Duet sends you the headline, a short summary, and a link. The issue waits until you approve it.
+
+**The easy way:** write "Publish it." to Claude Duet in that chat. It merges the pull request for you and sends you the link to the new page.
+
+**By hand:**
 
 1. In your repository, click **Pull requests**, and then click the new issue.
 2. Look at who sent it. Anyone can send a pull request to a public repository, but only you can merge it. Issues from Claude Duet carry your own user name, because it uses your sign-in.
@@ -259,10 +265,10 @@ Friday: Model E, Diplomatic History
 My limits:
 - Do all the work in your own task. Do not start a Claude Code session or a Cowork task.
 - Use your browser for GitHub. Show me a sign-in card when you need me.
-- You may open one pull request in each run without asking me. Never merge it, and change nothing else on GitHub.
+- You may open one pull request in each run without asking me. Never merge it before I tell you in this chat to publish it. Change nothing else on GitHub.
 - Never invent a source, date, quote, or number. If you cannot open web pages, publish nothing and tell me.
 
-After each run, send me the headline and the link to the pull request.
+After each run, send me the headline, a short summary, and the link to the pull request. Then wait for my decision.
 ```
 
 - **To get an issue now,** write "Do today's ObjectiveReport run now." The run stops by itself if today's issue already exists.
@@ -306,4 +312,4 @@ Claude Duet follows [DUET.md](DUET.md), which covers every step. These rules app
 2. Add one new file, `content/YYYY-MM-DD.json`, and change nothing else.
 3. Run `python scripts/validate.py` until it says PASSED.
 4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one. On the main branch, `git log -1 --format=%ae` shows the right one.
-5. Open one pull request per issue. A human reviews it and decides whether to merge it.
+5. Open one pull request per issue. It waits there until the publisher approves it.

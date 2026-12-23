@@ -85,3 +85,18 @@ def test_claude_duet_finds_every_page_and_name():
     assert [page for page in pages if not (ROOT / page).is_file()] == []
     check = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"))["jobs"]["check"]["name"]
     assert f"**{check}**" in DUET and "Never merge" in DUET and "Never merge" in README
+
+
+def test_an_issue_goes_online_only_after_the_publisher_approves_it():
+    duet, readme = ((ROOT / name).read_text(encoding="utf-8") for name in ("DUET.md", "README.md"))
+    assert "Never merge a pull request on your own." in duet
+    assert "Do this only after the publisher tells you in your chat to publish the issue." in duet
+    assert "Never merge it before I tell you in this chat to publish it." in readme
+    workflows = "".join(file.read_text(encoding="utf-8") for file in (ROOT / ".github/workflows").glob("*.yml"))
+    assert "contents: write" not in workflows and "/merge" not in workflows  # GitHub never merges by itself
+
+
+def test_no_text_claims_that_a_person_checks_every_issue():
+    places = [place for place in (ROOT / "templates").rglob("*") if place.is_file()] + [ROOT / "README.md", ROOT / "DUET.md"]
+    claims = "A person reviews|A human reviews|Human [Rr]eview"
+    assert [place.name for place in places if re.search(claims, place.read_text(encoding="utf-8"))] == []
