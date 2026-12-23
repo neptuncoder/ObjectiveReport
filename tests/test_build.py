@@ -173,6 +173,12 @@ def test_an_article_has_every_part_in_order(sites):
     assert "Moderate confidence" in page.one("section", cls="judgment").text
 
 
+def test_a_subheading_stands_right_above_its_paragraph(sites):
+    page = sites["live"].page("issues/2027-01-04/")
+    assert [heading.text for heading in page.all("h3", cls="subhead")] == ["Why the Budget Matters"]
+    assert "Why the Budget Matters Assessment The budget is too small." in " ".join(page.text.split())
+
+
 def test_a_brief_has_only_the_brief_parts(sites):
     page = sites["live"].page("issues/2027-01-09/")
     assert [heading.text for heading in page.all("h2")] == ["Global Brief", "Sources"]
@@ -289,7 +295,7 @@ def test_hostile_text_changes_only_the_words(sites):
 def test_hostile_text_is_shown_as_plain_words(sites):
     page = sites["hostile"].page("issues/2027-01-04/")
     shown = build.print_style(HOSTILE)
-    for place in (page.one("h1"), page.one("title"), page.by_id("source-1"), page.one("div", cls="forecast-card"), page.one("table")):
+    for place in (page.one("h1"), page.one("h3", cls="subhead"), page.one("title"), page.by_id("source-1"), page.one("div", cls="forecast-card"), page.one("table")):
         assert shown in place.text
     assert "{{ 7*7 }}" in page.text and "&lt;b&gt;" in page.text
 

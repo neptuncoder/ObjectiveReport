@@ -430,16 +430,26 @@ def test_correction_must_point_to_an_issue(project, full):
     assert "there is no such issue" in errors(project.check())
 
 
+def test_only_the_lead_analysis_can_have_subheadings(project, full):
+    full["responses"][0]["paragraphs"][0]["heading"] = "Not here"
+    full["analysis"][1]["heading"] = ""
+    project.add(full)
+    text = errors(project.check())
+    assert 'unknown field, "heading"' in text and 'Analysis paragraph 2, "heading"' in text
+
+
 # --- Warnings ---------------------------------------------------------------
 
 def test_length_and_style_are_warnings_only(project, full):
     full["analysis"][1]["text"] = "This has <b>codes</b> and a quote: \"" + "word " * 15 + "\" in it."
+    full["analysis"][1]["heading"] = "A subheading that goes on and on until nobody wants to read it"
     full["editor_note"] = "word " * 101
     project.add(full)
     report = project.check()
     assert report.errors == []
     text = warnings(report)
-    for expected in ("The target is 700-900", "The target is 200-250", "The maximum is 100",
+    for expected in ("The target is 1,200-1,600", "has 1 subheading. The target is 3 to 5", "Under 60 reads better",
+                     "The target is 200-250", "The maximum is 100",
                      "HTML or Markdown codes", "A direct quote has 15 words"):
         assert expected in text
 

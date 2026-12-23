@@ -72,11 +72,28 @@
       "source_ids": []
     },
     {
+      "kind": "assessment",
+      "text": "The motive decides what others should do. If the fee is a weapon, Ostmere needs allies and pressure. If it is a budget measure, Ostmere needs patience and trains. A government that misreads the motive will spend the winter on the wrong response.",
+      "source_ids": []
+    },
+    {
+      "heading": "What the Decree Changes",
       "kind": "fact",
       "text": "What is new is the price, not the quarrel. Decree 114 raises the charge on grain ships by half on January 1. The two governments have argued about the canal since before the Selm Canal Convention was signed in 1994, and the decree relies on an article of that convention that Velmora has used in earlier disputes. Nothing in the text closes the canal, limits the number of ships, or names Ostmere.",
       "source_ids": ["s1", "s8"]
     },
     {
+      "kind": "fact",
+      "text": "The canal is the only deep-water route in the basin, so a change in its price is felt in every country that uses it. The convention lets Velmora set its own charges, on one condition. The same rules must apply to the ships of every country. A government that sees a breach can take its case to the Basin Council, as Ostmere now plans to do.",
+      "source_ids": ["s3", "s8", "s9"]
+    },
+    {
+      "kind": "assessment",
+      "text": "Ostmere's case rests on the exemption for ships under 2,000 tons. Its government says that this line was drawn around Velmora's own fleet, so that only foreign ships will pay. The council will have to decide whether a rule that sounds equal also works equally. That will take time, and Velmora can collect the fee while it waits.",
+      "source_ids": ["s1", "s3"]
+    },
+    {
+      "heading": "A Fee Timed to the Budget",
       "kind": "fact",
       "text": "The timing matches the budget. By the end of November, Velmora's deficit was already 60 million crowns above the target for the full year. The same finance ministry report lists a debt payment of 28 million crowns that is due on March 31.",
       "source_ids": ["s5"]
@@ -88,8 +105,24 @@
     },
     {
       "kind": "assessment",
+      "text": "The other choices were worse. Spending cuts in the last weeks of a year save little, because most of the money is already gone. A tax increase would need a vote. New borrowing would add to the payments that the ministry is already struggling to meet. A charge on foreign grain avoids all three problems for one winter, and one winter is what the ministry needs.",
+      "source_ids": ["s5"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The strongest alternative explanation is that the fee is meant to hurt. Ostmere's leaders say so, and the exemption for small ships does favor Velmora's own fleet. But a government that wanted to apply pressure would keep a threat in reserve. It could raise the fee in steps, or link it to a demand. This decree does neither. It sets one price and asks for payment every month, which is what a treasury wants and not what a negotiator wants.",
+      "source_ids": ["s1", "s3"]
+    },
+    {
+      "heading": "Why the Gain Ends by Summer",
+      "kind": "assessment",
       "text": "The trouble starts in spring. The fee rises by half, so Velmora earns more only while it keeps at least two-thirds of the traffic. If a third of the grain leaves, the gain is gone. In 2025, 18.2 million tons of grain used the canal. Corvessa's railway has opened night slots that could carry about 6.5 million tons a year, which is 36 percent of that total. If Ostmere filled every slot, Velmora would collect about 70 million crowns a year. Under the old fee it collected about 73 million.",
       "source_ids": ["s1", "s7", "s9"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The margin is narrow, and our forecast depends on it. The gain is gone once about 6.1 million tons have left, and the railway could carry 6.5 million. The night slots must therefore be more than 90 percent full. That is a hard test for a new service. It is still a realistic one, because a few large shippers can fill whole trains, and they have the most to save.",
+      "source_ids": ["s7", "s9"]
     },
     {
       "kind": "assessment",
@@ -97,6 +130,12 @@
       "source_ids": ["s2", "s9"]
     },
     {
+      "kind": "assessment",
+      "text": "Price will decide how fast the grain moves. A ship usually carries grain for less than a train does, so few shippers needed the railway while the canal was cheap. The new fee closes part of that gap on the day it takes effect. The railway does not have to beat the old price of the canal. It only has to come close to the new one.",
+      "source_ids": ["s4", "s9"]
+    },
+    {
+      "heading": "What the Ship Counts Show",
       "kind": "fact",
       "text": "One detail in the raw data does not fit the public story. Grain traffic began to fall before the decree was published. The daily average peaked at 29.0 ships in October. In the first 18 days of December it was 21.7, a drop of about a quarter.",
       "source_ids": ["s6"]
@@ -108,13 +147,19 @@
     },
     {
       "kind": "assessment",
-      "text": "The strongest alternative explanation is that the fee is meant to hurt. Ostmere's leaders say so, and the exemption for small ships does favor Velmora's own fleet. But a government that wanted to apply pressure would keep a threat in reserve. It could raise the fee in steps, or link it to a demand. This decree does neither. It sets one price and asks for payment every month, which is what a treasury wants and not what a negotiator wants.",
-      "source_ids": ["s1", "s3"]
+      "text": "Two cautions apply. The counts show ships and not tons, so fewer but fuller ships could explain part of the drop. And 18 days are a short period, in which one storm can move the average. The counts for January will be a better test, because they will show who still uses the canal at the new price.",
+      "source_ids": ["s6"]
     },
     {
+      "heading": "What to Expect Next",
       "kind": "speculation",
       "text": "For the next three months, expect loud words and steady payments. From March, watch the trains rather than the speeches. If the night slots fill, the finance ministry will see the loss in its April accounts and look for a quiet way out, such as a wider exemption. If the slots stay empty, the fee could outlast the year.",
       "source_ids": []
+    },
+    {
+      "kind": "speculation",
+      "text": "Three dates matter most. By mid-February, bookings for the March night slots will show whether shippers mean what they ask. On March 31, the debt payment falls due, and the most urgent reason for the fee goes with it. In May, the finance ministry will publish its accounts for April. If the slots are full and the April income is below January's, the case for the fee will be gone.",
+      "source_ids": ["s5"]
     },
     {
       "kind": "assessment",
@@ -122,7 +167,6 @@
       "source_ids": ["s4"]
     }
   ],
-
   "data_table": {
     "title": "Grain ships using the Selm Canal, daily average, 2026",
     "columns": ["Month", "Grain ships per day", "Change from the month before"],

@@ -56,6 +56,8 @@
       <h2 id="analysis">Analysis</h2>
       <div class="part-text">
         {% for paragraph in issue.analysis %}
+        {% if paragraph.heading %}<h3 class="subhead">{{ paragraph.heading|typo }}</h3>{% endif %}
+
         {{ ui.claim(paragraph) }}
         {% endfor %}
       </div>

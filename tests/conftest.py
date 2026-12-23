@@ -62,7 +62,7 @@ def full_issue(day: str = "2027-01-05") -> dict:
         ],
         "analysis": [
             {"kind": "fact", "text": "The law sets a budget.", "source_ids": ["s3"]},
-            {"kind": "assessment", "text": "The budget is too small.", "source_ids": ["s3"]},
+            {"heading": "Why the Budget Matters", "kind": "assessment", "text": "The budget is too small.", "source_ids": ["s3"]},
             {"kind": "speculation", "text": "It may double.", "source_ids": []},
         ],
         "data_table": {
@@ -166,7 +166,7 @@ class Project:
 # --- Finished sites, built once and only looked at by the tests ---------------
 
 HOSTILE = "\"'><script>alert(1)</script><img src=x onerror=alert(1)></p></title><!-- {{ 7*7 }} {% raw %} &lt;b&gt; &amp;"
-FREE_TEXT = {"headline", "key_judgment", "text", "title", "columns", "rows", "calculation", "label_column",
+FREE_TEXT = {"heading", "headline", "key_judgment", "text", "title", "columns", "rows", "calculation", "label_column",
              "value_column", "description", "indicators", "actor", "action", "challenged_claim", "editor_note",
              "statement", "outlet", "explanation", "what_was_wrong", "what_changed"}
 
