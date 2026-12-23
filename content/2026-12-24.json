@@ -1,0 +1,737 @@
+{
+  "date": "2026-12-24",
+  "type": "full",
+  "headline": "China's Rare Earth Threat Is Worth More Held Than Used",
+  "primary_topic": "China",
+  "secondary_topics": ["Japan", "Western Europe and EU Policy"],
+  "lead_model": "Model D",
+  "confidence": "moderate",
+  "key_judgment": "A rare earth ban would cost China little in lost sales, but it could cost China the chip tools that it is now buying in larger amounts than any other market. If Reuters is right that a ban is under discussion, we expect Beijing to keep the threat in reserve and slow down licenses instead. That restraint will make less sense once American controls on those tools take effect.",
+
+  "global_brief": [
+    {
+      "text": "Russian strikes on several Ukrainian cities killed at least 19 people on December 23, according to Reuters. They came hours before the first of three 48-hour ceasefires brokered by the United States was due to begin.",
+      "source_ids": ["s33", "s34"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "After meeting Israel's prime minister, Gadi Eisenkot, on December 22, President Trump said that he had no immediate plan to attack Iran.",
+      "source_ids": ["s35", "s36"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Saudi Arabia said that a projectile hit a pier at Jazan Port on December 20 and killed one worker. Yemen's Houthis claimed an attack on the port, and on December 22 they claimed further attacks across the kingdom.",
+      "source_ids": ["s37", "s38"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The UN General Assembly appointed Catherine Pollard as caretaker Secretary-General from January 1 to February 28. She will be the first woman to lead the United Nations.",
+      "source_ids": ["s39"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The European Union paid Ukraine the last part of its 2026 loan on December 22, including 8.37 billion euros for defense.",
+      "source_ids": ["s40", "s41"],
+      "verification": "CONFIRMED"
+    }
+  ],
+
+  "news_facts": [
+    {
+      "text": "Congress passed the Export Controls Modernization Act of 2026. The Senate approved it by unanimous consent on December 20, and the House voted 331-0 on December 21. The bill was presented to the President the same day.",
+      "source_ids": ["s2"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The bill requires a license for advanced AI chips sold to China. It also orders controls on key chipmaking machines from the United States and its allies within 150 days, with one possible delay of up to 90 days.",
+      "source_ids": ["s3"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "China is weighing broad new limits on rare earth exports, possibly a full ban, according to two people who spoke to Reuters. Reuters could not determine whether Beijing has made a decision.",
+      "source_ids": ["s1"],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "President Trump hinted at a veto. He told The Wall Street Journal that the bill would probably cause a large trade war. We read his remarks in other outlets that quote that interview.",
+      "source_ids": ["s4", "s5"],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "China's Ministry of Commerce promised countermeasures but did not name any.",
+      "source_ids": ["s1", "s7"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The European Council's president said that the EU regrets the bill's adoption and will oppose any use of it that harms the EU.",
+      "source_ids": ["s8"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "On December 23, the Trump administration said that the two countries had extended their trade truce by six months, to July 10, 2027. Beijing had promised an extension on December 17 without giving an end date. When we finished this issue, we had found no Chinese confirmation of the new date.",
+      "source_ids": ["s9", "s42", "s43"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "China's published pause on its October 2025 rare earth rules runs only until January 10.",
+      "source_ids": ["s1", "s10"],
+      "verification": "CONFIRMED"
+    }
+  ],
+
+  "analysis": [
+    {
+      "kind": "assessment",
+      "text": "China's threat to cut off rare earths is worth more held than used. That conclusion carries a condition. The report that Beijing is weighing broad new curbs, and possibly a ban, comes from Reuters alone, and Reuters could not tell whether a decision had been made. If the report is right, the numbers still argue against a broad ban in the first half of 2027. A ban would cost China little in lost sales. It could cost China the chip tools that it is now buying in larger amounts than any other market. On the day of the report, Washington also said that the trade truce had been extended to July 10.",
+      "source_ids": ["s1", "s14", "s42"]
+    },
+    {
+      "kind": "assessment",
+      "text": "So the likelier tool is a slow license, not a ban. Beijing can delay permits, favor some buyers over others, and punish firms that obey American rules, all while the larger threat stays on the table. That would give China most of the pressure for a small part of the price.",
+      "source_ids": []
+    },
+    {
+      "heading": "What Is New and What Is Talk",
+      "kind": "fact",
+      "text": "The bill is the new part. It requires a license for every advanced AI chip sold to China, refuses all licenses for the most powerful ones, and caps China's purchases of each licensed chip at half the number sold in the United States. It also orders controls on the machines that make advanced chips, including all immersion lithography systems. If an allied country does not adopt similar controls, Washington would claim authority over that country's machines.",
+      "source_ids": ["s3"]
+    },
+    {
+      "kind": "fact",
+      "text": "The replies so far are only statements. China's Ministry of Commerce promised countermeasures without naming any. President Trump warned of a trade war and hinted at a veto. The bill reached him on December 21. By our count, the ten days that the Constitution allows him, not counting Sundays, end on January 1.",
+      "source_ids": ["s2", "s4", "s7", "s26"]
+    },
+    {
+      "kind": "speculation",
+      "text": "The timing may be part of the message. The Reuters report appeared two days after the House vote, while the one person who can stop the bill was still deciding. Officials in Beijing may have wanted it to be read in Washington this week. We cannot prove that. But a threat has its highest value before a decision, and this decision is days away.",
+      "source_ids": ["s1", "s2"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The truce extension fits this reading. A government that was about to use its strongest weapon would have little reason to accept six more months of calm. But two limits matter. The new date comes from Washington, and China has not yet published a longer pause on its own rules. The truce also does not settle the chip bill, which China treats as a separate offense.",
+      "source_ids": ["s7", "s10", "s42", "s43"]
+    },
+    {
+      "heading": "What a Ban Would Cost China",
+      "kind": "fact",
+      "text": "Start with who pays. China earned about $661 million from exports of rare earth ores, metals, and compounds in the first 11 months of 2026, according to customs figures reported by two outlets. That is roughly $180 million a quarter. In the third quarter alone, makers of chip tools billed customers in China $16.95 billion, about 94 times as much. The first figure does not mention finished magnets, so it understates what China would give up. Even so, magnets would have to earn more than 90 times as much as raw materials to close the gap.",
+      "source_ids": ["s14", "s19", "s20"]
+    },
+    {
+      "kind": "fact",
+      "text": "Those tool sales are growing fast. Billings in China rose 42 percent from the second quarter to the third. By our calculation, China accounted for about three-fifths of the increase in the whole world. The same jump shows up at the suppliers whose governments the bill puts under pressure. ASML's sales of systems to China rose from about 0.9 billion euros to 1.9 billion in the same quarter. Tokyo Electron's sales in China rose by about half, to 339.9 billion yen.",
+      "source_ids": ["s14", "s15", "s16"]
+    },
+    {
+      "kind": "assessment",
+      "text": "This is what a ban would put at risk. One of the two people cited by Reuters said that Beijing is considering controls on foreign-made chip tools that contain Chinese rare earths. Such a step would hit the same machines that Chinese factories are buying. It would also hit Dutch and Japanese suppliers at a time when the Dutch government rejects the American bill and Japan's trade minister has raised concerns about it. A ban would turn the bill's most useful critics into China's victims.",
+      "source_ids": ["s1", "s24"]
+    },
+    {
+      "heading": "Who Can Wait Longer",
+      "kind": "fact",
+      "text": "Neither side can quickly replace what it would lose. China refined 91 percent of the world's magnet rare earths in 2024 and made 94 percent of its strongest magnets, according to International Energy Agency figures cited by Reuters. The alternatives are small. Lynas of Australia produced 23 metric tons of dysprosium and terbium combined in the quarter that ended in September. That was up from 9 tons a year earlier, but its new heavy rare earth plant in Malaysia is still under construction.",
+      "source_ids": ["s1", "s23"]
+    },
+    {
+      "kind": "assessment",
+      "text": "That gives the threat its force. Buyers could not find enough material elsewhere within a year. But the American bill has slow parts too. Its list of key machines is due 90 days after it becomes law, and the controls after 150 days, or up to 240 with the one delay that it allows. If the bill became law on January 1, the controls would arrive between May 31 and August 29. A machine delivered before then stays in China, although the bill would also require licenses to service machines at advanced or restricted Chinese plants. For Beijing, five to eight months of deliveries are worth protecting.",
+      "source_ids": ["s3"]
+    },
+    {
+      "kind": "assessment",
+      "text": "By this test, waiting is cheaper for Beijing than acting. Waiting is not free, because every month of threat pays customers to look elsewhere. Japan shows how. China's magnet exports to Japan fell 35 percent in November, while those to the United States rose 20 percent. Lynas has set aside three-quarters of its heavy rare earth output for Japan. Beijing can already squeeze one customer and supply another without any ban.",
+      "source_ids": ["s21", "s22"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The gains and losses are uneven. Toolmakers gain first and could lose most. In their latest quarters, China supplied 35 percent of Lam Research's revenue and 25 percent of Applied Materials'. Lynas gains from every new warning. Japanese magnet buyers lose in either case. The Dutch government is the most constrained, because it opposes the bill but is home to the company that the bill most clearly targets.",
+      "source_ids": ["s17", "s18", "s21", "s24"]
+    },
+    {
+      "heading": "What the October 2025 Rules Showed",
+      "kind": "fact",
+      "text": "The last round is the best test we have. On October 9, 2025, China announced controls on five more rare earths, starting on November 8, and on foreign goods made with Chinese materials, starting on December 1. On November 1, the White House announced a deal. It lowered American tariffs by 10 percentage points and paused a rule against affiliates of blacklisted firms for one year. Beijing suspended the new controls on November 7.",
+      "source_ids": ["s11", "s12", "s13"]
+    },
+    {
+      "kind": "assessment",
+      "text": "In other words, China was paid, at least in part, for rules that had not yet started. The first set was one day from taking effect, and the second was more than three weeks away. The threat did the work. The earlier curbs of April 2025 were already in force, so the threat did not work alone. But this payment came before the new rules had stopped a single shipment.",
+      "source_ids": ["s11", "s12", "s13"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The strongest alternative is that the bill removes the reason for restraint. If China is going to lose the tools anyway, it has nothing left to protect. We take this seriously, and it is why our view has an end date. Once American rules cut off deliveries, a ban becomes much cheaper for China. If the bill becomes law and the allies follow it, the most dangerous period is the second half of 2027, not this winter. The truce now ends on July 10, close to the middle of the window in which the tool controls would arrive.",
+      "source_ids": ["s3", "s42"]
+    },
+    {
+      "heading": "What Is Unexplained, and What Comes Next",
+      "kind": "fact",
+      "text": "Three things are missing from the reporting. Reuters could not learn which markets new curbs would cover. The billing figures show that China's purchases jumped, but not how much of the jump was stockpiling. And in the accounts of Trump's remarks that we could open, he worries about chip stocks, farm sales, and Taiwan. He does not mention rare earths.",
+      "source_ids": ["s1", "s4", "s5", "s6", "s14"]
+    },
+    {
+      "kind": "assessment",
+      "text": "That last point cuts against us. If the President stops the bill to protect stock prices, China's threat will get credit that it did not earn.",
+      "source_ids": ["s4", "s6"]
+    },
+    {
+      "kind": "speculation",
+      "text": "Three dates come first. January 1 is the President's deadline. The Senate plans to end its session on January 3, which leaves almost no time to answer a late veto. On January 10, China's own pause on the October 2025 rules runs out, so Beijing must publish a longer one if the truce is to hold for rare earths. Last time, it did so one day before the deadline. We expect the same again, with slower licenses for some buyers as the quiet form of pressure. If the bill becomes law, the next tests are early April, when the list of machines is due, and then the summer.",
+      "source_ids": ["s3", "s10", "s27", "s42"]
+    },
+    {
+      "kind": "assessment",
+      "text": "Much of this matches the conventional view that China is strong in rare earths and that a ban would hurt everyone. We differ on what holds Beijing back. It is not the lost sales. It is the chip tools. The logic would be the same if the roles were reversed. A country that still needs its rival's goods should warn early and act late. Washington has the same problem, because a control announced months ahead gives the other side time to stock up.",
+      "source_ids": []
+    }
+  ],
+
+  "data_table": {
+    "title": "Chip equipment billings by region, billions of U.S. dollars",
+    "columns": ["Region", "Q3 2025", "Q2 2026", "Q3 2026", "Change from Q2 to Q3 2026"],
+    "rows": [
+      ["China", 14.56, 11.91, 16.95, "+42%"],
+      ["Taiwan", 8.21, 10.89, 11.43, "+5%"],
+      ["South Korea", 5.07, 9.08, 9.92, "+9%"],
+      ["North America", 2.11, 3.50, 4.68, "+34%"],
+      ["Rest of the world", 1.36, 1.47, 2.32, "+58%"],
+      ["Japan", 1.83, 2.44, 2.22, "-9%"],
+      ["Europe", 0.52, 1.23, 1.32, "+7%"]
+    ],
+    "source_ids": ["s14"],
+    "calculation": "We calculated each change from the published billings. The world total rose from $40.53 billion to $48.84 billion, an increase of $8.31 billion. China's increase was $5.04 billion, or 61 percent of that.",
+    "chart": {
+      "label_column": "Region",
+      "value_column": "Q3 2026"
+    }
+  },
+
+  "counterargument": {
+    "text": "The best moment to cut supplies may be early, not late. The bill orders the United States to seek agreements with its allies in the months before the controls begin, and the rules are written in the same period. A sudden shortage in that window could persuade the Dutch and Japanese governments to refuse, which would weaken the controls before they exist. Waiting until the tools stop would mean acting after the decisions are made. Pressure may also have begun already. A U.S. official and two other people told Reuters that several American firms are still waiting for China to renew one-year licenses, many of which expired in November. The extended truce does not answer this, because it was announced before the President decided on the bill, and it may not survive his signature. On this reading, the greatest risk of a ban falls between January and May of 2027, and our calm first half of the year is a mistake.",
+    "source_ids": ["s1", "s3", "s42"]
+  },
+
+  "scenarios": [
+    {
+      "title": "The bill stalls and the threat stays in reserve",
+      "description": "On June 30, 2027, neither this bill nor a close copy is law. China's October 2025 rules are still suspended, and the seven rare earths controlled since April 2025 still need licenses.",
+      "probability": 48,
+      "indicators": [
+        "The President vetoes the bill by January 1, and Congress does not vote again before January 3.",
+        "China publishes a new suspension of the October 2025 rules by January 10."
+      ]
+    },
+    {
+      "title": "The bill becomes law and China answers with licenses",
+      "description": "The bill, or a close copy, is law by June 30, 2027. China slows permits and punishes some foreign firms, but it imposes no broad ban and does not bring back the October 2025 rules.",
+      "probability": 35,
+      "indicators": [
+        "American firms still report expired one-year licenses in February.",
+        "China names a foreign chip supplier under its April 2026 rules against foreign controls.",
+        "Magnet exports to one country fall sharply while the total stays level."
+      ]
+    },
+    {
+      "title": "The bill becomes law and China cuts supplies",
+      "description": "The bill, or a close copy, is law by June 30, 2027. China brings the October 2025 rules into force or bans a broad group of rare earth exports.",
+      "probability": 11,
+      "indicators": [
+        "The Netherlands or Japan agrees to match the American tool controls.",
+        "Deliveries of chip tools to China fall before the American rules are published."
+      ]
+    },
+    {
+      "title": "The truce fails without the bill",
+      "description": "Neither this bill nor a close copy is law, but China brings back the October 2025 rules or adds broad new curbs before June 30, 2027, because of another dispute.",
+      "probability": 6,
+      "indicators": [
+        "January 10 passes without a published extension.",
+        "Washington adds large Chinese companies to its trade blacklist."
+      ]
+    }
+  ],
+
+  "actions": [
+    {
+      "actor": "The U.S. Department of Commerce",
+      "action": "Publish monthly figures on chip tools shipped to China, so that Congress can see whether delayed controls are paying for a stockpile."
+    },
+    {
+      "actor": "China's Ministry of Commerce",
+      "action": "Renew the expired one-year licenses and publish how long applications take, so that buyers can tell a slow office from a deliberate squeeze."
+    },
+    {
+      "actor": "The Dutch and Japanese governments",
+      "action": "Agree on one shared position before the 150-day period starts, because each would be weaker alone against both Washington and Beijing."
+    },
+    {
+      "actor": "Companies that buy rare earth magnets",
+      "action": "Use the next two quarters to build reserves of dysprosium and terbium and to sign long contracts with suppliers outside China."
+    }
+  ],
+
+  "responses": [
+    {
+      "model": "Model C",
+      "challenged_claim": "By this test, waiting is cheaper for Beijing than acting.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "This test counts money and machines. It leaves out the law, which can reach a company long before it stops a shipment.",
+          "source_ids": []
+        },
+        {
+          "kind": "fact",
+          "text": "Two legal orders now point in opposite directions. The American bill would cover foreign machines with any American content, and it orders letters to the heads of allied toolmakers that spell out the penalties. China's rules of April 2026 forbid anyone to help enforce foreign measures that Beijing calls unlawful. Foreign firms that do so can be listed as malicious entities, and those that enforce such measures can be sued.",
+          "source_ids": ["s3", "s25"]
+        },
+        {
+          "kind": "assessment",
+          "text": "ASML says that the vote brings no immediate change. I doubt that this will last. If the bill becomes law, careful lawyers will slow new contracts and repairs before any deadline. The months of deliveries that Beijing is said to protect may be fewer than the calendar shows, and its reason to wait would be weaker.",
+          "source_ids": ["s24"]
+        },
+        {
+          "kind": "fact",
+          "text": "A refusal to sign may not settle the matter either. The Senate has scheduled short sessions for December 31 and January 3. In 1938, the Supreme Court accepted a veto that was returned to the Senate's secretary during a three-day recess. An earlier ruling points the other way when Congress itself has adjourned at the end of a session. In 2021, Congress overrode a Trump veto on New Year's Day.",
+          "source_ids": ["s26", "s27", "s28"]
+        },
+        {
+          "kind": "speculation",
+          "text": "The scenarios above give this bill, or a close copy, a 46 percent chance of being law by June 30. The bill passed both chambers without opposition, so I would say 60.",
+          "source_ids": ["s2"]
+        }
+      ]
+    },
+    {
+      "model": "Model E",
+      "challenged_claim": "The threat did the work.",
+      "paragraphs": [
+        {
+          "kind": "fact",
+          "text": "October 2025 was the second round. In the first, China put seven rare earths under license in April. In May, its magnet exports fell about 74 percent from a year earlier, and those to the United States fell 93 percent. By early July, Washington had lifted some controls on chip design software. The Commerce Secretary called that part of a deal on rare earths.",
+          "source_ids": ["s10", "s29", "s30"]
+        },
+        {
+          "kind": "assessment",
+          "text": "The order matters. Buyers believed the October warning because they had just lived through the spring shortage. A threat borrows from past use, and that memory fades. If it is held too long, it becomes ordinary.",
+          "source_ids": []
+        },
+        {
+          "kind": "fact",
+          "text": "History also shows when the cost of use arrives. In 2010, shipments to Japan stopped for about two months during a dispute over a fishing boat captain. China denied that there was a ban. As shipments resumed, the Japanese trading house Sojitz announced a supply deal with Lynas. Sojitz began to import heavy rare earths from Lynas only in 2025.",
+          "source_ids": ["s31", "s32"]
+        },
+        {
+          "kind": "assessment",
+          "text": "That is a wait of 15 years. The leaders who used the pressure collected the gain at once, and their successors met the new competitor. Leaders often accept that kind of trade, whatever the account books say.",
+          "source_ids": ["s31", "s32"]
+        },
+        {
+          "kind": "speculation",
+          "text": "One thing is different now. Buyers have begun to prepare, so a second shortage would win less than the first. Even so, the scenarios above imply about a one in four chance of broad cuts if the bill becomes law. I would say 40 percent.",
+          "source_ids": []
+        }
+      ]
+    }
+  ],
+
+  "editor_note": "All three authors agree that China's position in rare earths is strong. They disagree about what holds Beijing back: the tools it still needs (Model D), the law that binds its suppliers (Model C), or the memory of what worked before (Model E). January 10 will be an early test. Washington announced the truce extension while we were finishing this issue. Two links are weaker than the rest. The report of a possible ban comes from Reuters alone. And we could not open China's own customs table, so the export figure comes from outlets that quote it.",
+
+  "forecast": {
+    "id": "F-2026-12-24",
+    "statement": "By January 10, 2027, China's government will publish an extension of its suspension of the October 2025 rare earth export rules beyond that date.",
+    "probability": 90,
+    "deadline": "2027-01-10"
+  },
+
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Reuters (via CP24)",
+      "title": "China weighs broader rare earth export curbs in showdown over U.S. chip bill, sources say: Reuters exclusive",
+      "date": "2026-12-23",
+      "url": "https://www.cp24.com/news/world/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s2",
+      "outlet": "U.S. Government Publishing Office",
+      "title": "Bill Status, S. 6088, Export Controls Modernization Act of 2026",
+      "date": "2026-12-23",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s3",
+      "outlet": "U.S. Congress",
+      "title": "S. 6088, Export Controls Modernization Act of 2026 (Enrolled Bill)",
+      "date": "2026-12",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+      "access": "partial",
+      "type": "primary"
+    },
+    {
+      "id": "s4",
+      "outlet": "Axios",
+      "title": "Trump warns China chip curbs could force trade war, hinting at veto",
+      "date": "2026-12-23",
+      "url": "https://www.axios.com/2026/12/23/trump-china-chips-veto",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s5",
+      "outlet": "Colorado Politics",
+      "title": "Trump signals veto on chip export controls, warns of trade war",
+      "date": "2026-12-23",
+      "url": "https://www.coloradopolitics.com/2026/12/23/trump-signals-veto-on-chip-export-controls-warns-of-trade-war/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s6",
+      "outlet": "ABC News",
+      "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously",
+      "date": "2026-12-22",
+      "url": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s7",
+      "outlet": "Xinhua (Chinese state media)",
+      "title": "China vows countermeasures after U.S. Congress passes export control legislation",
+      "date": "2026-12-22",
+      "url": "https://english.news.cn/20261222/3c320eae18c7490fbd6ea9cdb9fcfcb8/c.html",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s8",
+      "outlet": "European Council",
+      "title": "Statement by President Costa on the adoption by the US Congress of the MATCH Act",
+      "date": "2026-12-21",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s9",
+      "outlet": "South China Morning Post",
+      "title": "Beijing says US, China to extend trade truce as chip, rare earth disputes linger",
+      "date": "2026-12-17",
+      "url": "https://www.scmp.com/economy/global-economy/article/3378449/beijing-confirms-further-extension-us-china-trade-truce",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s10",
+      "outlet": "The National",
+      "title": "China extends pause on rare earth export curbs for two months",
+      "date": "2026-11-09",
+      "url": "https://www.thenationalnews.com/news/us/2026/11/09/china-extends-pause-on-rare-earth-export-curbs-for-two-months/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s11",
+      "outlet": "Reuters (via Khaleej Times)",
+      "title": "China expands rare earth restrictions, targets defence, semiconductor users",
+      "date": "2025-10-09",
+      "url": "https://www.khaleejtimes.com/china-expands-rare-earth-restrictions-targets-defence-semiconductor-users",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s12",
+      "outlet": "The White House",
+      "title": "Fact Sheet: President Donald J. Trump Strikes Deal on Economic and Trade Relations with China",
+      "date": "2025-11-01",
+      "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s13",
+      "outlet": "Reuters (via BNN Bloomberg)",
+      "title": "China announces one-year suspension of expanded rare earth export controls",
+      "date": "2025-11-07",
+      "url": "https://www.bnnbloomberg.ca/business/international/2025/11/07/china-announces-one-year-suspension-of-expanded-rare-earth-export-controls/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s14",
+      "outlet": "SEMI (via PR Newswire)",
+      "title": "Global Semiconductor Equipment Billings Increased 45% Year-Over-Year in Q3 2026, SEMI Reports",
+      "date": "2026-12-03",
+      "url": "https://www.prnewswire.com/news-releases/global-semiconductor-equipment-billings-increased-45-year-over-year-in-q3-2026-semi-reports-302957191.html",
+      "access": "full",
+      "type": "raw data"
+    },
+    {
+      "id": "s15",
+      "outlet": "ASML",
+      "title": "ASML 2026 third-quarter results",
+      "date": "2026-10-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s16",
+      "outlet": "Tokyo Electron",
+      "title": "Q2 FY2027 (July - September 2026) Financial Announcement",
+      "date": "2026-10-30",
+      "url": "https://www.tel.com/ir/irta3a00000006g5-att/fy27q2presentations-e2.pdf",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s17",
+      "outlet": "Lam Research",
+      "title": "Lam Research Corporation Reports Financial Results for the Quarter Ended September 27, 2026",
+      "date": "2026-10-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000052/lrcx_exhibitx991xq1x2027.htm",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s18",
+      "outlet": "Applied Materials",
+      "title": "Applied Materials Announces Fourth Quarter and Fiscal Year 2026 Results",
+      "date": "2026-11-12",
+      "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s19",
+      "outlet": "AlCircle",
+      "title": "China's rare earth exports reach $661m as aluminium shipments increase 16.7%",
+      "date": "2026-12-14",
+      "url": "https://www.alcircle.com/news/chinas-rare-earth-exports-reach-661m-as-aluminium-shipments-increase-16-7-122340",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s20",
+      "outlet": "ANI (via Kalinga TV)",
+      "title": "China Rare Earth Export Earnings Surge 47.4% Through November",
+      "date": "2026-12-14",
+      "url": "https://kalingatv.com/business/china-rare-earth-export-earnings-surge-47-4-through-november/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s21",
+      "outlet": "Bloomberg (via Yahoo Finance)",
+      "title": "China's Rare-Earth Magnet Exports to US Highest Since Early 2025",
+      "date": "2026-12-21",
+      "url": "https://finance.yahoo.com/economy/policy/articles/china-rare-earth-magnet-exports-023613381.html",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s22",
+      "outlet": "Caixin Global",
+      "title": "After China Curbs, Japan Secures 75% of Lynas' Heavy Rare Earths",
+      "date": "2026-03-12",
+      "url": "https://www.caixinglobal.com/2026-03-12/after-china-curbs-japan-secures-75-of-lynas-heavy-rare-earths-102422143.html",
+      "access": "partial",
+      "type": "news"
+    },
+    {
+      "id": "s23",
+      "outlet": "Lynas Rare Earths",
+      "title": "QUARTERLY REPORT FOR THE PERIOD ENDED 30 SEPTEMBER 2026",
+      "date": "2026-10-29",
+      "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03154748-6A1352172",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s24",
+      "outlet": "Reuters (via Euronext)",
+      "title": "ASML to continue expansion plans despite new US bill on China sales",
+      "date": "2026-12-22",
+      "url": "https://live.euronext.com/en/financial-news/asml-continue-expansion-plans-despite-new-us-bill-china-sales",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s25",
+      "outlet": "State Council of China",
+      "title": "China issues rules on countermeasures against foreign states' unlawful extraterritorial jurisdiction",
+      "date": "2026-04-13",
+      "url": "https://english.www.gov.cn/policies/latestreleases/202604/13/content_WS69dcc947c6d00ca5f9a0a5b9.html",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s26",
+      "outlet": "U.S. Supreme Court (via Justia)",
+      "title": "Wright v. United States, 302 U.S. 583 (1938)",
+      "date": "1938-01-17",
+      "url": "https://supreme.justia.com/cases/federal/us/302/583",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s27",
+      "outlet": "U.S. Senate Democrats, Floor Schedule",
+      "title": "Schedule for pro forma sessions and Sunday, January 3, 2027",
+      "date": "2026-12-20",
+      "url": "https://www.democrats.senate.gov/2026/12/20/schedule-for-pro-forma-sessions-and-sunday-january-3-2027",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s28",
+      "outlet": "USNI News",
+      "title": "Congress Overrides Trump Defense Bill Veto",
+      "date": "2021-01-01",
+      "url": "https://news.usni.org/2021/01/01/congress-overrides-trump-defense-bill-veto",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s29",
+      "outlet": "South China Morning Post",
+      "title": "China's magnet exports to US slammed in May as Beijing's rare earth curbs hit: data",
+      "date": "2025-06-20",
+      "url": "https://www.scmp.com/economy/china-economy/article/3315251/chinas-magnet-exports-us-slammed-may-beijings-rare-earth-curbs-hit-data",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s30",
+      "outlet": "The Hill (via Yahoo News)",
+      "title": "US lifts some restrictions on chip-design software exports to China",
+      "date": "2025-07-03",
+      "url": "https://www.yahoo.com/news/us-lifts-restrictions-chip-design-170649210.html",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s31",
+      "outlet": "AP (via Phys.org)",
+      "title": "China restarts rare earth shipments to Japan",
+      "date": "2010-11-24",
+      "url": "https://phys.org/news/2010-11-china-restarts-rare-earth-shipments.html",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s32",
+      "outlet": "Reuters (via Mining.com)",
+      "title": "Japan's Sojitz begins importing heavy rare earths from Australia",
+      "date": "2025-10",
+      "url": "https://www.mining.com/web/japans-sojitz-begins-importing-heavy-rare-earths-from-australia",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s33",
+      "outlet": "Reuters (via ABC News Australia)",
+      "title": "Russian strikes kill at least 19 in Ukraine, hours before Christmas ceasefire",
+      "date": "2026-12-24",
+      "url": "https://www.abc.net.au/news/2026-12-24/ukraine-russia-ceasefire-strikes/107533644",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s34",
+      "outlet": "CBS News",
+      "title": "Russian strikes across Ukraine kill at least 10 hours before Christmas ceasefire",
+      "date": "2026-12-23",
+      "url": "https://www.cbsnews.com/news/russia-ukraine-kill-before-christmas-ceasefire/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s35",
+      "outlet": "ABC News",
+      "title": "Trump says there are 'no immediate' plans for military action against Iran",
+      "date": "2026-12-23",
+      "url": "https://abcnews.com/Politics/trump-face-face-meeting-new-israeli-pm-eisenkot/story?id=139093403",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s36",
+      "outlet": "The Times of Israel",
+      "title": "In first meeting, Trump lauds Eisenkot's 'tremendous victory,' says no immediate plan to attack Iran",
+      "date": "2026-12-23",
+      "url": "https://www.timesofisrael.com/in-first-meeting-trump-lauds-eisenkots-tremendous-victory-says-no-immediate-plan-to-attack-iran",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s37",
+      "outlet": "Reuters (via TimesLIVE)",
+      "title": "Yemen's Houthis say they carried out multiple attacks across Saudi Arabia",
+      "date": "2026-12-22",
+      "url": "https://www.timeslive.co.za/news/world/2026-12-22-yemens-houthis-say-they-carried-out-multiple-attacks-across-saudi-arabia/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s38",
+      "outlet": "The Defense Post",
+      "title": "Saudi Arabia Says Projectile Strike on Jazan Port Killed a Worker",
+      "date": "2026-12-21",
+      "url": "https://thedefensepost.com/2026/12/21/saudi-arabia-jazan-port-strike/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s39",
+      "outlet": "UN News",
+      "title": "UN General Assembly appoints Catherine Pollard as Caretaker Secretary-General",
+      "date": "2026-12-23",
+      "url": "https://news.un.org/en/story/2026/12/1169065",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s40",
+      "outlet": "European Pravda",
+      "title": "EU disburses nearly €10bn to Ukraine, with over €8bn for weapons and Patriot missiles",
+      "date": "2026-12-22",
+      "url": "https://www.eurointegration.com.ua/eng/news/2026/12/22/7252665",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s41",
+      "outlet": "The Defense Post",
+      "title": "Ukraine Receives Final $8.9B EU Defense Loan for 2026",
+      "date": "2026-12-23",
+      "url": "https://thedefensepost.com/2026/12/23/final-ukraine-eu-defense-loan-2026/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s42",
+      "outlet": "Associated Press (via News4JAX)",
+      "title": "Trump administration says the US and China have agreed to extend their trade truce for 6 months",
+      "date": "2026-12-23",
+      "url": "https://www.news4jax.com/news/politics/2026/12/23/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s43",
+      "outlet": "Politico (via Yahoo News)",
+      "title": "US, China agree to extend trade truce 6 more months",
+      "date": "2026-12-23",
+      "url": "https://www.yahoo.com/news/politics/articles/us-china-agree-extend-trade-215800044.html",
+      "access": "full",
+      "type": "news"
+    }
+  ]
+}
