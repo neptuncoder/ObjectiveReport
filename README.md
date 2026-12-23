@@ -25,6 +25,8 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 | When you want to add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
 | When you are stuck | [If something goes wrong](#if-something-goes-wrong) |
 
+Steps 1 to 3 are already done for this site. You need them again only if you start over.
+
 ## 1. Create the repository
 
 A repository is a project folder on GitHub. It remembers every earlier version of every file.
@@ -32,10 +34,10 @@ A repository is a project folder on GitHub. It remembers every earlier version o
 **On GitHub**
 
 1. Sign in at [github.com](https://github.com). If you do not have an account yet, create one. It is free.
-2. Open [github.com/settings/emails](https://github.com/settings/emails) and turn on **Keep my email addresses private**. GitHub then shows you an address that ends in `@users.noreply.github.com`. You will need it in step 11.
+2. Open [github.com/settings/emails](https://github.com/settings/emails) and turn on **Keep my email addresses private**. A second switch, **Block command line pushes that expose my email**, turns on with it. Leave both on. Without them, GitHub writes your real email address into the changes that you suggest or merge, and anyone can find it there. The same page shows an address that ends in `@users.noreply.github.com`. You will need it in step 11.
 3. In the upper-right corner of any page, click **+**, and then click **New repository**.
 4. Under **Repository name**, type `ObjectiveReport`. It becomes part of the site's address.
-5. Choose **Public**. GitHub Pages is free for public repositories.
+5. Next to **Choose visibility**, select **Public**. GitHub Pages is free for public repositories.
 6. Leave everything else as it is. The repository must start empty, so do not add a README, a .gitignore file, or a license.
 7. Click **Create repository**.
 
@@ -64,12 +66,12 @@ The last line opens a window where you sign in to GitHub. When it is done, refre
 
 GitHub Pages is the free service that shows the site to the world.
 
-1. In your repository, click **Settings**.
+1. At the top of your repository, click **Settings**. In a small window, click **More** first.
 2. In the left sidebar, click **Pages**.
 3. Under "Build and deployment," open the **Source** menu and click **GitHub Actions**.
 4. At the top of the page, click **Actions**. In the left sidebar, click **Publish the site**.
 5. Click **Run workflow**, and then click the green **Run workflow** button.
-6. Wait a few minutes until the yellow circle becomes a green check mark.
+6. Wait about a minute until the yellow circle becomes a green check mark.
 
 Your site is now at [neptuncoder.github.io/ObjectiveReport](https://neptuncoder.github.io/ObjectiveReport/). It says "First issue coming soon" until you merge the first issue.
 
@@ -79,16 +81,16 @@ The very first run in the list may have a red cross. It started when you uploade
 
 This makes GitHub refuse every change that did not pass the check, even if you click too fast. Do it after your first pull request was checked, because GitHub offers a check only if it ran in the last seven days.
 
-1. In your repository, click **Settings**.
-2. In the left sidebar, click **Rules**, and then click **Rulesets**.
+1. At the top of your repository, click **Settings**. In a small window, click **More** first.
+2. In the left sidebar, click **Rulesets**, and then click the second **Rulesets** below it.
 3. Click **New ruleset**, and then click **New branch ruleset**.
-4. Under **Ruleset name**, type `Protect main`.
+4. Under **Ruleset Name**, type `Protect main`.
 5. Under **Enforcement status**, change **Disabled** to **Active**.
 6. Under "Target branches," click **Add target**, and then click **Include default branch**.
 7. In the list of rules, leave **Restrict deletions** and **Block force pushes** on, and turn on these two:
-   - **Require a pull request before merging**. Leave the number of required approvals at 0.
+   - **Require a pull request before merging**. Leave **Required approvals** at 0.
    - **Require status checks to pass**. Click **Add checks**, type `Rules and tests`, and select it.
-8. Click **Create**.
+8. At the bottom of the page, click **Create**.
 
 ## 4. Preview the site on your computer
 
@@ -136,7 +138,7 @@ git pull
 
 1. In your repository, click **Pull requests**, and then click the new issue.
 2. Look at who sent it. Anyone can send a pull request to a public repository, but only you can merge it.
-3. Scroll down to the check and wait until it is finished. That takes a few minutes.
+3. Scroll down to the check and wait until it is finished. That usually takes a minute or two.
    - **Green check mark:** go on with step 4.
    - **Red cross:** do not merge. See [If something goes wrong](#if-something-goes-wrong).
 4. At the top, click the **Checks** tab. In the left sidebar, click **Check the change**, and then scroll down. You see the warnings, if there are any, and a readable copy of the whole issue with links to its sources.
@@ -176,7 +178,7 @@ The check of every pull request reminds you which forecasts are due.
    - `outcome` is `"correct"`, `"incorrect"`, or `"unresolved"`. Use `"unresolved"` when the deadline has passed but nobody can tell what happened.
    - `source_url` is a link that shows what happened.
    - If the file already has a result, type a comma after its last `}`, and paste the new block below it.
-4. Click **Commit changes...**. Choose **Create a new branch for this commit and start a pull request**, and then click **Propose changes**.
+4. Click **Commit changes...**. Make sure that **Create a new branch for this commit and start a pull request** is selected, and then click **Propose changes**.
 5. Click **Create pull request**.
 6. Wait for the green check mark. Click **Merge pull request**, and then click **Confirm merge**.
 
@@ -188,7 +190,7 @@ A correction changes two files in one pull request: the issue and the public log
 
 1. In your repository, open the folder `content`, and then open the issue, such as `2027-01-05.json`.
 2. In the upper-right corner of the file, click the pencil, and fix the text. Do not touch the forecast. It is permanent.
-3. Click **Commit changes...**. Choose **Create a new branch for this commit and start a pull request**, and then click **Propose changes**.
+3. Click **Commit changes...**. Make sure that **Create a new branch for this commit and start a pull request** is selected, and then click **Propose changes**.
 4. Click **Create pull request**. Under the title, you see two names. The second one is your new branch, such as `neptuncoder-patch-1`. Click it.
 5. You now see your files with the fix. Open the folder `data`, and then open `corrections.json`.
 6. Click the pencil, and add the correction between the square brackets. With one correction, the whole file looks like this:
@@ -219,7 +221,7 @@ The file `config.yaml` holds the name, the tagline, the web address, and the con
 1. In your repository, open `config.yaml`.
 2. In the upper-right corner of the file, click the pencil.
 3. Change only the words between the quotation marks.
-4. Click **Commit changes...**. Choose **Create a new branch for this commit and start a pull request**, and then click **Propose changes**.
+4. Click **Commit changes...**. Make sure that **Create a new branch for this commit and start a pull request** is selected, and then click **Propose changes**.
 5. Click **Create pull request**.
 6. Wait for the green check mark. Click **Merge pull request**, and then click **Confirm merge**.
 
@@ -255,4 +257,5 @@ The file `config.yaml` holds the name, the tagline, the web address, and the con
 1. Follow [EDITORIAL.md](EDITORIAL.md) for the content and [SCHEMA.md](SCHEMA.md) for the format.
 2. Add one new file, `content/YYYY-MM-DD.json`, and change nothing else.
 3. Run `python scripts/validate.py` until it says PASSED.
-4. Open one pull request per issue. A human reviews it and decides whether to merge it.
+4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one.
+5. Open one pull request per issue. A human reviews it and decides whether to merge it.
