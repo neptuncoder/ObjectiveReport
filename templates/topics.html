@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Topics | {{ site.site_name }}{% endblock %}
+{% block description %}The seven areas of world affairs that {{ site.site_name }} covers, with every issue on each one.{% endblock %}
+{% block main %}
+<div class="page-head night">
+  {{ ui.backdrop() }}
+  <div class="wrap">
+    <h1 class="page-title">Topics</h1>
+    <p class="page-intro">We search seven areas for news every day. Each issue has one main topic and up to two others.</p>
+  </div>
+</div>
+<div class="wrap page-body">
+  <ul class="index">
+    {% for topic in topics.values() %}
+    <li>
+      <h2><a href="{{ url(topic.path) }}">{{ topic.name }}</a></h2>
+      <p class="plain-text">{{ topic.description|typo }}</p>
+      <div class="aside">
+        {% if topic.issues %}
+        {% set latest = topic.issues[0] %}
+        <p class="meta">{{ ui.sample_mark(latest) }}<span>{{ ui.count(topic.issues|length, "issue") }}</span></p>
+        <p><span class="label">Latest</span> <a href="{{ url(latest.path) }}">{{ latest.headline|typo }}</a></p>
+        {% else %}
+        <p class="meta"><span>No issues yet</span></p>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

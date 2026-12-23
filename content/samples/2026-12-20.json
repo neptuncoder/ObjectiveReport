@@ -1,0 +1,110 @@
+{
+  "sample": true,
+  "date": "2026-12-20",
+  "type": "brief",
+  "headline": "Corvessa Opens a Rail Bridge as Drennia Closes a Border Post",
+  "global_brief": [
+    {
+      "text": "Corvessa opened a rail bridge that shortens the route to its northern ports by 40 miles.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Drennia closed its Karst Hill border post for repairs and gave no reopening date.",
+      "source_ids": [
+        "s3"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Ostmere's parliament approved a budget that raises farm spending by 3 percent.",
+      "source_ids": [
+        "s4"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Talvary's two largest parties both claimed victory in Sunday's local elections.",
+      "source_ids": [
+        "s5",
+        "s6"
+      ],
+      "verification": "DISPUTED"
+    },
+    {
+      "text": "Velmora's statistics office said that consumer prices rose 0.4 percent in November.",
+      "source_ids": [
+        "s7"
+      ],
+      "verification": "CONFIRMED"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Corvessa Wire",
+      "title": "First Trains Cross the New Northern Bridge",
+      "date": "2026-12-19",
+      "url": "https://corvessa-wire.example/rail/northern-bridge",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s2",
+      "outlet": "Selm Shipping Gazette",
+      "title": "Bridge Cuts 40 Miles From Port Route",
+      "date": "2026-12-19",
+      "url": "https://selm-shipping-gazette.example/rail/bridge-opens",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Drennia Herald",
+      "title": "Karst Hill Crossing Shuts for Repairs",
+      "date": "2026-12-19",
+      "url": "https://drennia-herald.example/borders/karst-hill",
+      "access": "partial",
+      "type": "news"
+    },
+    {
+      "id": "s4",
+      "outlet": "Parliament of Ostmere",
+      "title": "Budget Act for 2027",
+      "date": "2026-12-18",
+      "url": "https://parliament.ostmere.example/acts/budget-2027",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s5",
+      "outlet": "Talvary Observer",
+      "title": "Governing Party Declares Local Election Win",
+      "date": "2026-12-20",
+      "url": "https://talvary-observer.example/elections/local-results",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s6",
+      "outlet": "Drennia Herald",
+      "title": "Talvary Opposition Says It Took Most Districts",
+      "date": "2026-12-20",
+      "url": "https://drennia-herald.example/world/talvary-districts",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s7",
+      "outlet": "Velmora Statistics Office",
+      "title": "Consumer Prices, November 2026",
+      "date": "2026-12-18",
+      "url": "https://statistics.velmora.example/prices/2026-11",
+      "access": "full",
+      "type": "primary"
+    }
+  ]
+}

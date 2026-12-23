@@ -1,0 +1,102 @@
+{
+  "sample": true,
+  "date": "2026-11-27",
+  "type": "brief",
+  "headline": "Storm Closes Two Drennian Ports; Corvessa Raises Its Grain Estimate",
+  "primary_topic": "Eastern Europe",
+  "global_brief": [
+    {
+      "text": "A storm closed two of Drennia's northern ports for a day.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Corvessa raised its estimate of this year's grain harvest by 1 percent.",
+      "source_ids": [
+        "s3"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Velmora's transport ministry is studying a change to canal charges, one outlet reported.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Talvary and Halvenia gave different figures for the flow of the Brannic River.",
+      "source_ids": [
+        "s4",
+        "s5"
+      ],
+      "verification": "DISPUTED"
+    },
+    {
+      "text": "Ostmere's central bank kept its main interest rate at 5 percent.",
+      "source_ids": [
+        "s6"
+      ],
+      "verification": "CONFIRMED"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Drennia Herald",
+      "title": "Northern Ports Shut as Storm Lands",
+      "date": "2026-11-26",
+      "url": "https://drennia-herald.example/weather/ports-shut",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s2",
+      "outlet": "Selm Shipping Gazette",
+      "title": "Storm Halts Traffic at Two Ports",
+      "date": "2026-11-26",
+      "url": "https://selm-shipping-gazette.example/ports/storm",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Corvessa Ministry of Agriculture",
+      "title": "Harvest Estimate, November 2026",
+      "date": "2026-11-26",
+      "url": "https://agriculture.corvessa.example/estimates/2026-11",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s4",
+      "outlet": "Talvary Observer",
+      "title": "River Flow Falls, Talvary Says",
+      "date": "2026-11-26",
+      "url": "https://talvary-observer.example/water/river-flow",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s5",
+      "outlet": "Halvenia Post",
+      "title": "Brannic Flow Is Normal, Agency Says",
+      "date": "2026-11-26",
+      "url": "https://halvenia-post.example/water/brannic-flow",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s6",
+      "outlet": "Central Bank of Ostmere",
+      "title": "Interest Rate Decision, November 2026",
+      "date": "2026-11-26",
+      "url": "https://central-bank.ostmere.example/decisions/2026-11",
+      "access": "full",
+      "type": "primary"
+    }
+  ]
+}

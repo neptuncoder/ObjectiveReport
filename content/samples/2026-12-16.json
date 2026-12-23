@@ -1,0 +1,205 @@
+{
+  "sample": true,
+  "date": "2026-12-16",
+  "type": "full",
+  "headline": "Corvessa Gains by Refusing to Choose a Patron",
+  "primary_topic": "Eastern Europe",
+  "secondary_topics": [],
+  "lead_model": "Model B",
+  "confidence": "moderate",
+  "key_judgment": "Corvessa will abstain in this week's Basin Council vote. Staying neutral costs it little now and keeps both larger neighbors offering better terms.",
+  "global_brief": [
+    {
+      "text": "Corvessa's foreign minister said that the country has not decided how to vote on December 19.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Velmora offered Corvessa lower tolls for its trucks.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Ostmere's navy completed a rescue exercise.",
+      "source_ids": [
+        "s3"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Talvary's election office finished printing ballots.",
+      "source_ids": [
+        "s4"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Drennia and Velmora disagree about who owns a small lighthouse.",
+      "source_ids": [
+        "s2",
+        "s5"
+      ],
+      "verification": "DISPUTED"
+    }
+  ],
+  "news_facts": [
+    {
+      "text": "Corvessa's foreign minister said on December 14 that the country has not decided how it will vote.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Velmora has offered lower tolls for Corvessa's trucks.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    }
+  ],
+  "analysis": [
+    {
+      "kind": "assessment",
+      "text": "Corvessa's silence is a strategy. Each week without a decision brings a new offer.",
+      "source_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Corvessa has abstained in four of the last five contested votes in the Basin Council.",
+      "source_ids": [
+        "s6"
+      ]
+    },
+    {
+      "kind": "assessment",
+      "text": "The two larger states need Corvessa more than it needs either of them, because its vote decides close questions.",
+      "source_ids": [
+        "s6"
+      ]
+    }
+  ],
+  "counterargument": {
+    "text": "Neutral states can wait too long. If the two larger states settle their dispute directly, Corvessa's vote loses its value.",
+    "source_ids": []
+  },
+  "scenarios": [
+    {
+      "title": "Abstention",
+      "description": "Corvessa abstains and keeps talking to both sides.",
+      "probability": 75,
+      "indicators": [
+        "The foreign minister repeats that no decision has been made."
+      ]
+    },
+    {
+      "title": "A vote for one side",
+      "description": "Corvessa accepts an offer and votes for it.",
+      "probability": 25,
+      "indicators": [
+        "A signed toll agreement is published before the vote."
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actor": "Corvessa's government",
+      "action": "Turn temporary offers into written agreements."
+    }
+  ],
+  "responses": [
+    {
+      "model": "Model A",
+      "challenged_claim": "Corvessa's silence is a strategy.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "It may simply be a divided cabinet. Two coalition partners want opposite things, and silence is all they can agree on.",
+          "source_ids": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Model D",
+      "challenged_claim": "Each week without a decision brings a new offer.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "The offers are smaller than they look. Lower truck tolls are worth little while the northern bridge is closed.",
+          "source_ids": [
+            "s2"
+          ]
+        }
+      ]
+    }
+  ],
+  "editor_note": "This is a short sample. It exists only to show how lists, filters, and links look in the local preview.",
+  "forecast": {
+    "id": "SAMPLE-2026-12-16",
+    "statement": "Corvessa will abstain in the Basin Council vote on December 19, 2026.",
+    "probability": 75,
+    "deadline": "2026-12-19"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Corvessa Foreign Ministry",
+      "title": "Transcript of the Minister's Remarks",
+      "date": "2026-12-14",
+      "url": "https://foreign-ministry.corvessa.example/transcripts/2026-12-14",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s2",
+      "outlet": "Velmora Courier",
+      "title": "Velmora Dangles Lower Tolls",
+      "date": "2026-12-15",
+      "url": "https://velmora-courier.example/world/lower-tolls",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Ostmere Ledger",
+      "title": "Navy Ends Winter Rescue Exercise",
+      "date": "2026-12-15",
+      "url": "https://ostmere-ledger.example/defense/rescue-exercise",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s4",
+      "outlet": "Talvary Observer",
+      "title": "Ballots Are Ready",
+      "date": "2026-12-15",
+      "url": "https://talvary-observer.example/elections/ballots",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s5",
+      "outlet": "Drennia Herald",
+      "title": "The Lighthouse Is Ours, Drennia Says",
+      "date": "2026-12-15",
+      "url": "https://drennia-herald.example/coast/lighthouse",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s6",
+      "outlet": "Basin Council",
+      "title": "Voting Records",
+      "date": "2026-12",
+      "url": "https://basin-council.example/votes",
+      "access": "full",
+      "type": "raw data"
+    }
+  ]
+}

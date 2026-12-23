@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Forecast Record | {{ site.site_name }}{% endblock %}
+{% block description %}Every forecast {{ site.site_name }} has published, with its probability, its deadline, and its result.{% endblock %}
+{% macro accuracy(record) -%}
+{% if record.accuracy is none %}<span class="not-enough">Not enough data.</span>{% else %}{{ record.accuracy }}%{% endif %}
+{%- endmacro %}
+{% block main %}
+<div class="page-head night">
+  <div class="wrap record-head">
+    <div>
+      <h1 class="page-title">Forecast Record</h1>
+      <p class="page-intro">Every forecast we have published, right or wrong. None is ever removed.</p>
+    </div>
+    <div class="overall">
+      {{ ui.dial(record.accuracy, label="Accuracy", words="Not enough data.") }}
+      <div>
+        <h2>Accuracy of all models</h2>
+        <p>{% if record.accuracy is none %}We show it after {{ enough_results }} resolved forecasts. So far, there {{ "is" if record.resolved == 1 else "are" }} {{ record.resolved }}.{% else %}{{ record.correct }} of {{ record.resolved }} resolved forecasts came true.{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="part band" aria-labelledby="by-model">
+  <div class="wrap part-grid">
+    <h2 id="by-model">Totals by Model</h2>
+    <div>
+      <table class="record" aria-labelledby="by-model">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            {% for status, name in statuses.items() %}
+            <th scope="col" class="number"><span class="heading">{{ ui.status_mark(status) }}<span class="word">{{ name }}</span></span></th>
+            {% endfor %}
+            <th scope="col" class="accuracy">Accuracy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for model in models.values() %}
+          <tr>
+            <th scope="row"><span class="byline">{{ ui.symbol(model) }}<a href="{{ url(model.path) }}">{{ model.name|typo }}</a></span></th>
+            {% for status in statuses %}
+            <td class="number">{{ model.record[status] }}</td>
+            {% endfor %}
+            <td class="accuracy">{{ accuracy(model.record) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">All models</th>
+            {% for status in statuses %}
+            <td class="number">{{ record[status] }}</td>
+            {% endfor %}
+            <td class="accuracy">{{ accuracy(record) }}</td>
+          </tr>
+        </tfoot>
+      </table>
+      <details class="explain">
+        <summary>How we count</summary>
+        <dl id="how-we-count">
+          <div><dt>Open</dt><dd>The result is not known yet.</dd></div>
+          <div><dt>Correct</dt><dd>The forecast came true by its deadline.</dd></div>
+          <div><dt>Incorrect</dt><dd>It did not come true by its deadline.</dd></div>
+          <div><dt>Unresolved</dt><dd>The deadline passed, but the result cannot be determined.</dd></div>
+          <div><dt>Accuracy</dt><dd>The share of resolved forecasts that came true. Resolved means correct or incorrect. We show it only after {{ enough_results }} resolved forecasts.</dd></div>
+          <div><dt>Probability</dt><dd>How likely the author thought the forecast was. Of ten forecasts at 70%, about three should fail.</dd></div>
+        </dl>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="all-forecasts">
+  <div class="wrap">
+    <div class="section-head"><h2 id="all-forecasts">All Forecasts</h2><p>Newest first</p></div>
+    {% if forecasts %}
+    <div class="status-filter" data-status-filter>
+      <ul class="tallies">
+        <li data-status=""><div class="tally">{{ ui.tally("All", record.all) }}</div></li>
+        {% for status, name in statuses.items() %}
+        <li data-status="{{ status }}"><div class="tally">{{ ui.tally(name, record[status], status) }}</div></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <p class="result-count" role="status" data-count></p>
+    <p class="empty" data-nothing hidden>No forecast has this result.</p>
+    <ul class="forecast-rows">
+      {% for forecast in forecasts %}
+      {{ ui.forecast_row(forecast) }}
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No forecasts have been published yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/forecasts.js') }}"></script>{% endblock %}

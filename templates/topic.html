@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} | {{ site.site_name }}{% endblock %}
+{% block description %}{{ topic.description|typo }}{% endblock %}
+{% block main %}
+<div class="page-head night">
+  {{ ui.backdrop() }}
+  <div class="wrap">
+    <h1 class="page-title">{{ topic.name }}</h1>
+    <p class="page-intro">{{ topic.description|typo }}</p>
+  </div>
+</div>
+<section class="part" aria-labelledby="issues">
+  <div class="wrap part-grid">
+    {% if topic.issues %}
+    <h2 id="issues">{{ ui.count(topic.issues|length, "Issue") }}</h2>
+    <div>
+      {% for issue in topic.issues %}
+      {{ ui.entry(issue) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    <h2 id="issues">No Issues Yet</h2>
+    <p class="plain-text">We have not published anything on this topic so far. The <a href="{{ url('archive/') }}">archive</a> lists every issue.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

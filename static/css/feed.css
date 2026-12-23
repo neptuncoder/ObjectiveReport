@@ -1,0 +1,41 @@
+/* The RSS feed, for people who open it in a browser. News reader apps ignore this file.
+   The colors and fonts come from site.css, which the feed loads first. */
+
+rss {
+  display: block;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 var(--serif);
+}
+/* Browsers show this kind of file on phones as if it were a wide page, so the text must be larger. */
+@media (max-device-width: 40rem) {
+  rss { font-size: 2.75rem; }
+}
+
+channel { display: block; }
+channel > *, item > * { display: none; }
+channel > title, channel > item, item > title, item > pubDate { display: block; }
+
+/* The type of the title is 2.5 times larger, so its side lengths are 2.5 times smaller than in the list below. */
+channel > title {
+  color-scheme: dark;
+  padding: 1.2em max(0.45em, 50% - 8.4em) 1.1em;
+  background: var(--night);
+  color: var(--ink);
+  font-size: 2.5em;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+channel > title::before, channel > title::after { display: block; font-size: 0.4em; letter-spacing: 0; line-height: 1.5; }
+channel > title::before { content: "RSS Feed"; margin-bottom: 0.5em; font-family: var(--sans); font-weight: 500; }
+channel > title::after {
+  content: "This page is made for news reader apps. To get each new issue in your app, copy the address of this page into it.";
+  max-width: 30em;
+  margin-top: 1em;
+}
+
+channel > item { padding: 1.5em max(1.125em, 50% - 21em); }
+item + item { border-top: 1px solid var(--rule); }
+item > title { font-size: 1.333em; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+item > pubDate { margin-top: 0.375em; color: var(--muted); font: 400 0.9em/1.4 var(--sans); }

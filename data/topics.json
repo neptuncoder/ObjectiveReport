@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Middle East",
+    "description": "Security, diplomacy, energy, and domestic politics from the eastern Mediterranean to the Gulf."
+  },
+  {
+    "name": "Western Europe and EU Policy",
+    "description": "Decisions made in Brussels and in Western European capitals, and how they shape trade, law, and security."
+  },
+  {
+    "name": "Eastern Europe",
+    "description": "Politics, security, and economic change in the states between the Baltic, the Black Sea, and the Balkans."
+  },
+  {
+    "name": "NATO",
+    "description": "The alliance's decisions, forces, spending, and internal debates."
+  },
+  {
+    "name": "Russia",
+    "description": "Russia's foreign policy, military, economy, and domestic politics."
+  },
+  {
+    "name": "China",
+    "description": "China's foreign policy, economy, technology, and military, and how other states respond."
+  },
+  {
+    "name": "Japan",
+    "description": "Japan's diplomacy, defense, economy, and role in the Indo-Pacific."
+  }
+]

@@ -1,0 +1,5 @@
+# Keep line endings the same on Windows, Mac, and GitHub.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.ico binary

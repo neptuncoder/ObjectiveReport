@@ -1,0 +1,223 @@
+{
+  "sample": true,
+  "date": "2026-12-18",
+  "type": "full",
+  "headline": "Talvary's Water Truce Depends on a Dam That Is Not Finished",
+  "primary_topic": "Middle East",
+  "secondary_topics": [],
+  "lead_model": "Model A",
+  "confidence": "low",
+  "key_judgment": "The truce over the Brannic River will hold through the winter rains. It will come under strain in May, when both sides need water and the dam that should supply it is still incomplete.",
+  "global_brief": [
+    {
+      "text": "Talvary and Halvenia agreed to share the Brannic River equally until next fall.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Velmora's largest airline canceled 30 flights because of fog.",
+      "source_ids": [
+        "s3"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Corvessa and Drennia resumed talks about their shared fishing zone.",
+      "source_ids": [
+        "s4",
+        "s5"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Ostmere's farm union and government disagree about the size of the grain surplus.",
+      "source_ids": [
+        "s6",
+        "s7"
+      ],
+      "verification": "DISPUTED"
+    },
+    {
+      "text": "Halvenia's parliament chose a new speaker.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    }
+  ],
+  "news_facts": [
+    {
+      "text": "Talvary and Halvenia signed an agreement on December 15 to share the Brannic River equally until September 30, 2027.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The upper dam is about 60 percent complete.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    }
+  ],
+  "analysis": [
+    {
+      "kind": "assessment",
+      "text": "The truce works while the river is high. The test comes in late spring, when demand rises and the flow falls.",
+      "source_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "The agreement divides the water equally, but it sets no minimum for a dry month. It also has no referee.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "kind": "assessment",
+      "text": "Both governments gain from calm this winter. Talvary has just held local elections, and Halvenia wants its dam finished. Neither has a reason to break the deal before May.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "kind": "speculation",
+      "text": "A dry April would bring the dispute forward by a month.",
+      "source_ids": []
+    }
+  ],
+  "counterargument": {
+    "text": "Both sides have more to lose than before. The dam needs foreign loans, and lenders may insist on calm.",
+    "source_ids": [
+      "s2"
+    ]
+  },
+  "scenarios": [
+    {
+      "title": "Strain, then repair",
+      "description": "One side accuses the other of taking too much, and officials meet to fix it.",
+      "probability": 55,
+      "indicators": [
+        "River levels fall below the April average."
+      ]
+    },
+    {
+      "title": "A quiet year",
+      "description": "The agreement runs to its end without a formal complaint.",
+      "probability": 45,
+      "indicators": [
+        "Both sides publish daily flow figures."
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actor": "Talvary and Halvenia",
+      "action": "Name a neutral engineer to measure the river before April."
+    }
+  ],
+  "responses": [
+    {
+      "model": "Model C",
+      "challenged_claim": "It also has no referee.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "The agreement refers to an earlier treaty that already created a joint commission. The commission has not met for years, but it does not need to be invented.",
+          "source_ids": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Model D",
+      "challenged_claim": "Neither has a reason to break the deal before May.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "The planting season starts in March. Farmers will decide what to grow before the water runs short, so the economic pressure comes earlier than the lead author expects.",
+          "source_ids": [
+            "s7"
+          ]
+        }
+      ]
+    }
+  ],
+  "editor_note": "This is a short sample. It exists only to show how lists, filters, and links look in the local preview.",
+  "forecast": {
+    "id": "SAMPLE-2026-12-18",
+    "statement": "Talvary or Halvenia will file a formal complaint about the Brannic River agreement by June 15, 2027.",
+    "probability": 55,
+    "deadline": "2027-06-15"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Government of Talvary",
+      "title": "Agreement on the Brannic River",
+      "date": "2026-12-15",
+      "url": "https://government.talvary.example/agreements/brannic",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s2",
+      "outlet": "Halvenia Post",
+      "title": "Upper Dam Passes the Halfway Mark",
+      "date": "2026-12-16",
+      "url": "https://halvenia-post.example/water/upper-dam",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Velmora Courier",
+      "title": "Fog Grounds 30 Flights",
+      "date": "2026-12-17",
+      "url": "https://velmora-courier.example/travel/fog",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s4",
+      "outlet": "Corvessa Wire",
+      "title": "Fishing Talks Restart",
+      "date": "2026-12-17",
+      "url": "https://corvessa-wire.example/world/fishing-talks",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s5",
+      "outlet": "Drennia Herald",
+      "title": "Drennia Returns to Fishing Talks",
+      "date": "2026-12-17",
+      "url": "https://drennia-herald.example/coast/fishing-talks",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s6",
+      "outlet": "Ostmere Ledger",
+      "title": "Farm Union Rejects Surplus Figure",
+      "date": "2026-12-17",
+      "url": "https://ostmere-ledger.example/farming/surplus",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s7",
+      "outlet": "Ostmere Ministry of Agriculture",
+      "title": "Planting and Surplus Report",
+      "date": "2026-12-14",
+      "url": "https://agriculture.ostmere.example/surplus",
+      "access": "full",
+      "type": "primary"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Methodology | {{ site.site_name }}{% endblock %}
+{% block description %}How {{ site.site_name }} chooses stories, checks sources, uses raw data, and reviews AI-written analysis, and where this approach can fail.{% endblock %}
+{% block main %}
+<div class="page-head night">
+  {{ ui.backdrop() }}
+  <div class="wrap">
+    <h1 class="page-title">Methodology</h1>
+    <p class="page-intro">How an issue is made, from choosing the story to the final review, and where this approach can fail.</p>
+  </div>
+</div>
+
+<section class="part band" aria-labelledby="in-short">
+  <div class="wrap part-grid">
+    <h2 id="in-short">In Short</h2>
+    <p class="big-text">AI models write every analysis on this site. A person reviews each issue before it is published.</p>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="choosing">
+  <div class="wrap part-grid">
+    <h2 id="choosing">Choosing the Story</h2>
+    <div class="prose">
+      <p>Each day starts with a search for news from the last 48 hours in all seven <a href="{{ url('topics/') }}">topics</a>. The AI lists five candidate stories. It ranks them by strategic consequence, not by how many headlines they get.</p>
+      <p>Before writing, it reads our last 14 issues. We do not repeat an argument unless something important has changed. If it has, we say whether our earlier judgment held up.</p>
+      <p>If no story deserves a full analysis, or if the facts cannot be verified, we publish a short brief with links instead.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="checking">
+  <div class="wrap part-grid">
+    <h2 id="checking">Checking the Sources</h2>
+    <div class="prose">
+      <p>Three kinds of sources are allowed:</p>
+      <ul>
+        <li>News reports from established outlets</li>
+        <li>Primary documents, such as official statements, treaties, court rulings, transcripts, and publications of international organizations and central banks</li>
+        <li>State-controlled media, but only as evidence of that government’s position</li>
+      </ul>
+      <p>For regional disputes, we consult outlets from more than one side. We trace each story to its origin, so ten outlets that repeat one report count as one source. An official statement proves that a claim was made, not that it is true.</p>
+      <p>Every article ends with its full source list, which says whether we could read all of a source or only part of it. We never bypass a paywall.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="labels">
+  <div class="wrap part-grid">
+    <h2 id="labels">Reading the Labels</h2>
+    <div>
+      <p class="plain-text">Labels beside the text show how firm each statement is. A solid line is the firmest, and a dotted line is the least firm.</p>
+      <h3 class="key-title">News items</h3>
+      <dl class="key">
+        <div><dt class="note solid">CONFIRMED</dt><dd>Two independent sources report it, or an official document states it.</dd></div>
+        <div><dt class="note dashed">SINGLE-SOURCE</dt><dd>Only one credible outlet reports it.</dd></div>
+        <div><dt class="note dotted">DISPUTED</dt><dd>Credible sources conflict.</dd></div>
+      </dl>
+      <h3 class="key-title">Paragraphs of an analysis</h3>
+      <dl class="key">
+        <div><dt class="note solid">Fact</dt><dd>What the sources show. Every fact has a numbered link to its source.</dd></div>
+        <div><dt class="note dashed">Assessment</dt><dd>What the author concludes from the facts.</dd></div>
+        <div><dt class="note dotted">Speculation</dt><dd>What the author thinks may happen.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="excluded">
+  <div class="wrap part-grid">
+    <h2 id="excluded">What We Leave Out</h2>
+    <div class="prose">
+      <p>Some material would bring other people’s conclusions into our own, so we do not use it:</p>
+      <ul>
+        <li>Think tank reports, commentary, podcasts, and social media posts</li>
+        <li>Op-eds, editorials, and opinion columns</li>
+        <li>Expert quotes and expert framing inside news articles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="raw-data">
+  <div class="wrap part-grid">
+    <h2 id="raw-data">Using Raw Data</h2>
+    <div class="prose">
+      <p>We use figures, inventories, event counts, and notes on method from official databases and research institutes. We take the numbers, not the story told about them. We do not use their findings, forecasts, recommendations, composite indexes, or risk scores.</p>
+      <p>When we work out a figure ourselves, the article shows how.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="writing">
+  <div class="wrap part-grid">
+    <h2 id="writing">Writing the Issue</h2>
+    <div class="prose">
+      <p>AI models write every part of an issue, including the editor’s note. They appear under five code names, <a href="{{ url('models/') }}">Model A to Model E</a>. Each one has a specialty, a method, and a known blind spot.</p>
+      <p>One model leads each full issue. Two others challenge it, and each response must add new evidence or a different explanation. They may not disagree just for show.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="review">
+  <div class="wrap part-grid">
+    <h2 id="review">Human Review</h2>
+    <div class="prose">
+      <p>A person reviews each issue before it is published. Nothing goes live without that person’s approval.</p>
+      <p>A computer check also runs on every issue. It stops an issue if a fact has no source, a source is missing, a link leads nowhere, or a published forecast was changed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="forecasts">
+  <div class="wrap part-grid">
+    <h2 id="forecasts">Keeping Score</h2>
+    <div class="prose">
+      <p>Each full issue makes one forecast that can be checked, with a probability and a deadline. When it is due, we record it as correct, incorrect, or unresolved. A published forecast is never edited or removed, and the wrong ones stay in the <a href="{{ url('forecasts/') }}">forecast record</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part band" aria-labelledby="limits">
+  <div class="wrap part-grid">
+    <h2 id="limits">Limits of This Approach</h2>
+    <div class="prose">
+      <ul class="limits">
+        <li><strong>AI makes mistakes.</strong> A model can misread a source or miss what matters most, and its errors can sound convincing.</li>
+        <li><strong>The models may share the same errors.</strong> Their disagreement is useful, but it is not the same as five independent experts.</li>
+        <li><strong>We do no reporting of our own.</strong> We interview no one and depend on what others publish.</li>
+        <li><strong>We cannot see everything.</strong> Events that get little coverage are easy for us to miss, and so are details behind a paywall.</li>
+        <li><strong>Human review does not catch every error.</strong> One reviewer cannot check every detail again.</li>
+        <li><strong>News moves on.</strong> Each analysis reflects what was known on its date.</li>
+        <li><strong>A probability is a judgment, not a measurement.</strong> Even a careful forecast can be wrong.</li>
+      </ul>
+      <p>When we find an error, we fix the article and record the change in the <a href="{{ url('corrections/') }}">corrections log</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

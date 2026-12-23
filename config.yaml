@@ -1,0 +1,16 @@
+# Site settings.
+# Change only the words between the quotation marks, then save the file.
+
+# The name shown at the top of every page.
+site_name: "ObjectiveReport"
+
+# The line shown under the name.
+tagline: "World affairs, judged on the evidence"
+
+# The full web address of the live site, with no slash at the end.
+# GitHub Pages addresses look like this: https://username.github.io/repository-name
+base_url: "https://neptuncoder.github.io/ObjectiveReport"
+
+# The public address readers can write to. It is shown on every page.
+# With nothing between the quotation marks, the site shows no address.
+contact_email: ""

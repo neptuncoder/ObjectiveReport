@@ -1,0 +1,68 @@
+# Runs after a merge into the main branch and puts the site online.
+# If any step fails, the site that is online now stays as it is.
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button for publishing again by hand
+
+permissions:
+  contents: read # it may read the files, and nothing else
+
+concurrency: # one at a time, and never stop halfway
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # all earlier versions, to protect published forecasts
+          persist-credentials: false
+
+      - name: Get Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the tools
+        run: python -m pip install --quiet --disable-pip-version-check -r requirements.txt
+
+      - name: Check the rules
+        run: python scripts/validate.py --skip-links --base "$BEFORE"
+        env:
+          BEFORE: ${{ github.event.before }} # the version before this merge
+
+      - name: Run the tests
+        run: python -m pytest
+
+      - name: Build the site without the samples
+        run: python scripts/build.py
+
+      - name: Pack the finished site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Put online
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: # only this job may touch the live site
+      pages: write
+      id-token: write # proves to GitHub Pages that the site comes from this repository
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: online
+        uses: actions/deploy-pages@v5

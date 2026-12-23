@@ -1,0 +1,19 @@
+# Built automatically. Never edit or upload these.
+/_site/
+/_preview/
+/_build_tmp*/
+
+# Python leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Computer and editor leftovers
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

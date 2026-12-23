@@ -1,0 +1,16 @@
+[
+  {
+    "forecast_id": "SAMPLE-2026-11-28",
+    "outcome": "incorrect",
+    "date_resolved": "2026-12-16",
+    "explanation": "The talks ended on December 12 without a signature, and the deadline passed.",
+    "source_url": "https://ostmere-ledger.example/farming/talks-end"
+  },
+  {
+    "forecast_id": "SAMPLE-2026-12-16",
+    "outcome": "correct",
+    "date_resolved": "2026-12-20",
+    "explanation": "The Basin Council's voting record shows that Corvessa abstained on December 19.",
+    "source_url": "https://basin-council.example/votes/2026-12-19"
+  }
+]

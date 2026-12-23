@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="{{ asset('css/site.css') }}"?>
+<?xml-stylesheet type="text/css" href="{{ asset('css/feed.css') }}"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>{{ site.site_name|feed_title }}</title>
+<link>{{ absolute() }}</link>
+<description>{{ (site.tagline ~ ". AI models write every analysis. A person reviews each issue before it is published.")|feed_text }}</description>
+<language>en-US</language>
+<atom:link href="{{ absolute('feed.xml') }}" rel="self" type="application/rss+xml"/>
+{% if issues %}
+<lastBuildDate>{{ issues[0].date|feed_date }}</lastBuildDate>
+{% endif %}
+{% for issue in issues %}
+<item>
+<title>{% if issue.is_sample %}SAMPLE: {% endif %}{{ issue.headline|typo|feed_title }}</title>
+<link>{{ absolute(issue.path) }}</link>
+<guid isPermaLink="true">{{ absolute(issue.path) }}</guid>
+<pubDate>{{ issue.date|feed_date }}</pubDate>
+{% if issue.lead %}
+<dc:creator>{{ issue.lead.name }} | {{ issue.lead.specialty }}</dc:creator>
+{% endif %}
+{% for topic in issue.topics %}
+<category>{{ topic.name }}</category>
+{% endfor %}
+<description>{{ issue.summary|typo|feed_text }}</description>
+</item>
+{% endfor %}
+</channel>
+</rss>

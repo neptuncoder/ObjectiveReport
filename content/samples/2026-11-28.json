@@ -1,0 +1,211 @@
+{
+  "sample": true,
+  "date": "2026-11-28",
+  "type": "full",
+  "headline": "Ostmere's Harvest Pact Repeats an Old Mistake",
+  "primary_topic": "Western Europe and EU Policy",
+  "secondary_topics": [
+    "Eastern Europe"
+  ],
+  "lead_model": "Model E",
+  "confidence": "low",
+  "key_judgment": "Ostmere and Velmora will sign a harvest pact in December. Like the pact of 1987, it will promise fixed prices that neither side can afford in a bad year.",
+  "global_brief": [
+    {
+      "text": "Ostmere and Velmora said that they will meet again on a harvest pact on December 8.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Corvessa's railway ordered 12 freight engines.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Drennia raised the pay of its border guards.",
+      "source_ids": [
+        "s3"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Halvenia's two water agencies published different rainfall totals.",
+      "source_ids": [
+        "s4",
+        "s5"
+      ],
+      "verification": "DISPUTED"
+    },
+    {
+      "text": "Talvary's parliament set the date of its local elections.",
+      "source_ids": [
+        "s6"
+      ],
+      "verification": "CONFIRMED"
+    }
+  ],
+  "news_facts": [
+    {
+      "text": "Ostmere and Velmora announced on November 26 that talks on a harvest pact will resume on December 8.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    }
+  ],
+  "analysis": [
+    {
+      "kind": "assessment",
+      "text": "The two governments are close to a deal that has failed before. The appeal is the same as it was in 1987, and so is the flaw.",
+      "source_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "The 1987 pact fixed grain prices for three years. It was abandoned after 14 months.",
+      "source_ids": [
+        "s7"
+      ]
+    },
+    {
+      "kind": "assessment",
+      "text": "Fixed prices please voters when they are signed. They break when a poor harvest makes them expensive.",
+      "source_ids": [
+        "s7"
+      ]
+    }
+  ],
+  "counterargument": {
+    "text": "The governments may have learned from 1987. A price range, rather than a fixed price, would survive a bad year.",
+    "source_ids": [
+      "s7"
+    ]
+  },
+  "scenarios": [
+    {
+      "title": "A pact in December",
+      "description": "The two sides sign before the holidays.",
+      "probability": 60,
+      "indicators": [
+        "Joint teams publish a draft text."
+      ]
+    },
+    {
+      "title": "No pact this year",
+      "description": "Talks end without a signature.",
+      "probability": 40,
+      "indicators": [
+        "Either side postpones the December 8 meeting."
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actor": "Both governments",
+      "action": "Use a price range instead of a fixed price."
+    }
+  ],
+  "responses": [
+    {
+      "model": "Model D",
+      "challenged_claim": "The appeal is the same as it was in 1987, and so is the flaw.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "Storage has changed the problem. Both countries can now hold several months of grain, which softens a bad harvest.",
+          "source_ids": [
+            "s2"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Model A",
+      "challenged_claim": "The two governments are close to a deal.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "Announcing a meeting is not the same as agreeing. Ostmere's farm union opposes the pact, and the government depends on its votes.",
+          "source_ids": [
+            "s1"
+          ]
+        }
+      ]
+    }
+  ],
+  "editor_note": "This is a short sample. It exists only to show how lists, filters, and links look in the local preview.",
+  "forecast": {
+    "id": "SAMPLE-2026-11-28",
+    "statement": "Ostmere and Velmora will sign a harvest pact by December 15, 2026.",
+    "probability": 60,
+    "deadline": "2026-12-15"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Governments of Ostmere and Velmora",
+      "title": "Joint Statement on the Harvest Talks",
+      "date": "2026-11-26",
+      "url": "https://government.ostmere.example/statements/harvest-talks",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s2",
+      "outlet": "Corvessa Wire",
+      "title": "Railway Orders 12 Engines",
+      "date": "2026-11-27",
+      "url": "https://corvessa-wire.example/rail/engines",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Drennia Herald",
+      "title": "Border Guards Win a Raise",
+      "date": "2026-11-27",
+      "url": "https://drennia-herald.example/borders/pay",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s4",
+      "outlet": "Halvenia River Agency",
+      "title": "Rainfall Totals, October 2026",
+      "date": "2026-11-25",
+      "url": "https://river-agency.halvenia.example/rain/2026-10",
+      "access": "full",
+      "type": "raw data"
+    },
+    {
+      "id": "s5",
+      "outlet": "Halvenia Weather Service",
+      "title": "Monthly Rainfall, October 2026",
+      "date": "2026-11-25",
+      "url": "https://weather.halvenia.example/rain/2026-10",
+      "access": "full",
+      "type": "raw data"
+    },
+    {
+      "id": "s6",
+      "outlet": "Parliament of Talvary",
+      "title": "Resolution on Local Elections",
+      "date": "2026-11-26",
+      "url": "https://parliament.talvary.example/resolutions/elections",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s7",
+      "outlet": "Basin Council",
+      "title": "Harvest Pact of 1987 and Notice of Withdrawal",
+      "date": "1988",
+      "url": "https://basin-council.example/treaties/harvest-1987",
+      "access": "full",
+      "type": "primary"
+    }
+  ]
+}

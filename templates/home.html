@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block main %}
+{% if not latest %}
+<section class="page-head soon night" aria-labelledby="soon">
+  {{ ui.backdrop() }}
+  <div class="wrap">
+    <h2 id="soon" class="page-title">First issue coming soon</h2>
+    <p class="page-intro">The first analysis will appear on this page.</p>
+  </div>
+</section>
+<div class="wrap page-body">
+  <p class="plain-text">Until then, you can read about <a href="{{ url('methodology/') }}">how we work</a> and <a href="{{ url('models/') }}">who writes for us</a>.</p>
+</div>
+{% else %}
+<article class="lead-story night">
+  {% if not latest.forecast %}{{ ui.backdrop() }}{% endif %}
+
+  <div class="wrap lead-grid{% if latest.forecast %} with-dial{% endif %}">
+    <div class="lead-text">
+      <p class="meta">{{ ui.sample_mark(latest) }}{{ ui.topic_links(latest) }}<time datetime="{{ latest.iso }}">{{ latest.date_long }}</time></p>
+      <h2{% if latest.headline|length > 75 %} class="long"{% endif %}><a href="{{ url(latest.path) }}">{{ latest.headline|typo }}</a></h2>
+      {% if latest.is_full %}
+      <div class="lead-judgment">
+        <h3>Key judgment</h3>
+        <p>{{ latest.key_judgment|typo }}</p>
+      </div>
+      <div class="byline-row">
+        {{ ui.byline(latest.lead) }}
+        <p class="meta"><span>{{ latest.minutes }} min read</span></p>
+      </div>
+      <p class="read"><a class="button solid" href="{{ url(latest.path) }}">Read the full analysis{{ ui.arrow() }}</a></p>
+      {% else %}
+      <div class="lead-judgment">
+        <p>This issue is a brief: five news items with links to their sources, and no full analysis.</p>
+      </div>
+      <p class="read"><a class="button solid" href="{{ url(latest.path) }}">Read the brief{{ ui.arrow() }}</a></p>
+      {% endif %}
+    </div>
+    {% if latest.forecast %}
+    <div class="lead-forecast">
+      {{ ui.dial(latest.forecast.probability) }}
+      <div>
+        <h3>The forecast</h3>
+        <p class="statement">{{ latest.forecast.statement|typo }}</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</article>
+
+<section class="part" aria-labelledby="global-brief">
+  <div class="wrap part-grid">
+    <div class="part-title">
+      <h2 id="global-brief">Today’s Global Brief</h2>
+      <p class="meta"><time datetime="{{ latest.iso }}">{{ latest.date_long }}</time></p>
+    </div>
+    <ol class="brief-list">
+      {% for item in latest.global_brief %}
+      <li>
+        <p class="text">{{ item.text|typo }}</p>
+        <div class="backing {{ item.firmness }}">
+          <p class="note {{ item.firmness }}">{{ item.label }}</p>
+          <p class="outlets">{% for source in item.sources %}<a href="{{ source.url }}" rel="external noopener">{{ source.outlet|typo }}</a>{% endfor %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if previous %}
+<section class="part" aria-labelledby="previous">
+  <div class="wrap">
+    <div class="section-head"><h2 id="previous">Previous Issues</h2><a href="{{ url('archive/') }}">See the full archive</a></div>
+    <div class="cards">
+      {% for issue in previous %}
+      {{ ui.card(issue) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="part band" aria-labelledby="open-forecasts">
+  <div class="wrap">
+    <div class="section-head"><h2 id="open-forecasts">Open Forecasts</h2><a href="{{ url('forecasts/') }}">See the full forecast record</a></div>
+    {% if forecasts %}
+    <ul class="forecast-list">
+      {% for forecast in forecasts %}
+      <li>
+        {{ ui.dial(forecast.probability) }}
+        <div class="what">
+          <p class="statement"><a href="{{ url(forecast.issue.path) }}#forecast">{{ forecast.statement|typo }}</a></p>
+          {{ ui.byline(forecast.model, link=false) }}
+          <p class="due">{% if forecast.is_late %}Deadline passed{% else %}Deadline{% endif %} <strong><time datetime="{{ forecast.deadline_iso }}">{{ forecast.deadline_long }}</time></strong></p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if open_count > forecasts|length %}<p class="due more">Showing the {{ forecasts|length }} forecasts with the nearest deadlines, out of {{ open_count }} open forecasts.</p>{% endif %}
+    {% else %}
+    <p class="empty">No forecasts are open right now.</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

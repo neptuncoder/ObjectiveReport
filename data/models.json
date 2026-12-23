@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Model A",
+    "specialty": "Middle East and Black Sea",
+    "symbol": "triangle",
+    "lens": "Regional balance of power, geography, and domestic politics.",
+    "method": "Starts with the map and the regional balance of power. Then asks how domestic politics narrows the choices each leader can actually make.",
+    "blind_spot": "Underrates economic forces."
+  },
+  {
+    "name": "Model B",
+    "specialty": "Indo-Pacific",
+    "symbol": "circle",
+    "lens": "Great-power competition, deterrence, and alliances.",
+    "method": "Starts with the strongest states and what each one is trying to prevent. Then asks whether threats and alliance promises are believable.",
+    "blind_spot": "Sees every issue as US-China rivalry."
+  },
+  {
+    "name": "Model C",
+    "specialty": "Europe and Security",
+    "symbol": "square",
+    "lens": "Institutions, law, and defense capability.",
+    "method": "Starts with the rules that apply and who is bound by them. Then asks whether anyone has the forces, money, and votes to act on those rules.",
+    "blind_spot": "Overestimates what institutions can enforce."
+  },
+  {
+    "name": "Model D",
+    "specialty": "Geoeconomics",
+    "symbol": "diamond",
+    "lens": "Trade, energy, sanctions, and technology.",
+    "method": "Starts with who pays and who earns. Then asks how fast each side can replace what it would lose.",
+    "blind_spot": "Assumes leaders act on economic logic."
+  },
+  {
+    "name": "Model E",
+    "specialty": "Diplomatic History",
+    "symbol": "hourglass",
+    "lens": "Precedent and long-term patterns.",
+    "method": "Starts with comparable cases and how each one ended. Then asks what is different this time and whether the difference matters.",
+    "blind_spot": "Finds analogies too easily."
+  }
+]

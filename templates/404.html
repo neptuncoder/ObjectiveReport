@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | {{ site.site_name }}{% endblock %}
+{% block description %}There is no page at this address.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block canonical %}{% endblock %}
+{% block main %}
+<div class="page-head lost night">
+  <div class="wrap">
+    <svg class="lost-number" viewBox="0 0 268 100" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M46 0H62V64H76V78H62V100H46V78H0V64ZM46 25 18 64H46Z"/><circle cx="134" cy="50" r="41.2" fill="none" stroke="currentColor" stroke-width="17.6"/><path fill="currentColor" fill-rule="evenodd" d="M238 0H254V64H268V78H254V100H238V78H192V64ZM238 25 210 64H238Z"/></svg>
+    <h1 class="page-title">Page Not Found</h1>
+    <p class="page-intro">There is no page at this address. The link may be old, or the address may have a typing mistake.</p>
+    <p class="choices"><a class="button solid" href="{{ url() }}">Go to the home page{{ ui.arrow() }}</a><a class="button" href="{{ url('archive/') }}">Search the archive</a></p>
+  </div>
+</div>
+{% endblock %}

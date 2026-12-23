@@ -1,0 +1,438 @@
+{
+  "sample": true,
+  "date": "2026-12-21",
+  "type": "full",
+  "headline": "Velmora's Canal Fee Will Cost It More Than It Earns",
+  "primary_topic": "Western Europe and EU Policy",
+  "secondary_topics": ["Eastern Europe"],
+  "lead_model": "Model D",
+  "confidence": "moderate",
+  "key_judgment": "Velmora raised its canal fee to close a winter budget gap, not to punish Ostmere. The fee will probably be cut by summer, because it stops paying once a third of Ostmere's grain moves to rail.",
+
+  "global_brief": [
+    {
+      "text": "Corvessa's central bank left its main interest rate at 4.5 percent and said that food prices rose more slowly in November.",
+      "source_ids": ["s11", "s12"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Drennia and Corvessa reopened a shared fishing zone that had been closed since 2023.",
+      "source_ids": ["s13", "s14"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The Basin Council has moved its winter meeting from January to February, according to one delegation.",
+      "source_ids": ["s3"],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Talvary's government and opposition gave different turnout figures for Sunday's local elections.",
+      "source_ids": ["s15", "s16"],
+      "verification": "DISPUTED"
+    },
+    {
+      "text": "Dockworkers in Port Selm ended a four-day strike after accepting a 6 percent pay increase.",
+      "source_ids": ["s17", "s18"],
+      "verification": "CONFIRMED"
+    }
+  ],
+
+  "news_facts": [
+    {
+      "text": "Velmora published a decree on December 18 that raises the canal fee for grain ships from 4 to 6 crowns per ton, starting January 1.",
+      "source_ids": ["s1", "s2"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Velmora's budget deficit reached 410 million crowns by the end of November, 60 million above its target for the full year.",
+      "source_ids": ["s5"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Ostmere's government called the fee illegal and said that it will file a complaint with the Basin Council.",
+      "source_ids": ["s2", "s3"],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "At least two large grain shippers have asked Corvessa's railway for its spring prices.",
+      "source_ids": ["s4"],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Velmora says that the fee treats all countries equally. Ostmere says that an exemption for small ships means that only its own fleet will pay.",
+      "source_ids": ["s1", "s3"],
+      "verification": "DISPUTED"
+    }
+  ],
+
+  "analysis": [
+    {
+      "kind": "assessment",
+      "text": "Velmora's new canal fee is a cash decision that looks like a political one. It will bring in money this winter, when the treasury needs it most. By summer it will probably bring in less than the old fee did, because Ostmere has another way to move its grain. That is why we expect Velmora to cut the fee, or to exempt Ostmere's ships, by the end of June.",
+      "source_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "What is new is the price, not the quarrel. Decree 114 raises the charge on grain ships by half on January 1. The two governments have argued about the canal since before the Selm Canal Convention was signed in 1994, and the decree relies on an article of that convention that Velmora has used in earlier disputes. Nothing in the text closes the canal, limits the number of ships, or names Ostmere.",
+      "source_ids": ["s1", "s8"]
+    },
+    {
+      "kind": "fact",
+      "text": "The timing matches the budget. By the end of November, Velmora's deficit was already 60 million crowns above the target for the full year. The same finance ministry report lists a debt payment of 28 million crowns that is due on March 31.",
+      "source_ids": ["s5"]
+    },
+    {
+      "kind": "assessment",
+      "text": "Against that calendar, the fee makes sense. At last year's traffic, an extra 2 crowns per ton brings in about 3 million crowns a month, or roughly 9 million before the March payment. That will not repair the budget. But it is quick, it needs no vote in parliament, and most of it is paid by foreigners. A finance minister with three months to find 28 million crowns would see the appeal.",
+      "source_ids": ["s1", "s5", "s7"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The trouble starts in spring. The fee rises by half, so Velmora earns more only while it keeps at least two-thirds of the traffic. If a third of the grain leaves, the gain is gone. In 2025, 18.2 million tons of grain used the canal. Corvessa's railway has opened night slots that could carry about 6.5 million tons a year, which is 36 percent of that total. If Ostmere filled every slot, Velmora would collect about 70 million crowns a year. Under the old fee it collected about 73 million.",
+      "source_ids": ["s1", "s7", "s9"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The gains and losses fall on different people. Velmora's treasury gains first. Its canal towns lose later, as fewer ships stop for fuel and repairs. Ostmere's farmers lose this winter, when they have no alternative. Corvessa gains in either case, because every ton that leaves the canal needs its railway. Ostmere's government is the most constrained of all. It can complain, but it cannot move the harvest by rail before the slots open in March.",
+      "source_ids": ["s2", "s9"]
+    },
+    {
+      "kind": "fact",
+      "text": "One detail in the raw data does not fit the public story. Grain traffic began to fall before the decree was published. The daily average peaked at 29.0 ships in October. In the first 18 days of December it was 21.7, a drop of about a quarter.",
+      "source_ids": ["s6"]
+    },
+    {
+      "kind": "assessment",
+      "text": "Neither government has explained this. The end of the harvest season may account for part of it. The more likely reason is that shippers heard about the fee early and began to test other routes, which would fit the report that some of them are already asking for rail prices. If so, the move to rail has started, and our forecast is cautious rather than bold.",
+      "source_ids": ["s4", "s6"]
+    },
+    {
+      "kind": "assessment",
+      "text": "The strongest alternative explanation is that the fee is meant to hurt. Ostmere's leaders say so, and the exemption for small ships does favor Velmora's own fleet. But a government that wanted to apply pressure would keep a threat in reserve. It could raise the fee in steps, or link it to a demand. This decree does neither. It sets one price and asks for payment every month, which is what a treasury wants and not what a negotiator wants.",
+      "source_ids": ["s1", "s3"]
+    },
+    {
+      "kind": "speculation",
+      "text": "For the next three months, expect loud words and steady payments. From March, watch the trains rather than the speeches. If the night slots fill, the finance ministry will see the loss in its April accounts and look for a quiet way out, such as a wider exemption. If the slots stay empty, the fee could outlast the year.",
+      "source_ids": []
+    },
+    {
+      "kind": "assessment",
+      "text": "This is close to the conventional view. Shippers already expect the fee to be temporary. Where we differ is on the motive, and the motive matters. If the fee is about money, then lost money can end it.",
+      "source_ids": ["s4"]
+    }
+  ],
+
+  "data_table": {
+    "title": "Grain ships using the Selm Canal, daily average, 2026",
+    "columns": ["Month", "Grain ships per day", "Change from the month before"],
+    "rows": [
+      ["July", 24.1, null],
+      ["August", 25.3, "+5.0%"],
+      ["September", 27.8, "+9.9%"],
+      ["October", 29.0, "+4.3%"],
+      ["November", 26.4, "-9.0%"],
+      ["December 1-18", 21.7, "-17.8%"]
+    ],
+    "source_ids": ["s6"],
+    "calculation": "We divided the number of grain ships in each month by the number of days counted, then compared each month with the one before it.",
+    "chart": {
+      "label_column": "Month",
+      "value_column": "Grain ships per day"
+    }
+  },
+
+  "counterargument": {
+    "text": "The fee may be pressure after all. The decree exempts ships under 2,000 tons. Nearly all of Velmora's own grain fleet is below that line, and nearly all of Ostmere's is above it. A treasury that wanted only money would not give up income from its own ships. On this reading, the real aim is the border river agreement that Ostmere has refused to sign since 2024, and lost canal income is a price worth paying. If that is right, falling traffic will not end the fee. Only a concession from Ostmere will.",
+    "source_ids": ["s1", "s3"]
+  },
+
+  "scenarios": [
+    {
+      "title": "Velmora backs down alone",
+      "description": "The fee is cut, or Ostmere's ships are exempted, by June 30 without a wider agreement. The government calls it a technical adjustment.",
+      "probability": 45,
+      "indicators": [
+        "More than half of the March rail slots are booked by mid-February.",
+        "Velmora's monthly budget report shows canal income below the January level.",
+        "The transport ministry announces a review of the exemption."
+      ]
+    },
+    {
+      "title": "The fee stays",
+      "description": "The charge is still 6 crowns per ton on July 1. Ostmere commits more of its grain to rail, and the canal loses that traffic for good.",
+      "probability": 35,
+      "indicators": [
+        "Ostmere signs a rail contract that runs for more than one year.",
+        "Velmora's parliament writes the canal income into its next budget."
+      ]
+    },
+    {
+      "title": "A wider deal ends the dispute",
+      "description": "The fee is cut by June 30 as one part of an agreement on the border river. Each side presents the result as a win.",
+      "probability": 20,
+      "indicators": [
+        "The Basin Council names a mediator.",
+        "Ostmere delays its formal complaint."
+      ]
+    }
+  ],
+
+  "actions": [
+    {
+      "actor": "Velmora's finance ministry",
+      "action": "Publish canal income every month and set a review date in April, before lost traffic becomes permanent."
+    },
+    {
+      "actor": "Ostmere's government",
+      "action": "File the complaint, but avoid a counter-tariff that would give Velmora a reason to keep the fee."
+    },
+    {
+      "actor": "Corvessa's railway",
+      "action": "Sell the night slots in short contracts, so that shippers can return to the canal if the fee falls."
+    },
+    {
+      "actor": "The Basin Council",
+      "action": "Appoint a neutral reviewer to test whether the exemption treats both fleets equally."
+    }
+  ],
+
+  "responses": [
+    {
+      "model": "Model A",
+      "challenged_claim": "If the fee is about money, then lost money can end it.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "This argument treats Velmora as one actor with one account book. It is not. The question is who receives the money, and the decree answers it.",
+          "source_ids": ["s1"]
+        },
+        {
+          "kind": "fact",
+          "text": "Article 5 sends 40 percent of the new income to the six canal towns for road and harbor repairs. Those towns elect 11 of the 120 members of parliament. The governing coalition has a majority of four.",
+          "source_ids": ["s1", "s10"]
+        },
+        {
+          "kind": "assessment",
+          "text": "That changes the politics of a cut. The treasury may be worse off by summer, but the towns will be receiving money they did not have in December. A finance minister can live with a smaller total. A coalition with a majority of four cannot easily take money from towns that hold 11 seats.",
+          "source_ids": ["s10"]
+        },
+        {
+          "kind": "assessment",
+          "text": "Geography points the same way. The canal is the only deep-water route in the basin, and the railway crosses a mountain pass that closes in bad weather. Ostmere can use trains to add capacity. It cannot build its export economy on them. Velmora's leaders know this, and they can wait longer than the revenue figures suggest.",
+          "source_ids": ["s9"]
+        },
+        {
+          "kind": "speculation",
+          "text": "A fairer estimate for a cut by June 30 is closer to 45 percent. The sign to watch is not the April accounts. It is whether the first payments to the canal towns go out on time.",
+          "source_ids": []
+        }
+      ]
+    },
+    {
+      "model": "Model E",
+      "challenged_claim": "The fee will probably be cut by summer.",
+      "paragraphs": [
+        {
+          "kind": "fact",
+          "text": "Velmora has done this before. The records attached to the 1994 convention list three earlier fee increases, in 1971, 1983, and 1991. Each came in a year of budget trouble, which supports the lead author's view of the motive.",
+          "source_ids": ["s8"]
+        },
+        {
+          "kind": "fact",
+          "text": "What ended those fees is a different matter. They lasted 14, 20, and 17 months. All three ended with a ruling or a settlement arranged by outside arbitrators. In none of them did Velmora act alone.",
+          "source_ids": ["s8"]
+        },
+        {
+          "kind": "assessment",
+          "text": "The pattern suggests a different cause. Traffic fell each time, and falling traffic did not bring the fee down. What mattered was a ruling that let Velmora's government retreat without appearing to yield to Ostmere. The average wait was 17 months. Six months would be a record.",
+          "source_ids": ["s8"]
+        },
+        {
+          "kind": "assessment",
+          "text": "One thing is different now. In the earlier cases there was no railway through Corvessa, so shippers had nowhere to go. That is a real change, and it should shorten the dispute. But a new route matters only when shippers trust it, and trust is built over several seasons, not in one spring.",
+          "source_ids": ["s8", "s9"]
+        },
+        {
+          "kind": "speculation",
+          "text": "If the pattern holds, the likeliest end is a Basin Council ruling late in 2027. Velmora would then cut the fee and describe the decision as respect for the law.",
+          "source_ids": []
+        }
+      ]
+    }
+  ],
+
+  "editor_note": "The three authors agree that a budget gap explains the timing of the fee. They disagree about what will end it: lost traffic (Model D), local politics (Model A), or an outside ruling (Model E). Canal income for April will help to separate these explanations. One link in the main argument is weaker than the rest. The report that shippers are asking about rail prices comes from a single outlet. If it is wrong, an early cut is less likely.",
+
+  "forecast": {
+    "id": "SAMPLE-2026-12-21",
+    "statement": "Velmora will lower its grain fee below 6 crowns per ton, or exempt Ostmere's grain ships from it, by June 30, 2027.",
+    "probability": 65,
+    "deadline": "2027-06-30"
+  },
+
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Government of Velmora",
+      "title": "Decree 114 on Charges for the Use of the Selm Canal",
+      "date": "2026-12-18",
+      "url": "https://government.velmora.example/decrees/114",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s2",
+      "outlet": "Velmora Courier",
+      "title": "Grain Ships to Pay Half as Much Again for the Canal",
+      "date": "2026-12-18",
+      "url": "https://velmora-courier.example/economy/canal-fee",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Ostmere Ledger",
+      "title": "Ostmere to Challenge Canal Charge Before Basin Council",
+      "date": "2026-12-19",
+      "url": "https://ostmere-ledger.example/politics/canal-complaint",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s4",
+      "outlet": "Corvessa Wire",
+      "title": "Grain Shippers Ask Railway for Spring Prices",
+      "date": "2026-12-19",
+      "url": "https://corvessa-wire.example/business/spring-prices",
+      "access": "partial",
+      "type": "news"
+    },
+    {
+      "id": "s5",
+      "outlet": "Velmora Ministry of Finance",
+      "title": "Budget Report, January to November 2026",
+      "date": "2026-12-11",
+      "url": "https://finance.velmora.example/reports/2026-11",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s6",
+      "outlet": "Selm Canal Authority",
+      "title": "Daily Ship Counts, July 1 to December 18, 2026",
+      "date": "2026-12-19",
+      "url": "https://canal-authority.velmora.example/data/daily-counts",
+      "access": "full",
+      "type": "raw data"
+    },
+    {
+      "id": "s7",
+      "outlet": "Basin Statistical Office",
+      "title": "Grain Exports by Route, 2025",
+      "date": "2026-04",
+      "url": "https://statistics.basin-council.example/grain-routes-2025",
+      "access": "full",
+      "type": "raw data"
+    },
+    {
+      "id": "s8",
+      "outlet": "Basin Council",
+      "title": "Selm Canal Convention, With Annex of Earlier Disputes",
+      "date": "1994",
+      "url": "https://basin-council.example/treaties/selm-canal",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s9",
+      "outlet": "Selm Shipping Gazette",
+      "title": "Corvessa Railway Opens Night Slots for Grain",
+      "date": "2026-12-17",
+      "url": "https://selm-shipping-gazette.example/rail/night-slots",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s10",
+      "outlet": "Parliament of Velmora",
+      "title": "Seats by District and Party",
+      "date": "2026-11-30",
+      "url": "https://parliament.velmora.example/seats",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s11",
+      "outlet": "Central Bank of Corvessa",
+      "title": "Interest Rate Decision, December 2026",
+      "date": "2026-12-20",
+      "url": "https://central-bank.corvessa.example/decisions/2026-12",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s12",
+      "outlet": "Corvessa Wire",
+      "title": "Central Bank Holds Rate at 4.5 Percent",
+      "date": "2026-12-20",
+      "url": "https://corvessa-wire.example/economy/rate-decision",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s13",
+      "outlet": "Drennia Herald",
+      "title": "Fishing Boats Return to Shared Waters",
+      "date": "2026-12-20",
+      "url": "https://drennia-herald.example/coast/fishing-zone",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s14",
+      "outlet": "Corvessa Wire",
+      "title": "Drennia Deal Reopens Northern Fishing Zone",
+      "date": "2026-12-20",
+      "url": "https://corvessa-wire.example/world/fishing-zone",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s15",
+      "outlet": "Talvary Observer",
+      "title": "Election Office Puts Turnout at 61 Percent",
+      "date": "2026-12-20",
+      "url": "https://talvary-observer.example/elections/turnout",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s16",
+      "outlet": "Drennia Herald",
+      "title": "Talvary Opposition Says Turnout Was Below Half",
+      "date": "2026-12-20",
+      "url": "https://drennia-herald.example/world/talvary-turnout",
+      "access": "partial",
+      "type": "news"
+    },
+    {
+      "id": "s17",
+      "outlet": "Velmora Courier",
+      "title": "Port Selm Strike Ends With Pay Deal",
+      "date": "2026-12-20",
+      "url": "https://velmora-courier.example/labor/port-selm-deal",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s18",
+      "outlet": "Selm Shipping Gazette",
+      "title": "Cranes Move Again at Port Selm",
+      "date": "2026-12-20",
+      "url": "https://selm-shipping-gazette.example/ports/port-selm-reopens",
+      "access": "full",
+      "type": "news"
+    }
+  ]
+}

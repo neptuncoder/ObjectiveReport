@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ObjectiveReport content formats",
+  "description": "The exact rules a computer checks. The plain-English guide is SCHEMA.md. The checks that compare one part of an issue with another are in scripts/validate.py.",
+
+  "type": "object",
+  "required": ["type"],
+  "properties": { "type": { "enum": ["full", "brief"] } },
+  "if": { "properties": { "type": { "const": "brief" } }, "required": ["type"] },
+  "then": { "$ref": "#/$defs/brief_issue" },
+  "else": { "$ref": "#/$defs/full_issue" },
+
+  "$defs": {
+
+    "full_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date", "type", "headline", "primary_topic", "lead_model", "confidence",
+        "key_judgment", "global_brief", "news_facts", "analysis", "counterargument",
+        "scenarios", "actions", "responses", "editor_note", "forecast", "sources"
+      ],
+      "properties": {
+        "sample": { "const": true },
+        "date": { "$ref": "#/$defs/date" },
+        "type": { "const": "full" },
+        "headline": { "$ref": "#/$defs/text" },
+        "primary_topic": { "$ref": "#/$defs/topic" },
+        "secondary_topics": { "$ref": "#/$defs/secondary_topics" },
+        "lead_model": { "$ref": "#/$defs/model" },
+        "confidence": { "enum": ["low", "moderate", "high"] },
+        "key_judgment": { "$ref": "#/$defs/text" },
+        "global_brief": { "$ref": "#/$defs/global_brief" },
+        "news_facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/news_item" }
+        },
+        "analysis": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/paragraph" }
+        },
+        "data_table": { "$ref": "#/$defs/data_table" },
+        "counterargument": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "source_ids"],
+          "properties": {
+            "text": { "$ref": "#/$defs/text" },
+            "source_ids": { "$ref": "#/$defs/source_ids" }
+          }
+        },
+        "scenarios": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "description", "probability", "indicators"],
+            "properties": {
+              "title": { "$ref": "#/$defs/text" },
+              "description": { "$ref": "#/$defs/text" },
+              "probability": { "$ref": "#/$defs/probability" },
+              "indicators": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/text" }
+              }
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["actor", "action"],
+            "properties": {
+              "actor": { "$ref": "#/$defs/text" },
+              "action": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "responses": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["model", "challenged_claim", "paragraphs"],
+            "properties": {
+              "model": { "$ref": "#/$defs/model" },
+              "challenged_claim": { "$ref": "#/$defs/text" },
+              "paragraphs": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/paragraph" }
+              }
+            }
+          }
+        },
+        "editor_note": { "$ref": "#/$defs/text" },
+        "forecast": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "statement", "probability", "deadline"],
+          "properties": {
+            "id": { "$ref": "#/$defs/forecast_id" },
+            "statement": { "$ref": "#/$defs/text" },
+            "probability": { "$ref": "#/$defs/probability" },
+            "deadline": { "$ref": "#/$defs/date" }
+          }
+        },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    },
+
+    "brief_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "type", "headline", "global_brief", "sources"],
+      "properties": {
+        "sample": { "const": true },
+        "date": { "$ref": "#/$defs/date" },
+        "type": { "const": "brief" },
+        "headline": { "$ref": "#/$defs/text" },
+        "primary_topic": { "$ref": "#/$defs/topic" },
+        "secondary_topics": { "$ref": "#/$defs/secondary_topics" },
+        "global_brief": { "$ref": "#/$defs/global_brief" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    },
+
+    "topic": {
+      "enum": [
+        "Middle East",
+        "Western Europe and EU Policy",
+        "Eastern Europe",
+        "NATO",
+        "Russia",
+        "China",
+        "Japan"
+      ]
+    },
+    "secondary_topics": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/topic" }
+    },
+    "model": {
+      "enum": ["Model A", "Model B", "Model C", "Model D", "Model E"]
+    },
+
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?=.*\\S)[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069\\ud800-\\udfff\\ufffe\\uffff]*$",
+      "x-problem": "contains a line break or a hidden or damaged character. Write the text on one line, and start a new entry for a new paragraph"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date",
+      "x-problem": "must be a real calendar date written as YYYY-MM-DD, such as 2027-01-05"
+    },
+    "source_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "format": "partial-date",
+      "x-problem": "must be the publication date written as YYYY-MM-DD. If the source shows only a month or a year, write YYYY-MM or YYYY. Never guess the rest"
+    },
+    "web_address": {
+      "type": "string",
+      "pattern": "^https?://[^\\s<>\"'`\\\\{}|^\\u0000-\\u001f\\u007f\\ud800-\\udfff\\ufffe\\uffff]+$",
+      "format": "web-address",
+      "x-problem": "must be a complete web address that starts with https:// and has no spaces"
+    },
+    "probability": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99
+    },
+    "forecast_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]{2,39}$",
+      "x-problem": "must use only capital letters, digits, and hyphens. Use F- and the issue date, such as F-2027-01-05"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,19}$",
+      "x-problem": "must be a short code that starts with a letter, such as s1"
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/source_id" }
+    },
+    "verification": {
+      "enum": ["CONFIRMED", "SINGLE-SOURCE", "DISPUTED"]
+    },
+
+    "news_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "source_ids", "verification"],
+      "properties": {
+        "text": { "$ref": "#/$defs/text" },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/source_id" }
+        },
+        "verification": { "$ref": "#/$defs/verification" }
+      }
+    },
+    "global_brief": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/news_item" }
+    },
+    "paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text", "source_ids"],
+      "properties": {
+        "kind": { "enum": ["fact", "assessment", "speculation"] },
+        "text": { "$ref": "#/$defs/text" },
+        "source_ids": { "$ref": "#/$defs/source_ids" }
+      }
+    },
+
+    "data_table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "columns", "rows", "source_ids"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/table_cell" }
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/source_id" }
+        },
+        "calculation": { "$ref": "#/$defs/text" },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label_column", "value_column"],
+          "properties": {
+            "label_column": { "$ref": "#/$defs/text" },
+            "value_column": { "$ref": "#/$defs/text" }
+          }
+        }
+      }
+    },
+    "table_cell": {
+      "type": ["string", "number", "null"],
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069\\ud800-\\udfff\\ufffe\\uffff]*$",
+      "x-problem": "contains a line break or a hidden or damaged character"
+    },
+
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "outlet", "title", "date", "url", "access", "type"],
+        "properties": {
+          "id": { "$ref": "#/$defs/source_id" },
+          "outlet": { "$ref": "#/$defs/text" },
+          "title": { "$ref": "#/$defs/text" },
+          "date": { "$ref": "#/$defs/source_date" },
+          "url": { "$ref": "#/$defs/web_address" },
+          "access": { "enum": ["full", "partial"] },
+          "type": { "enum": ["news", "primary", "raw data"] }
+        }
+      }
+    },
+
+    "forecast_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["forecast_id", "outcome", "date_resolved", "explanation"],
+        "properties": {
+          "forecast_id": { "$ref": "#/$defs/forecast_id" },
+          "outcome": { "enum": ["correct", "incorrect", "unresolved"] },
+          "date_resolved": { "$ref": "#/$defs/date" },
+          "explanation": { "$ref": "#/$defs/text" },
+          "source_url": { "$ref": "#/$defs/web_address" }
+        }
+      }
+    },
+
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "issue", "what_was_wrong", "what_changed"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "issue": { "$ref": "#/$defs/date" },
+          "what_was_wrong": { "$ref": "#/$defs/text" },
+          "what_changed": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+
+    "models": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "specialty", "symbol", "lens", "method", "blind_spot"],
+        "properties": {
+          "name": { "$ref": "#/$defs/model" },
+          "specialty": { "$ref": "#/$defs/text" },
+          "symbol": { "enum": ["triangle", "circle", "square", "diamond", "hourglass"] },
+          "lens": { "$ref": "#/$defs/text" },
+          "method": { "$ref": "#/$defs/text" },
+          "blind_spot": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+
+    "topics": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "$ref": "#/$defs/topic" },
+          "description": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  }
+}

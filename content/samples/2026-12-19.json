@@ -1,0 +1,239 @@
+{
+  "sample": true,
+  "date": "2026-12-19",
+  "type": "full",
+  "headline": "Drennia's Radar Law Promises More Than Its Army Can Deliver",
+  "primary_topic": "NATO",
+  "secondary_topics": [
+    "Eastern Europe"
+  ],
+  "lead_model": "Model C",
+  "confidence": "high",
+  "key_judgment": "The law is real progress on paper. Drennia will miss its May opening date, because it has paid for the radar stations but not for the crews who must run them.",
+  "global_brief": [
+    {
+      "text": "Drennia's parliament ordered four coastal radar stations to open by May 31.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Corvessa's grain harvest was 2 percent larger than last year's.",
+      "source_ids": [
+        "s3"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "Ostmere's prime minister will visit Talvary in January, an official said.",
+      "source_ids": [
+        "s4"
+      ],
+      "verification": "SINGLE-SOURCE"
+    },
+    {
+      "text": "Velmora and Ostmere gave different accounts of a near-collision between two ships.",
+      "source_ids": [
+        "s4",
+        "s5"
+      ],
+      "verification": "DISPUTED"
+    },
+    {
+      "text": "Talvary's largest bank began to accept payments from Corvessa again.",
+      "source_ids": [
+        "s6"
+      ],
+      "verification": "SINGLE-SOURCE"
+    }
+  ],
+  "news_facts": [
+    {
+      "text": "Drennia's parliament passed a law on December 17 that orders four coastal radar stations to open by May 31, 2027.",
+      "source_ids": [
+        "s1"
+      ],
+      "verification": "CONFIRMED"
+    },
+    {
+      "text": "The army has trained 40 of the 120 operators that the stations need.",
+      "source_ids": [
+        "s2"
+      ],
+      "verification": "SINGLE-SOURCE"
+    }
+  ],
+  "analysis": [
+    {
+      "kind": "assessment",
+      "text": "Drennia's new radar law will improve its coastal defense, but not by the date it sets. The missing piece is people, not equipment. That conclusion rests partly on a single report about training, so it is conditional.",
+      "source_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "The law pays for the buildings and the radar sets. It says nothing about crews, and it gives the army no money to train them.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "kind": "assessment",
+      "text": "One outlet reports that only a third of the operators are ready. If that is right, one station could open on time and the others could not. The government gains a headline this winter. The army will carry the blame in the spring.",
+      "source_ids": [
+        "s2"
+      ]
+    },
+    {
+      "kind": "speculation",
+      "text": "The likeliest outcome is a quiet change to the opening date after the winter recess.",
+      "source_ids": []
+    }
+  ],
+  "counterargument": {
+    "text": "Drennia could borrow trained crews from its coast guard for a few months. If it does, all four stations could open on time and the gap would be hidden rather than solved.",
+    "source_ids": [
+      "s2"
+    ]
+  },
+  "scenarios": [
+    {
+      "title": "Late and partial",
+      "description": "One or two stations open by the deadline.",
+      "probability": 70,
+      "indicators": [
+        "The army asks for more training money before March."
+      ]
+    },
+    {
+      "title": "On time with borrowed crews",
+      "description": "The coast guard lends operators, and all four stations open.",
+      "probability": 30,
+      "indicators": [
+        "Coast guard staff begin radar courses."
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actor": "Drennia's defense ministry",
+      "action": "Publish the number of trained operators every month."
+    },
+    {
+      "actor": "Drennia's parliament",
+      "action": "Add training money to the law before the spring session."
+    }
+  ],
+  "responses": [
+    {
+      "model": "Model B",
+      "challenged_claim": "The missing piece is people, not equipment.",
+      "paragraphs": [
+        {
+          "kind": "assessment",
+          "text": "The stations matter even when they are half staffed. A neighbor that plans around Drennia's coast must now assume that it is being watched.",
+          "source_ids": [
+            "s1"
+          ]
+        },
+        {
+          "kind": "speculation",
+          "text": "The first effect may therefore come before the first full crew does.",
+          "source_ids": []
+        }
+      ]
+    },
+    {
+      "model": "Model E",
+      "challenged_claim": "The army will carry the blame in the spring.",
+      "paragraphs": [
+        {
+          "kind": "fact",
+          "text": "Drennia's 2009 lighthouse law also set a date that was missed. Parliament moved the date twice, and no minister resigned.",
+          "source_ids": [
+            "s7"
+          ]
+        },
+        {
+          "kind": "assessment",
+          "text": "That case suggests that delay carries little political cost, which makes a second delay more likely.",
+          "source_ids": [
+            "s7"
+          ]
+        }
+      ]
+    }
+  ],
+  "editor_note": "This is a short sample. It exists only to show how lists, filters, and links look in the local preview.",
+  "forecast": {
+    "id": "SAMPLE-2026-12-19",
+    "statement": "Fewer than three of Drennia's four new radar stations will be in service on May 31, 2027.",
+    "probability": 70,
+    "deadline": "2027-05-31"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "outlet": "Parliament of Drennia",
+      "title": "Coastal Radar Act",
+      "date": "2026-12-17",
+      "url": "https://parliament.drennia.example/acts/coastal-radar",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s2",
+      "outlet": "Drennia Herald",
+      "title": "Radar Crews Are Two-Thirds Short",
+      "date": "2026-12-18",
+      "url": "https://drennia-herald.example/defense/radar-crews",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s3",
+      "outlet": "Corvessa Ministry of Agriculture",
+      "title": "Harvest Report 2026",
+      "date": "2026-12-16",
+      "url": "https://agriculture.corvessa.example/harvest-2026",
+      "access": "full",
+      "type": "primary"
+    },
+    {
+      "id": "s4",
+      "outlet": "Ostmere Ledger",
+      "title": "Ship's Captain Describes Near-Collision",
+      "date": "2026-12-18",
+      "url": "https://ostmere-ledger.example/shipping/near-collision",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s5",
+      "outlet": "Velmora Courier",
+      "title": "Coast Guard Disputes Near-Collision Claim",
+      "date": "2026-12-18",
+      "url": "https://velmora-courier.example/shipping/near-collision",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s6",
+      "outlet": "Talvary Observer",
+      "title": "Bank Restores Payments From Corvessa",
+      "date": "2026-12-18",
+      "url": "https://talvary-observer.example/business/bank-payments",
+      "access": "full",
+      "type": "news"
+    },
+    {
+      "id": "s7",
+      "outlet": "Parliament of Drennia",
+      "title": "Lighthouse Act and Amendments",
+      "date": "2009",
+      "url": "https://parliament.drennia.example/acts/lighthouse",
+      "access": "full",
+      "type": "primary"
+    }
+  ]
+}
