@@ -4,7 +4,7 @@
 Publish one original, evidence-based analysis of world affairs each weekday in American English. Serve no government, party, donor, or ideology. Apply the same standards to every state.
 
 ## Choosing the story
-- Search all seven coverage areas for news from the last 48 hours.
+- Search all seven coverage areas for news from the last 48 hours. Search the lead author's field for the last seven days, because each author leads only once a week.
 - List five candidate stories and rank them by strategic consequence, not headline volume.
 - Read the last 14 issues. Do not repeat an argument unless something material has changed. If it has, say whether our earlier judgment held up.
 - Choose the story without asking for a topic.

@@ -14,6 +14,7 @@ from conftest import ROOT, errors, full_issue
 
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 GUIDE = (ROOT / "SCHEMA.md").read_text(encoding="utf-8")
+DUET = (ROOT / "DUET.md").read_text(encoding="utf-8")
 
 
 def examples(language: str) -> list[str]:
@@ -26,7 +27,7 @@ def address_of(heading: str) -> str:
     return "#" + re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
 
 
-@pytest.mark.parametrize("text", [README, GUIDE], ids=["README", "SCHEMA"])
+@pytest.mark.parametrize("text", [README, GUIDE, DUET], ids=["README", "SCHEMA", "DUET"])
 def test_every_link_leads_somewhere(text):
     headings = {address_of(heading) for heading in re.findall(r"^#+ (.+)$", text, re.MULTILINE)}
     links = re.findall(r"\]\(([^)]+)\)", text)
@@ -36,7 +37,7 @@ def test_every_link_leads_somewhere(text):
     assert missing == []
 
 
-@pytest.mark.parametrize("text", [README, GUIDE], ids=["README", "SCHEMA"])
+@pytest.mark.parametrize("text", [README, GUIDE, DUET], ids=["README", "SCHEMA", "DUET"])
 def test_every_command_exists(text):
     found = re.findall(r"python (scripts/\w+\.py)([ \w-]*)", text)
     assert found
@@ -65,3 +66,22 @@ def test_the_examples_can_be_used_as_they_are(project):
     project.write("data/corrections.json", corrections)
     assert errors(project.check(today=date(2027, 7, 1))) == ""
     assert outcomes[0]["forecast_id"] == f"F-{corrections[0]['issue']}" == "F-2027-01-05"
+
+
+def test_every_guide_has_the_same_week():
+    """The weekday decides the lead author, so no text may name another day, author, or field."""
+    fields = {model["name"]: model["specialty"] for model in json.loads((ROOT / "data/models.json").read_text(encoding="utf-8"))}
+    rules, page = ((ROOT / file).read_text(encoding="utf-8") for file in ("EDITORIAL.md", "templates/methodology.html"))
+    for day, model in zip(("Monday", "Tuesday", "Wednesday", "Thursday", "Friday"), sorted(fields), strict=True):
+        assert all(f"| {day} | {model} | {fields[model]} |" in text for text in (README, DUET)), day
+        assert f"{day}: {model}, {fields[model]}" in README  # the message for Claude Duet
+        assert f"{model} on {day}" in rules and f"{model} on {day}" in page
+
+
+def test_claude_duet_finds_every_page_and_name():
+    start = "https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/"
+    pages = set(re.findall(re.escape(start) + r"([\w./-]+)", README + DUET))
+    assert {"DUET.md", "EDITORIAL.md", "SCHEMA.md", "data/models.json", "content/samples/2026-12-21.json"} == pages
+    assert [page for page in pages if not (ROOT / page).is_file()] == []
+    check = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"))["jobs"]["check"]["name"]
+    assert f"**{check}**" in DUET and "Never merge" in DUET and "Never merge" in README

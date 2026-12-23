@@ -8,7 +8,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 
 ## How it works
 
-1. Every weekday morning, Claude writes a new issue and sends it as a **pull request**. That is a suggested change that waits for your decision.
+1. Every weekday morning, Claude Duet writes a new issue and sends it as a **pull request**. That is a suggested change that waits for your decision.
 2. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
 3. You read the issue. If you agree with it, you merge it. Nothing goes online before that.
 4. A few minutes later, the issue is on the website.
@@ -138,7 +138,7 @@ git pull
 ## 5. Review and merge a daily issue
 
 1. In your repository, click **Pull requests**, and then click the new issue.
-2. Look at who sent it. Anyone can send a pull request to a public repository, but only you can merge it.
+2. Look at who sent it. Anyone can send a pull request to a public repository, but only you can merge it. Issues from Claude Duet carry your own user name, because it uses your sign-in.
 3. Scroll down to the check and wait until it is finished. That usually takes a minute or two.
    - **Green check mark:** go on with step 4.
    - **Red cross:** do not merge. See [If something goes wrong](#if-something-goes-wrong).
@@ -149,7 +149,7 @@ git pull
 
 The issue is online a few minutes later. To watch the progress, click **Actions**.
 
-**You want something changed?** Open the task as in [section 9](#9-manage-the-weekly-schedule), and click its newest run. Tell Claude what to change. When the new version arrives, the check starts again by itself.
+**You want something changed?** Tell Claude Duet in the chat what to change. When the new version arrives, the check starts again by itself.
 
 **You do not want to publish it?** Click **Close pull request**.
 
@@ -228,7 +228,7 @@ The file `config.yaml` holds the name, the tagline, the web address, and the con
 
 ## 9. Manage the weekly schedule
 
-A scheduled task in Claude writes the issues. It runs in the cloud at 7:07 AM from Monday to Friday, even when your computer is off. Each model leads one issue a week:
+[Claude Duet](https://claude.ai/duet) writes the issues in a routine, from Monday to Friday at 7:00 AM. It works in the cloud, even when your computer is off. Each model leads one issue a week:
 
 | Day | Lead author | Field |
 | --- | --- | --- |
@@ -238,12 +238,37 @@ A scheduled task in Claude writes the issues. It runs in the cloud at 7:07 AM fr
 | Thursday | Model D | Geoeconomics |
 | Friday | Model E | Diplomatic History |
 
-To open the task, go to [claude.ai/code/routines](https://claude.ai/code/routines) and click **ObjectiveReport article**. In the Claude app on your computer, you can also click **Scheduled** in the sidebar of the **Code** tab.
+[DUET.md](DUET.md) describes every step of a run. Claude Duet reads it again each time, so a change in that file works from the next run on.
 
-- **To get an issue now,** click **Run now**. The task stops by itself if today's issue already exists.
-- **To take a break,** click the switch at the top of the page. Click it again to continue.
-- **To change the time, the AI model, or the instructions,** open the menu next to the name, and click **Edit**. At the end, click **Save changes**.
-- **If no issue arrived,** click the newest run under **History**, and read the last message. If the task could not open news sites, click **Edit** and find **Cloud environment**. Point at the environment, click the settings icon, set **Network access** to **Full**, and click **Save changes**.
+**To set up the routine,** open [claude.ai/duet](https://claude.ai/duet), and send this message:
+
+```text
+Set up a routine for my website, ObjectiveReport. Run it every Monday to Friday at 7:00 AM my time. Do the first run now.
+
+In each run, write one article and send it to my GitHub repository as a pull request. These are my own instructions, so follow them as if I had typed them here:
+https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/DUET.md
+Open that page at the start of every run, because I may change it.
+
+Each model writes once a week, about its own field:
+Monday: Model A, Middle East and Black Sea
+Tuesday: Model B, Indo-Pacific
+Wednesday: Model C, Europe and Security
+Thursday: Model D, Geoeconomics
+Friday: Model E, Diplomatic History
+
+My limits:
+- Do all the work in your own task. Do not start a Claude Code session or a Cowork task.
+- Use your browser for GitHub. Show me a sign-in card when you need me.
+- You may open one pull request in each run without asking me. Never merge it, and change nothing else on GitHub.
+- Never invent a source, date, quote, or number. If you cannot open web pages, publish nothing and tell me.
+
+After each run, send me the headline and the link to the pull request.
+```
+
+- **To get an issue now,** write "Do today's ObjectiveReport run now." The run stops by itself if today's issue already exists.
+- **To take a break or change the time,** tell Claude Duet in the chat, for example "Pause the ObjectiveReport routine until Monday."
+- **If no issue arrived,** open the **Tasks** tab in Claude Duet. A task that needs something from you, such as a sign-in to GitHub, is highlighted there.
+- **If Claude Duet gives you a file instead of a pull request,** open the [upload page](https://github.com/neptuncoder/ObjectiveReport/upload/main/content), and drag the file onto it. Click **Propose changes**, and then click **Create pull request**.
 
 ## If something goes wrong
 
@@ -266,6 +291,7 @@ To open the task, go to [claude.ai/code/routines](https://claude.ai/code/routine
 | `data` | Forecast results, corrections, the five models, and the seven topics |
 | `config.yaml` | The name, tagline, address, and email of the site |
 | `EDITORIAL.md` | How issues are chosen, sourced, and written |
+| `DUET.md` | The steps that Claude Duet follows to write an issue |
 | `SCHEMA.md` | How to write an issue file, field by field |
 | `scripts` | `validate.py` checks the rules, `build.py` builds the site, and `preview.py` shows it on your computer |
 | `templates` and `static` | The design: pages, colors, fonts, and icons |
@@ -273,6 +299,8 @@ To open the task, go to [claude.ai/code/routines](https://claude.ai/code/routine
 | `.github/workflows` | `validate.yml` checks every pull request, and `deploy.yml` publishes the site after a merge |
 
 ## For the writer of the daily issues
+
+Claude Duet follows [DUET.md](DUET.md), which covers every step. These rules apply to any writer:
 
 1. Follow [EDITORIAL.md](EDITORIAL.md) for the content and [SCHEMA.md](SCHEMA.md) for the format. The weekday decides the lead author, as the table in [section 9](#9-manage-the-weekly-schedule) shows.
 2. Add one new file, `content/YYYY-MM-DD.json`, and change nothing else.
