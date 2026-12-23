@@ -41,7 +41,8 @@ def test_github_gives_only_the_permissions_that_are_needed():
     for workflow in WORKFLOWS.values():
         assert workflow["permissions"] == {"contents": "read"}
     extra = {name: job["permissions"] for workflow in WORKFLOWS.values() for name, job in workflow["jobs"].items() if "permissions" in job}
-    assert extra == {"deploy": {"pages": "write", "id-token": "write"}}
+    assert extra == {"deploy": {"pages": "write", "id-token": "write"},
+                     "publish": {"contents": "write", "pull-requests": "read", "actions": "write"}}
     assert not any("secrets." in text or "write-all" in text for text in TEXTS.values())
 
 

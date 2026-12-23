@@ -213,7 +213,7 @@ def test_the_record_before_the_first_forecast(sites, project, brief):
     ("which material is excluded", "Think tank reports, commentary, podcasts, and social media posts"),
     ("how raw data is used", "We take the numbers, not the story told about them."),
     ("all analysis is AI-written", "AI models write every analysis on this site."),
-    ("a human reviews each issue", "A person reviews each issue before it is published."),
+    ("a human reviews each issue", "No person reviews an issue before it is published."),
     ("the limits of the approach", "AI makes mistakes."),
 ])
 def test_the_methodology_covers_every_required_point(sites, point, sentence):
@@ -233,7 +233,7 @@ def test_the_labels_mean_the_same_everywhere(sites):
 
 def test_about_says_who_writes_and_how_to_reach_us(sites):
     page = sites["empty"].page("about/")
-    assert "Five AI models write under code names" in page.text and "A person reviews each issue" in page.one("main").text
+    assert "Five AI models write under code names" in page.text and "No person reviews an issue" in page.one("main").text
     addresses = [link.attrs["href"] for link in page.one("main").all("a")]
     assert "mailto:desk@example.com" in addresses and f"{BASE}/feed.xml" in addresses
 

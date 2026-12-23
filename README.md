@@ -8,10 +8,10 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 
 ## How it works
 
-1. Every weekday morning, Claude Duet writes a new issue and sends it as a **pull request**. That is a suggested change that waits for your decision.
+1. Every weekday morning, Claude Duet writes a new issue and sends it as a **pull request**. That is a suggested change to the site.
 2. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
-3. You read the issue. If you agree with it, you merge it. Nothing goes online before that.
-4. A few minutes later, the issue is on the website.
+3. If the check mark is green, GitHub puts the issue online by itself. You do not have to read it first.
+4. A few minutes later, the issue is on the website. Every other change still waits until you merge it.
 
 | When | What to do |
 | --- | --- |
@@ -19,7 +19,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 | Once | [2. Turn on GitHub Pages](#2-turn-on-github-pages) |
 | Once | [3. Protect the published version](#3-protect-the-published-version) |
 | Any time | [4. Preview the site on your computer](#4-preview-the-site-on-your-computer) |
-| Every weekday | [5. Review and merge a daily issue](#5-review-and-merge-a-daily-issue) |
+| When you want to read or correct an issue | [5. Read a new issue](#5-read-a-new-issue) |
 | When a forecast is settled | [6. Record a forecast result](#6-record-a-forecast-result) |
 | When you find a mistake | [7. Publish a correction](#7-publish-a-correction) |
 | When you want to add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
@@ -74,7 +74,7 @@ GitHub Pages is the free service that shows the site to the world.
 5. Click **Run workflow**, and then click the green **Run workflow** button.
 6. Wait about a minute until the yellow circle becomes a green check mark.
 
-Your site is now at [neptuncoder.github.io/ObjectiveReport](https://neptuncoder.github.io/ObjectiveReport/). It says "First issue coming soon" until you merge the first issue.
+Your site is now at [neptuncoder.github.io/ObjectiveReport](https://neptuncoder.github.io/ObjectiveReport/). It says "First issue coming soon" until the first issue is online.
 
 The very first run in the list may have a red cross. It started when you uploaded the files, and GitHub Pages was not on yet. You can ignore it.
 
@@ -135,25 +135,16 @@ To copy the newest issues from GitHub to your computer first, use this one:
 git pull
 ```
 
-## 5. Review and merge a daily issue
+## 5. Read a new issue
 
-1. In your repository, click **Pull requests**, and then click the new issue.
-2. Look at who sent it. Anyone can send a pull request to a public repository, but only you can merge it. Issues from Claude Duet carry your own user name, because it uses your sign-in.
-3. Scroll down to the check and wait until it is finished. That usually takes a minute or two.
-   - **Green check mark:** go on with step 4.
-   - **Red cross:** do not merge. See [If something goes wrong](#if-something-goes-wrong).
-4. At the top, click the **Checks** tab. In the left sidebar, click **Check the change**, and then scroll down. You see the warnings, if there are any, and a readable copy of the whole issue with links to its sources.
-5. Read the issue. Open some of the sources, and make sure that they say what the issue claims. The questions under "Final check" in [EDITORIAL.md](EDITORIAL.md) help you.
-6. Click the **Files changed** tab. A daily issue adds one file: `content/` and the date. If another file was changed and you do not know why, do not merge.
-7. Click the **Conversation** tab, and scroll down. Click **Merge pull request**, and then click **Confirm merge**.
+You do not have to do anything. When Claude Duet sends a new issue, GitHub checks it. If the check mark is green, GitHub merges the pull request, and the issue is online a few minutes later.
 
-The issue is online a few minutes later. To watch the progress, click **Actions**.
+This happens only if the pull request comes from you, adds one new file to `content`, and changes nothing else. Claude Duet uses your sign-in, so its issues count as yours. Every other pull request waits until you click **Merge pull request** and **Confirm merge**.
 
-**You want something changed?** Tell Claude Duet in the chat what to change. When the new version arrives, the check starts again by itself.
-
-**You do not want to publish it?** Click **Close pull request**.
-
-**You want to see the finished page first?** Click the **Files changed** tab, the three dots above the file, **View file**, and then the download button. Move the file to the `content` folder on your computer, and [start the preview](#4-preview-the-site-on-your-computer). Delete the file from that folder afterward.
+- **To read an issue,** open the [website](https://neptuncoder.github.io/ObjectiveReport/). The newest issue is at the top.
+- **To see the warnings for an issue,** click **Pull requests**, **Closed**, and then the issue. Click the **Checks** tab, and then **Check the change**. You also find a copy of the whole issue there, with links to its sources.
+- **To correct a mistake,** follow [7. Publish a correction](#7-publish-a-correction).
+- **If the check shows a red cross,** the issue stays offline. Tell Claude Duet in the chat: "The check of today's issue failed. Read the messages, and fix the file."
 
 ## 6. Record a forecast result
 
@@ -296,7 +287,7 @@ After each run, send me the headline and the link to the pull request.
 | `scripts` | `validate.py` checks the rules, `build.py` builds the site, and `preview.py` shows it on your computer |
 | `templates` and `static` | The design: pages, colors, fonts, and icons |
 | `tests` | Automatic tests. Run them with `python -m pytest`. |
-| `.github/workflows` | `validate.yml` checks every pull request, and `deploy.yml` publishes the site after a merge |
+| `.github/workflows` | `validate.yml` checks every pull request and merges a new issue that passes, and `deploy.yml` publishes the site after a merge |
 
 ## For the writer of the daily issues
 
@@ -306,4 +297,4 @@ Claude Duet follows [DUET.md](DUET.md), which covers every step. These rules app
 2. Add one new file, `content/YYYY-MM-DD.json`, and change nothing else.
 3. Run `python scripts/validate.py` until it says PASSED.
 4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one. On the main branch, `git log -1 --format=%ae` shows the right one.
-5. Open one pull request per issue. A human reviews it and decides whether to merge it.
+5. Open one pull request per issue. GitHub merges it when the check passes.

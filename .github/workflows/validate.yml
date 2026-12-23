@@ -1,4 +1,5 @@
-# Runs on every pull request. It publishes nothing.
+# Runs on every pull request. A new issue from the owner goes online by itself if it passes.
+# Every other pull request waits until a person merges it.
 # A red cross means "do not merge yet". Click it to read why.
 name: Check the change
 
@@ -39,3 +40,38 @@ jobs:
 
       - name: Build the site as a trial
         run: python scripts/build.py
+
+  publish:
+    name: Publish a new issue
+    needs: check
+    # Only the owner's own pull requests, sent from this repository. Nobody else can use this.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.base.ref == 'main' &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: # only this job may merge a pull request and start "Publish the site"
+      contents: write
+      pull-requests: read
+      actions: write
+    steps:
+      - name: Merge it if it adds one issue and changes nothing else
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          CHECKED: ${{ github.event.pull_request.head.sha }} # exactly the version that passed the check
+        run: |
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" --jq '.[] | .status + " " + .filename')
+          one_new_issue='^added content/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$'
+          if [[ ! "$files" =~ $one_new_issue ]]; then
+            echo "This is not one new issue, so it waits until a person merges it."
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5; do
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/merge" -f merge_method=merge -f sha="$CHECKED" && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 10
+          done
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

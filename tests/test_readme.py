@@ -85,3 +85,21 @@ def test_claude_duet_finds_every_page_and_name():
     assert [page for page in pages if not (ROOT / page).is_file()] == []
     check = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"))["jobs"]["check"]["name"]
     assert f"**{check}**" in DUET and "Never merge" in DUET and "Never merge" in README
+
+
+def test_only_one_new_issue_from_the_owner_goes_online_by_itself():
+    job = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"))["jobs"]["publish"]
+    assert job["needs"] == "check"
+    assert job["permissions"] == {"contents": "write", "pull-requests": "read", "actions": "write"}
+    for rule in ("head.repo.full_name == github.repository", "user.login == github.repository_owner", "base.ref == 'main'"):
+        assert f"github.event.pull_request.{rule}" in job["if"]
+    pattern = re.search(r"one_new_issue='(.+?)'", job["steps"][0]["run"])[1]
+    assert re.search(pattern, "added content/2027-01-05.json")
+    for files in ("modified content/2027-01-05.json", "removed content/2027-01-05.json", "added content/samples/2027-01-05.json", "",
+                  "added content/2027-01-05.json\nadded content/2027-01-06.json", "modified EDITORIAL.md\nadded content/2027-01-05.json"):
+        assert not re.search(pattern, files), files
+
+
+def test_no_text_promises_a_human_review():
+    places = [place for place in (ROOT / "templates").rglob("*") if place.is_file()] + [ROOT / "README.md", ROOT / "DUET.md"]
+    assert [place.name for place in places if re.search("A person reviews|A human reviews|Human Review", place.read_text(encoding="utf-8"))] == []
