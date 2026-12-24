@@ -5,10 +5,14 @@
 
   "type": "object",
   "required": ["type"],
-  "properties": { "type": { "enum": ["full", "brief"] } },
+  "properties": { "type": { "enum": ["full", "brief", "withdrawn"] } },
   "if": { "properties": { "type": { "const": "brief" } }, "required": ["type"] },
   "then": { "$ref": "#/$defs/brief_issue" },
-  "else": { "$ref": "#/$defs/full_issue" },
+  "else": {
+    "if": { "properties": { "type": { "const": "withdrawn" } }, "required": ["type"] },
+    "then": { "$ref": "#/$defs/withdrawn_issue" },
+    "else": { "$ref": "#/$defs/full_issue" }
+  },
 
   "$defs": {
 
@@ -135,6 +139,31 @@
       }
     },
 
+    "withdrawn_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "type", "withdrawn_on", "reason"],
+      "properties": {
+        "sample": { "const": true },
+        "date": { "$ref": "#/$defs/date" },
+        "type": { "const": "withdrawn" },
+        "withdrawn_on": { "$ref": "#/$defs/date" },
+        "reason": { "$ref": "#/$defs/text" },
+        "lead_model": { "$ref": "#/$defs/model" },
+        "forecast": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "probability", "deadline"],
+          "properties": {
+            "id": { "$ref": "#/$defs/forecast_id" },
+            "statement": { "$ref": "#/$defs/text" },
+            "probability": { "$ref": "#/$defs/probability" },
+            "deadline": { "$ref": "#/$defs/date" }
+          }
+        }
+      }
+    },
+
     "turkish_full_issue": {
       "type": "object",
       "additionalProperties": false,
@@ -241,6 +270,17 @@
         "date": { "$ref": "#/$defs/date" },
         "headline": { "$ref": "#/$defs/text" },
         "global_brief": { "$ref": "#/$defs/texts" }
+      }
+    },
+
+    "turkish_withdrawn_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "reason"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "reason": { "$ref": "#/$defs/text" },
+        "forecast": { "$ref": "#/$defs/text" }
       }
     },
 

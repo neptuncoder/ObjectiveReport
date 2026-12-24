@@ -176,7 +176,8 @@ def test_every_page_can_be_shared(sites, name):
         assert facts["og:url"] == f"{BASE_URL}/{path}" and facts["og:image"] == f"{BASE_URL}/static/icons/share.png"
         assert facts["og:site_name"] == "ObjectiveReport" and facts["twitter:card"] == "summary_large_image"
         assert facts["og:title"].strip() and facts["og:description"] == facts["description"], path
-        assert facts["og:type"] == ("article" if "issues/" in path else "website"), path
+        is_article = "issues/" in path and "2026-12-17" not in path  # that sample is only the notice of a withdrawn article
+        assert facts["og:type"] == ("article" if is_article else "website"), path
         assert facts["og:locale"] == ("tr_TR" if path.startswith("tr/") else "en_US"), path
 
 

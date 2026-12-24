@@ -19,3 +19,7 @@ contact_email: ""
 # The page where readers can report an error without knowing your email address.
 # With nothing between the quotation marks, the site shows no link.
 report_url: "https://github.com/neptuncoder/ObjectiveReport/issues/new"
+
+# Words that no article may contain, in either language, with a comma between them.
+# The check stops a new or changed issue that has one of them.
+off_limits: "Turkey, Türkiye, Turkiye, Turkish, Turk, Turks, Türk, Türkler, Ottoman, Osmanlı, Ankara, Istanbul, İstanbul, Erdogan, Erdoğan"

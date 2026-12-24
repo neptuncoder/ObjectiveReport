@@ -153,3 +153,13 @@
 
 </article>
 {%- endmacro %}
+
+{# The last part of every article. #}
+{% macro short_disclaimer() -%}
+<section class="part fine" aria-labelledby="disclaimer">
+  <div class="wrap part-grid">
+    <h2 id="disclaimer">{{ _("Disclaimer") }}</h2>
+    <p class="fine-print">{% trans full=url('disclaimer/') %}This content is provided for informational purposes only. It is not legal, financial, investment, or other professional advice, and it may contain errors. To the fullest extent permitted by law, the author and the publisher shall not be held liable for any damages arising from the use of this content. <a href="{{ full }}">Read the full disclaimer</a>{% endtrans %}</p>
+  </div>
+</section>
+{%- endmacro %}

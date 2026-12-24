@@ -24,6 +24,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 | Every weekday | [5. Publish a daily issue](#5-publish-a-daily-issue) |
 | When a forecast is settled | [6. Record a forecast result](#6-record-a-forecast-result) |
 | When you find a mistake | [7. Publish a correction](#7-publish-a-correction) |
+| When an article has to go | [Take an article down](#take-an-article-down) |
 | When you want to change a Turkish word or add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
 | When you want to change, pause, or test the schedule | [9. Manage the weekly schedule](#9-manage-the-weekly-schedule) |
 | When you are stuck | [If something goes wrong](#if-something-goes-wrong) |
@@ -139,7 +140,7 @@ git pull
 
 ## 5. Publish a daily issue
 
-After each run, Claude Duet sends you the headline, a short summary, and a link. The issue waits until you say that it can go online.
+After each run, Claude Duet sends you the headline, a short summary, a link, and a short risk list. The list names the sentences that somebody might complain about, so read at least that before you decide. The issue waits until you say that it can go online.
 
 **The easy way:** write "Publish it." to Claude Duet in that chat. You can say it in any language, such as "paylaş". It merges the pull request for you and sends you the link to the new page.
 
@@ -151,7 +152,7 @@ After each run, Claude Duet sends you the headline, a short summary, and a link.
    - **Green check mark:** go on with step 4.
    - **Red cross:** do not merge. See [If something goes wrong](#if-something-goes-wrong).
 4. At the top, click the **Checks** tab. In the left sidebar, click **Check the change**, and then scroll down. You see the warnings, if there are any, and a readable copy of the whole issue with links to its sources.
-5. Click the **Files changed** tab. A daily issue adds two files: `content/` and the date, once in English and once in Turkish with `.tr` in the name. If another file was changed and you do not know why, do not merge.
+5. Click the **Files changed** tab. A daily issue adds two files: `content/` and the date, once in English and once in Turkish with `.tr` in the name. Now and then, the missing Turkish file of an older issue comes along. If another file was changed and you do not know why, do not merge.
 6. Click the **Conversation** tab, and scroll down. Click **Merge pull request**, and then click **Confirm merge**.
 
 The issue is online a few minutes later. To watch the progress, click **Actions**.
@@ -230,11 +231,22 @@ A correction changes the issue and the public log in one pull request.
 
 The correction appears in the article and on the Corrections page.
 
+### Take an article down
+
+If somebody complains and you are not sure who is right, take the article down first, and check it later.
+
+1. Tell Claude Duet in your chat, for example: "Take down the ObjectiveReport article of January 5, 2027."
+2. A few minutes later, its page shows only the date, the reason, and the forecast. The article is gone from the lists, the search, and the feed.
+
+The forecast stays, because published forecasts are permanent. If the sentence of the forecast is the problem, tell Claude Duet to remove that sentence too. Older versions of the file stay in the history of your repository.
+
+**To take the whole site offline,** open **Settings** in your repository, and click **Pages**. Next to **Your site is live at**, click the three dots, and then click **Unpublish site**. Tell Claude Duet to pause the routine too, because the next change on `main` puts the site online again.
+
 ## 8. Change the settings
 
 Two files hold the settings:
 
-- `config.yaml` has the name, the tagline in both languages, the web address, the contact email, and the page where readers report errors.
+- `config.yaml` has the name, the tagline in both languages, the web address, the contact email, the page where readers report errors, and the words that no article may contain.
 - `data/tr.json` has the Turkish words of the site. Each line shows an English text first and its Turkish text after the colon. Change only the Turkish one.
 
 1. In your repository, open the file.
@@ -279,8 +291,9 @@ My limits:
 - Use my GitHub connection. If it does not work, use your browser, and show me a sign-in card when you need me.
 - You may open one pull request in each run without asking me. Never merge it before I tell you in this chat to publish it. Change nothing else on GitHub.
 - Never invent a source, date, quote, or number. If you cannot open web pages, publish nothing and tell me.
+- Never write about Turkey, not even in one sentence.
 
-After each run, send me the headline, a short summary, and the link to the pull request. Then wait until I tell you to publish it.
+After each run, send me the headline, a short summary, the link to the pull request, and a short list of sentences that somebody might complain about. Then wait until I tell you to publish it.
 ```
 
 - **To get an issue now,** write "Do today's ObjectiveReport run now." The run stops by itself if today's issue already exists.
@@ -298,7 +311,8 @@ After each run, send me the headline, a short summary, and the link to the pull 
 | "Awaiting approval" on a pull request | It comes from somebody new. | Look at the changed files first. If they are harmless, click it, and then click **Approve workflows to run**. |
 | A red cross on **Publish the site** | The new version was not published. The site that was online before is still there. | Click **Actions**, and then click the run to read why. If GitHub Pages was off, [turn it on](#2-turn-on-github-pages). If GitHub had a problem, click **Re-run jobs**, and then click **Re-run failed jobs**. |
 | "The preview needs a fix" | A file on your computer has a mistake. | The page names the file and the problem. Fix it, save, and refresh. |
-| You want to take back a published issue | A published forecast is permanent, so its issue is too. | [Publish a correction](#7-publish-a-correction). |
+| You want to take back a published issue | The article can go. Its forecast stays in the record. | [Take the article down](#take-an-article-down). |
+| "The text mentions ..., which is off limits for this site" | The issue contains a word from the `off_limits` line in `config.yaml`. | Tell Claude Duet to choose another story. If you want to allow the word, [change the settings](#8-change-the-settings). |
 
 ## What is in this repository
 

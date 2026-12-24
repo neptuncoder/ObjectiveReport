@@ -250,7 +250,7 @@ def test_without_an_address_nobody_is_asked_to_write(project):
     assert [(path, ask) for path in site.paths() for ask in asks if ask and ask in site.page(path).text] == []
     assert "mailto:" not in "".join(site.file(path).read_text(encoding="utf-8") for path in site.paths())
     assert site.page("about/").by_id("contact").text == "New Issues"
-    assert site.page("corrections/").one("p", cls="page-intro").text.endswith("record the change here.")
+    assert site.page("corrections/").one("p", cls="page-intro").text.endswith("we record it here.")
 
 
 def test_readers_can_report_an_error_on_github_instead(project):

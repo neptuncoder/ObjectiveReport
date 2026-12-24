@@ -1,0 +1,14 @@
+{
+  "sample": true,
+  "date": "2026-12-17",
+  "type": "withdrawn",
+  "withdrawn_on": "2026-12-19",
+  "reason": "The port office of Ostmere disputed a figure, and we could not confirm it.",
+  "lead_model": "Model D",
+  "forecast": {
+    "id": "SAMPLE-2026-12-17",
+    "statement": "Ostmere will raise its port fee again before March 31, 2027.",
+    "probability": 35,
+    "deadline": "2027-03-31"
+  }
+}

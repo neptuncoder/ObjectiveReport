@@ -70,8 +70,21 @@ class _Copy:
         self.paragraph("Raw data:", self.cites(table))
 
 
+def _notice(issue: dict) -> str:
+    """An article that was taken down. Only the reason and the forecast are left."""
+    lines = [f"## The article of {issue['date']} is withdrawn", "",
+             f"- **Withdrawn on:** {issue['withdrawn_on']}", f"- **Reason:** {as_written(issue['reason'])}"]
+    if "forecast" in issue:
+        forecast = issue["forecast"]
+        statement = as_written(forecast["statement"]) if "statement" in forecast else "The statement was taken down too."
+        lines.append(f"- **Its forecast stays in the record:** {forecast['probability']}% by {forecast['deadline']}. {statement}")
+    return "\n".join(lines) + "\n"
+
+
 def reading_copy(issue: dict) -> str:
     """The whole issue, in the same order as on the website. Only for an issue that passed the check."""
+    if issue["type"] == "withdrawn":
+        return _notice(issue)
     copy, full = _Copy(issue), issue["type"] == "full"
     topics = [issue["primary_topic"]] if "primary_topic" in issue else []
     topics += issue.get("secondary_topics", [])

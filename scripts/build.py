@@ -53,6 +53,7 @@ ACCESS = {"full": "Full access", "partial": "Partial access"}
 CONFIDENCE = {"high": "High confidence", "moderate": "Moderate confidence", "low": "Low confidence"}
 STATUS_LABELS = {"open": "Open", "correct": "Correct", "incorrect": "Incorrect", "unresolved": "Unresolved"}
 NO_VALUE = "n/a"
+NO_STATEMENT = "The statement of this forecast was taken down with its article."
 
 
 class BuildProblem(Exception):
@@ -261,6 +262,7 @@ def prepare_issue(raw: dict, *, sample: bool, models: dict, topics: dict,
     name = f"sample-{raw['date']}" if sample else raw["date"]
     issue = {
         "is_sample": sample,
+        "is_withdrawn": False,
         "is_full": raw["type"] == "full",
         "slug": name,
         "path": f"issues/{name}/",
@@ -311,6 +313,25 @@ def prepare_issue(raw: dict, *, sample: bool, models: dict, topics: dict,
     return issue
 
 
+def prepare_withdrawn(raw: dict, *, sample: bool, models: dict[str, dict], language: Language = ENGLISH) -> dict:
+    """An article that was taken down. Its page shows only the reason and the forecast."""
+    name = f"sample-{raw['date']}" if sample else raw["date"]
+    return {
+        "is_sample": sample,
+        "is_withdrawn": True,
+        "path": f"issues/{name}/",
+        "date": parse_date(raw["date"]),
+        "iso": raw["date"],
+        "date_long": language.long_date(raw["date"]),
+        "withdrawn_iso": raw["withdrawn_on"],
+        "withdrawn_long": language.long_date(raw["withdrawn_on"]),
+        "reason": raw["reason"],
+        "is_translated": not isinstance(raw["reason"], EnglishText),
+        "lead": models.get(raw.get("lead_model")),
+        "forecast": None,
+    }
+
+
 def prepare_forecast(raw: dict, issue: dict, outcomes: dict[str, dict], today: date, language: Language = ENGLISH) -> dict:
     forecast = raw["forecast"]
     deadline = parse_date(forecast["deadline"])
@@ -325,7 +346,7 @@ def prepare_forecast(raw: dict, issue: dict, outcomes: dict[str, dict], today: d
         }
     return {
         "id": forecast["id"],
-        "statement": forecast["statement"],
+        "statement": forecast["statement"] if "statement" in forecast else language.say(NO_STATEMENT),
         "probability": int(forecast["probability"]),
         "deadline": deadline,
         "deadline_iso": forecast["deadline"],
@@ -360,26 +381,34 @@ def prepare_site(content: validate.Content, *, include_samples: bool, today: dat
     if include_samples:
         groups.append((content.samples, content.sample_turkish, content.sample_outcomes, content.sample_corrections, True))
 
-    issues = []
+    issues, withdrawn = [], []
     for raw_issues, turkish, outcomes, corrections, sample in groups:
         by_id = {outcome["forecast_id"]: outcome for outcome in outcomes}
         for name, raw in raw_issues.items():
             if language.code == "tr":
                 raw = in_turkish(raw, turkish.get(name))
-            issue = prepare_issue(raw, sample=sample, models=models, topics=topics, corrections=corrections, language=language)
+            if raw["type"] == "withdrawn":
+                issue = prepare_withdrawn(raw, sample=sample, models=models, language=language)
+            else:
+                issue = prepare_issue(raw, sample=sample, models=models, topics=topics, corrections=corrections, language=language)
             issue["has_turkish"] = name in turkish
-            if issue["is_full"]:
+            if "forecast" in raw:
                 issue["forecast"] = prepare_forecast(raw, issue, by_id, today, language)
-            issues.append(issue)
+            (withdrawn if issue["is_withdrawn"] else issues).append(issue)
 
     # Newest first. On the same day, a real issue comes before a sample.
-    issues.sort(key=lambda issue: (issue["date"], not issue["is_sample"]), reverse=True)
+    def newest_first(entries: list[dict]) -> list[dict]:
+        return sorted(entries, key=lambda issue: (issue["date"], not issue["is_sample"]), reverse=True)
+
+    issues, withdrawn = newest_first(issues), newest_first(withdrawn)
     for newer, older in zip(issues, issues[1:]):
         newer["previous"], older["next"] = older, newer
 
-    forecasts = [issue["forecast"] for issue in issues if issue["forecast"]]
-    open_forecasts = sorted((f for f in forecasts if f["status"] == "open"), key=lambda f: f["deadline"])
+    # A withdrawn article leaves every list, but its forecast stays in the record.
+    forecasts = [issue["forecast"] for issue in newest_first(issues + withdrawn) if issue["forecast"]]
+    open_forecasts = sorted((f for f in forecasts if f["status"] == "open" and not f["issue"]["is_withdrawn"]), key=lambda f: f["deadline"])
     corrections = [{**entry, "article": issue} for issue in issues for entry in issue["corrections"]]
+    corrections += [{"date": issue["withdrawn_iso"], "date_long": issue["withdrawn_long"], "article": issue} for issue in withdrawn]
     corrections.sort(key=lambda entry: entry["date"], reverse=True)
 
     for topic in topics.values():
@@ -395,7 +424,7 @@ def prepare_site(content: validate.Content, *, include_samples: bool, today: dat
         model["record"] = count_results(model["forecasts"])
 
     return {
-        "issues": issues, "models": models, "topics": topics, "corrections": corrections,
+        "issues": issues, "withdrawn": withdrawn, "models": models, "topics": topics, "corrections": corrections,
         "forecasts": forecasts, "open_forecasts": open_forecasts, "record": count_results(forecasts),
     }
 
@@ -489,10 +518,12 @@ def write_pages(writer: Writer, data: dict) -> None:
         latest=issues[0] if issues else None,
         previous=issues[1:1 + HOME_PREVIOUS],
         forecasts=data["open_forecasts"][:HOME_FORECASTS],
-        open_count=len(data["open_forecasts"]),
+        open_count=data["record"]["open"],
     )
     for issue in issues:
         writer.page("issue.html", issue["path"], section="", issue=issue)
+    for issue in data["withdrawn"]:
+        writer.page("withdrawn.html", issue["path"], section="", issue=issue)
 
     months: list[dict] = []
     for issue in issues:
@@ -522,16 +553,16 @@ def write_pages(writer: Writer, data: dict) -> None:
     writer.file("feed.xml", "feed.xml", issues=[issue for issue in issues if issue["is_translated"]][:FEED_ISSUES])
 
 
-def pages_for_search_engines(writer: Writer, issues: list[dict]) -> list[dict]:
+def pages_for_search_engines(writer: Writer, data: dict) -> list[dict]:
     """The pages of one language, with the last change of each issue.
 
-    The "not found" page, the samples, and articles that are not translated yet are left out.
+    The "not found" page, the samples, withdrawn articles, and articles that are not translated yet are left out.
     """
-    by_path = {issue["path"]: issue for issue in issues}
+    by_path = {issue["path"]: issue for issue in data["issues"] + data["withdrawn"]}
     pages = []
     for path in writer.pages:
         issue = by_path.get(path)
-        if path == NOT_FOUND or (issue and (issue["is_sample"] or not issue["is_translated"])):
+        if path == NOT_FOUND or (issue and (issue["is_sample"] or issue["is_withdrawn"] or not issue["is_translated"])):
             continue
         dates = [issue["iso"], *(entry["date"] for entry in issue["corrections"])] if issue else []
         pages.append({"address": writer.absolute(path), "changed": max(dates, default=None)})
@@ -599,7 +630,7 @@ def build_site(root: Path = ROOT, folder: str = LIVE_FOLDER, *, include_samples:
             })
             write_pages(writer, data)
             pages = [language.folder + path for path in writer.pages] + pages
-            listed = pages_for_search_engines(writer, data["issues"]) + listed
+            listed = pages_for_search_engines(writer, data) + listed
         writer.file("sitemap.xml", "sitemap.xml", pages=listed)
         shutil.copytree(root / "static", work / "static")
         _swap_in(work, out)

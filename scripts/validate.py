@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -328,9 +329,9 @@ def check_issue(issue: Any, name: str, file: str, report: Report, *,
         return False
 
     kind = issue.get("type")
-    if kind not in ("full", "brief"):
+    if kind not in ("full", "brief", "withdrawn"):
         found = f"It now reads {show(kind)}." if "type" in issue else "The field is missing."
-        report.error(file, 'The "type" must be "full" or "brief".',
+        report.error(file, 'The "type" must be "full", "brief", or "withdrawn".',
                      f"{found} The rest of the file was not checked, because the type decides which fields are needed.")
         return False
 
@@ -338,6 +339,9 @@ def check_issue(issue: Any, name: str, file: str, report: Report, *,
 
     _check_date(issue, name, file, report, today)
     _check_sample_mark(issue, file, report, sample)
+    if kind == "withdrawn":
+        _check_withdrawal(issue, file, report, today)
+        return len(report.errors) == before
     _check_topics(issue, file, report)
     _check_sources(issue, file, report)
     _check_verification(issue, file, report)
@@ -371,6 +375,18 @@ def _check_sample_mark(issue, file, report, sample) -> None:
         report.error(file, "This file is in content/samples but is not marked as a sample.", 'Add "sample": true.')
     if not sample and "sample" in issue:
         report.error(file, "This is a sample issue, so it can never be published.", "Keep it in content/samples, or delete it.")
+
+
+def _check_withdrawal(issue, file, report, today) -> None:
+    """An article that was taken down keeps only its date, the reason, and its forecast."""
+    made, taken_down = parse_date(issue.get("date")), parse_date(issue.get("withdrawn_on"))
+    if made and taken_down and taken_down < made:
+        report.error(file, f"The article was withdrawn on {taken_down}, before its own date ({made}).", "Check the dates.")
+    if taken_down and taken_down > today + timedelta(days=1):
+        report.error(file, f'The date in "withdrawn_on", {taken_down}, is in the future.', "Check the date.")
+    if "forecast" in issue and "lead_model" not in issue:
+        report.error(file, "The forecast has no author.", 'Put the "lead_model" of the issue back.')
+    _check_forecast_deadline(issue, file, report)
 
 
 def _check_topics(issue, file, report) -> None:
@@ -578,6 +594,10 @@ def check_turkish(words: Any, issue: dict, name: str, file: str, report: Report,
     before = len(report.errors)
     if not isinstance(words, dict):
         report.error(file, "The file must hold the Turkish words inside braces { }.")
+        return False
+    if issue["type"] == "withdrawn" and "headline" in words:
+        report.error(file, "The article was withdrawn, but this file still has its Turkish text.",
+                     'Keep only "date", "reason", and "forecast", as SCHEMA.md explains.')
         return False
     if not check_format(words, f"turkish_{issue['type']}_issue", file, report):
         return False
@@ -940,12 +960,17 @@ def check_history(root: Path, base: str, changes: dict[str, str], content: Conte
             continue
         if new is None:
             report.error(file, f"The published forecast {forecast_id} was removed or given a new ID.",
-                         "Published forecasts are permanent. Put it back exactly as it was.")
+                         "Published forecasts are permanent. Put it back exactly as it was. SCHEMA.md explains how to take an article down.")
             continue
         for key, word in _FORECAST_WORDS.items():
-            if old[key] != new[key]:
-                report.error(file, f"The {word} of the published forecast {forecast_id} was changed from {show(old[key])} to {show(new[key])}.",
-                             "Published forecasts are permanent. Put it back exactly as it was.")
+            if old[key] == new[key]:
+                continue
+            if key == "statement" and new[key] is None and content.issues[new["issue"]].get("type") == "withdrawn":
+                report.warning(file, f"The statement of the published forecast {forecast_id} was taken down with its article.",
+                               "Do this only if the statement itself is the problem.")
+                continue
+            report.error(file, f"The {word} of the published forecast {forecast_id} was changed from {show(old[key])} to {show(new[key])}.",
+                         "Published forecasts are permanent. Put it back exactly as it was.")
 
     old_outcomes = _published(root, base, OUTCOMES_FILE) if OUTCOMES_FILE in changes else None
     if isinstance(old_outcomes, list):
@@ -970,14 +995,17 @@ def check_history(root: Path, base: str, changes: dict[str, str], content: Conte
     if CORRECTIONS_FILE not in changes:
         logged = set()
     for name, old in old_issues.items():
-        file = f"content/{name}.json"
+        file, new = f"content/{name}.json", content.issues.get(name)
         if changes[file] == "D":
             report.warning(file, "A published issue was deleted.", "Links to it will stop working.")
-        elif content.issues.get(name) != old and name not in logged:
+        elif new and new.get("type") == "withdrawn":
+            if old.get("type") != "withdrawn":
+                report.note(f"The article of {name} is withdrawn. Its pages will show only a short notice.")
+        elif new != old and name not in logged:
             report.warning(file, "A published issue was changed, but no correction was logged.",
                            f"If this fixes an error, add an entry to {CORRECTIONS_FILE}.")
         turkish = f"content/{name}{TURKISH_END}"
-        if name in content.turkish and turkish not in changes and list(_all_texts(content.issues.get(name))) != list(_all_texts(old)):
+        if name in content.turkish and turkish not in changes and list(_all_texts(new)) != list(_all_texts(old)):
             report.warning(file, "The English text of a published issue was changed, but its Turkish text was not.",
                            f"If the meaning changed, correct {turkish} too.")
 
@@ -992,6 +1020,43 @@ def check_history(root: Path, base: str, changes: dict[str, str], content: Conte
         if isinstance(old, dict) and new and new.get("forecast") != old.get("forecast"):
             report.warning(file, f"The Turkish text of a published forecast was changed from {show(old.get('forecast'))} to {show(new.get('forecast'))}.",
                            "Change it only to correct the translation. The meaning must stay the same.")
+
+
+# --------------------------------------------------------------------------
+# Words that no article may contain. The list is in config.yaml.
+# --------------------------------------------------------------------------
+
+def _shown_texts(value: Any, path: tuple = ()) -> Iterable[tuple[tuple, str]]:
+    """Every text of a file that readers can see, with its place."""
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if name not in ("url", "id", "source_ids", "date", "deadline"):
+                yield from _shown_texts(item, (*path, name))
+    elif isinstance(value, list):
+        for number, item in enumerate(value):
+            yield from _shown_texts(item, (*path, number))
+    elif isinstance(value, str):
+        yield path, value
+
+
+def check_off_limits(content: Content, words: tuple[str, ...], changes: dict[str, str] | None, report: Report) -> None:
+    """Stop a new or changed issue that contains one of the words. Older issues stay as they are."""
+    if not words:
+        return
+    pattern = re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, words))})(?!\w)", re.IGNORECASE)
+    files = {f"content/{name}{end}": data for end, issues in ((".json", content.issues), (TURKISH_END, content.turkish))
+             for name, data in issues.items()}
+    for file, data in sorted(files.items()):
+        if changes is not None and file not in changes:
+            continue
+        found = {path: hits for path, text in _shown_texts(data) if (hits := pattern.findall(unicodedata.normalize("NFC", text)))}
+        if not found:
+            continue
+        used = dict.fromkeys(show(hit) for hits in found.values() for hit in hits)
+        places = [place(path, data) for path in found]
+        more = f"; and {len(places) - 3} more" if len(places) > 3 else ""
+        report.error(file, f"The text mentions {join_words(used)}, which is off limits for this site. Look at: {'; '.join(places[:3])}{more}.",
+                     "Choose another story. Take out only the mention if the article stays complete and fair without it.")
 
 
 # --------------------------------------------------------------------------
@@ -1037,7 +1102,7 @@ def check_links(links: dict[str, list[tuple[str, str]]], report: Report) -> None
 def run(root: Path = ROOT, *, base: str | None = None, links: str = "changed", history: bool = True,
         repository: str | None = None, today: date | None = None) -> tuple[Report, Content]:
     """Check the whole project. "links" is "changed", "all", or "none"."""
-    report, content = Report(), Content()
+    report, content, config = Report(), Content(), None
     today = today or today_utc()
 
     try:
@@ -1078,6 +1143,8 @@ def run(root: Path = ROOT, *, base: str | None = None, links: str = "changed", h
             content.changed = [name for name in content.issues if f"content/{name}.json" in changes]
             content.changed_turkish = [name for name in content.turkish if f"content/{name}{TURKISH_END}" in changes]
             check_history(root, commit, changes, content, report, unreadable=names - set(content.issues))
+        if config:  # not while the site is built, so an old article never stops a new one
+            check_off_limits(content, config.off_limits_words, changes, report)
     _untranslated(content.issues, turkish_names, changes, report)
 
     if links != "none":
