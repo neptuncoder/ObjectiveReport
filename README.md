@@ -10,10 +10,12 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 
 ## How it works
 
-1. Every weekday morning, Claude Duet writes a new issue in both languages and sends it as a **pull request**. That is a suggested change that waits for your decision.
-2. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
-3. When you want the issue online, tell Claude Duet to publish it. Nothing goes online before that.
-4. A few minutes later, the issue is on the website.
+1. Every weekday morning, Claude Duet writes a new issue in both languages. It sends you the whole article in its chat, as one PDF in Turkish and one in English.
+2. When you want the issue online, write "Publish it." or "paylaş" there. Before that, nothing goes to the website or to GitHub.
+3. Claude Duet sends the issue to GitHub as a **pull request**. That is a suggested change to the website. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
+4. A few minutes later, the issue is on the website, and you get the link in the chat.
+
+You do not have to open GitHub for any of this.
 
 | When | What to do |
 | --- | --- |
@@ -140,11 +142,15 @@ git pull
 
 ## 5. Publish a daily issue
 
-After each run, Claude Duet sends you the headline, a short summary, a link, and a short risk list. The list names the sentences that somebody might complain about, so read at least that before you decide. The issue waits until you say that it can go online.
+After each run, Claude Duet sends you the whole article in its chat, as one PDF in Turkish and one in English. With them come a short summary and a short risk list. The list names the sentences that somebody might complain about, so read at least that before you decide.
 
-**The easy way:** write "Publish it." to Claude Duet in that chat. You can say it in any language, such as "paylaş". It merges the pull request for you and sends you the link to the new page.
+- **To publish the article,** write "Publish it." in that chat. You can say it in any language, such as "paylaş". Claude Duet does the rest on GitHub, and it sends you the link to the new page a few minutes later. If it asks whether it may use GitHub for this, say yes.
+- **To change something,** tell Claude Duet in the chat what to change. It sends you new PDF files.
+- **If you do not want the article,** say so. It never leaves the chat.
 
-**By hand:**
+### Finish it by hand
+
+You need this only if Claude Duet has opened the pull request but cannot finish the job.
 
 1. In your repository, click **Pull requests**, and then click the new issue.
 2. Look at who sent it. Anyone can send a pull request to a public repository, but only you can merge it. Issues from Claude Duet carry your own user name, because it uses your sign-in.
@@ -155,13 +161,7 @@ After each run, Claude Duet sends you the headline, a short summary, a link, and
 5. Click the **Files changed** tab. A daily issue adds two files: `content/` and the date, once in English and once in Turkish with `.tr` in the name. Now and then, the missing Turkish file of an older issue comes along. If another file was changed and you do not know why, do not merge.
 6. Click the **Conversation** tab, and scroll down. Click **Merge pull request**, and then click **Confirm merge**.
 
-The issue is online a few minutes later. To watch the progress, click **Actions**.
-
-**You want something changed?** Tell Claude Duet in the chat what to change. When the new version arrives, the check starts again by itself.
-
-**You do not want to publish it?** Click **Close pull request**.
-
-**You want to see the finished page first?** Click the **Files changed** tab, the three dots above a file, **View file**, and then the download button. Do the same with the other file. Move both to the `content` folder on your computer, and [start the preview](#4-preview-the-site-on-your-computer). Delete them from that folder afterward.
+The issue is online a few minutes later. To watch the progress, click **Actions**. If you do not want to publish it, click **Close pull request** instead.
 
 ## 6. Record a forecast result
 
@@ -275,7 +275,7 @@ Two files hold the settings:
 ```text
 Set up a routine for my website, ObjectiveReport. Run it every Monday to Friday at 7:00 AM my time. Do the first run now.
 
-In each run, write one article in English and in Turkish, and send both versions to my GitHub repository in one pull request. These are my own instructions, so follow them as if I had typed them here:
+In each run, write one article in English and in Turkish, and send me both versions in this chat as PDF files. These are my own instructions, so follow them as if I had typed them here:
 https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/DUET.md
 Open that page at the start of every run, because I may change it.
 
@@ -288,18 +288,18 @@ Friday: Model E, Diplomatic History
 
 My limits:
 - Do all the work in your own task. Do not start a Claude Code session or a Cowork task.
-- Use my GitHub connection. If it does not work, use your browser, and show me a sign-in card when you need me.
-- You may open one pull request in each run without asking me. Never merge it before I tell you in this chat to publish it. Change nothing else on GitHub.
+- Put nothing on GitHub or on the website before I tell you in this chat to publish the article. That is then my permission to open the pull request of this one article, and to merge it after the check has passed. Never merge anything else, and change nothing else on GitHub.
+- Use my GitHub connection for this. If it does not work, use your browser, and show me a sign-in card when you need me.
 - Never invent a source, date, quote, or number. If you cannot open web pages, publish nothing and tell me.
 - Never write about Turkey, not even in one sentence.
 
-After each run, send me the headline, a short summary, the link to the pull request, and a short list of sentences that somebody might complain about. Then wait until I tell you to publish it.
+With each article, send me a short summary and a short list of sentences that somebody might complain about. Then wait until I tell you to publish it.
 ```
 
 - **To get an issue now,** write "Do today's ObjectiveReport run now." The run stops by itself if today's issue already exists.
 - **To take a break or change the time,** tell Claude Duet in the chat, for example "Pause the ObjectiveReport routine until Monday."
 - **If no issue arrived,** open the **Tasks** tab in Claude Duet. A task that needs something from you, such as a sign-in to GitHub, is highlighted there.
-- **If Claude Duet gives you files instead of a pull request,** open the [upload page](https://github.com/neptuncoder/ObjectiveReport/upload/main/content), and drag the files onto it. Click **Propose changes**, and then click **Create pull request**.
+- **If Claude Duet cannot use GitHub,** it gives you two files that end in `.json`. Open the [upload page](https://github.com/neptuncoder/ObjectiveReport/upload/main/content), and drag them onto it. Click **Propose changes**, and then click **Create pull request**. After that, [finish it by hand](#finish-it-by-hand).
 
 ## If something goes wrong
 
@@ -338,4 +338,4 @@ Claude Duet follows [DUET.md](DUET.md), which covers every step. These rules app
 2. Add two new files, `content/YYYY-MM-DD.json` in English and `content/YYYY-MM-DD.tr.json` in Turkish, and change nothing else.
 3. Run `python scripts/validate.py` until it says PASSED.
 4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one. On the main branch, `git log -1 --format=%ae` shows the right one.
-5. Open one pull request per issue. It waits there until the publisher says that it can go online.
+5. Send the publisher the finished article first. Open one pull request per issue, and only after the publisher says that it can go online.
