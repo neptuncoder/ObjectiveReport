@@ -1,12 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Corrections | {{ site.site_name }}{% endblock %}
-{% block description %}Every correction {{ site.site_name }} has made: the date, the article, what was wrong, and what changed.{% endblock %}
+{% block title %}{{ _("Corrections") }} | {{ site.site_name }}{% endblock %}
+{% block description %}{% trans name=site.site_name %}Every correction {{ name }} has made: the date, the article, what was wrong, and what changed.{% endtrans %}{% endblock %}
 {% block main %}
 <div class="page-head night">
   {{ ui.backdrop() }}
   <div class="wrap">
-    <h1 class="page-title">Corrections</h1>
-    <p class="page-intro">When we get something wrong, we fix the article and record the change here.{% if site.contact_email %} If you find an error, write to <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.{% endif %}</p>
+    <h1 class="page-title">{{ _("Corrections") }}</h1>
+    <p class="page-intro">{% trans %}When we get something wrong, we fix the article and record the change here.{% endtrans %}</p>
+    {% if site.contact_email or site.report_url %}
+    <p class="fine-print">{% trans %}Tell us if you find an error, or if an article affects your rights.{% endtrans %} {{ ui.how_to_reach_us() }}</p>
+    {% endif %}
   </div>
 </div>
 {% if corrections %}
@@ -14,12 +17,12 @@
   <ol class="log">
     {% for entry in corrections %}
     <li>
-      <p class="meta"><time datetime="{{ entry.date }}">{{ entry.date_long }}</time>{{ ui.sample_mark(entry.article) }}</p>
+      <p class="meta"><time datetime="{{ entry.date }}">{{ entry.date_long }}</time>{{ ui.marks(entry.article) }}</p>
       <div>
         <h2><a href="{{ url(entry.article.path) }}">{{ entry.article.headline|typo }}</a></h2>
         <dl>
-          <div><dt>What was wrong</dt><dd>{{ entry.what_was_wrong|typo }}</dd></div>
-          <div><dt>What changed</dt><dd>{{ entry.what_changed|typo }}</dd></div>
+          <div><dt>{{ _("What was wrong") }}</dt><dd>{{ entry.what_was_wrong|typo }}</dd></div>
+          <div><dt>{{ _("What changed") }}</dt><dd>{{ entry.what_changed|typo }}</dd></div>
         </dl>
       </div>
     </li>
@@ -27,6 +30,6 @@
   </ol>
 </div>
 {% else %}
-<div class="wrap page-body"><p class="plain-text">No corrections have been made yet.</p></div>
+<div class="wrap page-body"><p class="plain-text">{{ _("No corrections have been made yet.") }}</p></div>
 {% endif %}
 {% endblock %}

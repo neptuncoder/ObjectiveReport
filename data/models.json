@@ -5,7 +5,13 @@
     "symbol": "triangle",
     "lens": "Regional balance of power, geography, and domestic politics.",
     "method": "Starts with the map and the regional balance of power. Then asks how domestic politics narrows the choices each leader can actually make.",
-    "blind_spot": "Underrates economic forces."
+    "blind_spot": "Underrates economic forces.",
+    "tr": {
+      "specialty": "Orta Doğu ve Karadeniz",
+      "lens": "Bölgesel güç dengesi, coğrafya ve iç siyaset.",
+      "method": "Haritadan ve bölgesel güç dengesinden yola çıkar. Ardından iç siyasetin, her liderin gerçekte yapabileceği tercihleri nasıl daralttığını sorar.",
+      "blind_spot": "Ekonomik etkenleri olduğundan az önemser."
+    }
   },
   {
     "name": "Model B",
@@ -13,7 +19,13 @@
     "symbol": "circle",
     "lens": "Great-power competition, deterrence, and alliances.",
     "method": "Starts with the strongest states and what each one is trying to prevent. Then asks whether threats and alliance promises are believable.",
-    "blind_spot": "Sees every issue as US-China rivalry."
+    "blind_spot": "Sees every issue as US-China rivalry.",
+    "tr": {
+      "specialty": "Hint-Pasifik",
+      "lens": "Büyük güç rekabeti, caydırıcılık ve ittifaklar.",
+      "method": "En güçlü devletlerden ve her birinin neyi önlemeye çalıştığından yola çıkar. Ardından tehditlerin ve ittifak vaatlerinin inandırıcı olup olmadığını sorar.",
+      "blind_spot": "Her meselede ABD-Çin rekabetini görür."
+    }
   },
   {
     "name": "Model C",
@@ -21,7 +33,13 @@
     "symbol": "square",
     "lens": "Institutions, law, and defense capability.",
     "method": "Starts with the rules that apply and who is bound by them. Then asks whether anyone has the forces, money, and votes to act on those rules.",
-    "blind_spot": "Overestimates what institutions can enforce."
+    "blind_spot": "Overestimates what institutions can enforce.",
+    "tr": {
+      "specialty": "Avrupa ve Güvenlik",
+      "lens": "Kurumlar, hukuk ve savunma kapasitesi.",
+      "method": "Geçerli kurallardan ve bu kuralların kimi bağladığından yola çıkar. Ardından bu kuralları uygulamak için gereken kuvvete, paraya ve oya sahip biri olup olmadığını sorar.",
+      "blind_spot": "Kurumların yaptırım gücünü olduğundan fazla görür."
+    }
   },
   {
     "name": "Model D",
@@ -29,7 +47,13 @@
     "symbol": "diamond",
     "lens": "Trade, energy, sanctions, and technology.",
     "method": "Starts with who pays and who earns. Then asks how fast each side can replace what it would lose.",
-    "blind_spot": "Assumes leaders act on economic logic."
+    "blind_spot": "Assumes leaders act on economic logic.",
+    "tr": {
+      "specialty": "Jeoekonomi",
+      "lens": "Ticaret, enerji, yaptırımlar ve teknoloji.",
+      "method": "Kimin ödediğinden ve kimin kazandığından yola çıkar. Ardından her tarafın, kaybedeceği şeyin yerine ne kadar hızlı yenisini koyabileceğini sorar.",
+      "blind_spot": "Liderlerin ekonomik mantıkla hareket ettiğini varsayar."
+    }
   },
   {
     "name": "Model E",
@@ -37,6 +61,12 @@
     "symbol": "hourglass",
     "lens": "Precedent and long-term patterns.",
     "method": "Starts with comparable cases and how each one ended. Then asks what is different this time and whether the difference matters.",
-    "blind_spot": "Finds analogies too easily."
+    "blind_spot": "Finds analogies too easily.",
+    "tr": {
+      "specialty": "Diplomasi Tarihi",
+      "lens": "Emsaller ve uzun vadeli örüntüler.",
+      "method": "Benzer olaylardan ve her birinin nasıl sonuçlandığından yola çıkar. Ardından bu kez neyin farklı olduğunu ve farkın önem taşıyıp taşımadığını sorar.",
+      "blind_spot": "Olaylar arasında fazla kolay benzerlik kurar."
+    }
   }
 ]

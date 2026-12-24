@@ -35,6 +35,9 @@ channel > title::after {
   margin-top: 1em;
 }
 
+rss:lang(tr) > channel > title::before { content: "RSS Akışı"; }
+rss:lang(tr) > channel > title::after { content: "Bu sayfa, haber okuyucu uygulamalar için hazırlandı. Her yeni sayıyı uygulamanızda görmek için bu sayfanın adresini uygulamaya kopyalayın."; }
+
 channel > item { padding: 1.5em max(1.125em, 50% - 21em); }
 item + item { border-top: 1px solid var(--rule); }
 item > title { font-size: 1.333em; font-weight: 500; line-height: 1.25; text-wrap: balance; }

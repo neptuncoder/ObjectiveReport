@@ -49,7 +49,7 @@
       group.hidden = !group.querySelector("[data-entry]:not([hidden])");
     });
 
-    count.textContent = "Showing " + shown + " of " + entries.length + (entries.length === 1 ? " issue" : " issues");
+    count.textContent = count.dataset.count.replace("[shown]", shown);
     nothing.hidden = shown !== 0;
   }
 

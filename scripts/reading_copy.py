@@ -1,8 +1,8 @@
-"""A readable copy of an issue, for the person who reviews it on GitHub.
+"""A readable copy of an issue, for anyone who looks at it on GitHub.
 
 An issue file is hard to read because it is full of codes. When a pull request
 is checked, this copy appears on the summary page of the check. It is made from
-the same file that would go live, so the reviewer sees everything in it.
+the same file that would go live, so it shows everything in it.
 """
 
 from __future__ import annotations

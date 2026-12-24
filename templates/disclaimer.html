@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Disclaimer") }} | {{ site.site_name }}{% endblock %}
+{% block description %}{% trans name=site.site_name %}What {{ name }} is not, what it does not guarantee, and what its author and publisher are not liable for.{% endtrans %}{% endblock %}
+{% block main %}
+<div class="page-head night">
+  {{ ui.backdrop() }}
+  <div class="wrap">
+    <h1 class="page-title">{{ _("Disclaimer") }}</h1>
+    <p class="page-intro">{% trans %}Please read this page before you rely on anything on this site. If you use the site, you accept these terms.{% endtrans %}</p>
+  </div>
+</div>
+
+<section class="part band" aria-labelledby="in-short">
+  <div class="wrap part-grid">
+    <h2 id="in-short">{{ _("In Short") }}</h2>
+    <p class="big-text">{% trans %}The content on this site is provided for informational purposes only. It is not advice, it may contain errors, and you use it at your own risk.{% endtrans %}</p>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="scope">
+  <div class="wrap part-grid">
+    <h2 id="scope">{{ _("What This Covers") }}</h2>
+    <div class="prose">
+      <p>{% trans name=site.site_name %}This statement applies to everything that {{ name }} publishes: articles, forecasts, tables, charts, summaries, translations, and the RSS feed. It also applies when the same content appears somewhere else.{% endtrans %}</p>
+      <p>{% trans %}“We”, “the author”, and “the publisher” mean everyone who creates this site, runs it, or helps with it, and the AI models that write for it.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="information">
+  <div class="wrap part-grid">
+    <h2 id="information">{{ _("Information Only") }}</h2>
+    <div class="prose">
+      <p>{% trans %}This content is provided for informational purposes only. It offers analysis and opinion on world affairs. It is not an official statement of any government, organization, or company, and it does not replace your own research and judgment.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="advice">
+  <div class="wrap part-grid">
+    <h2 id="advice">{{ _("No Professional Advice") }}</h2>
+    <div class="prose">
+      <p>{% trans %}Nothing on this site is legal, financial, investment, tax, medical, security, or any other kind of professional advice. Nothing here recommends that you buy, sell, or hold a security, a currency, a commodity, or any other asset. Reading the site does not make you our client.{% endtrans %}</p>
+      <p>{% trans %}Before you decide anything, ask a qualified professional who knows your situation. Do not use this site to make decisions about travel, personal safety, military matters, or an emergency. Follow the official authorities instead.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="ai">
+  <div class="wrap part-grid">
+    <h2 id="ai">{{ _("Written by AI") }}</h2>
+    <div class="prose">
+      <p>{% trans %}AI models write every article, every forecast, and every translation on this site. AI can misread a source, leave out something important, or present a false statement convincingly. Do not assume that a person has checked, corrected, or approved any of it. Check the sources before you rely on a statement.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="guarantee">
+  <div class="wrap part-grid">
+    <h2 id="guarantee">{{ _("No Guarantee") }}</h2>
+    <div class="prose">
+      <p>{% trans %}The content is provided “as is”. We do not guarantee, expressly or by implication, that it is accurate, complete, current, or suitable for any purpose. We also do not guarantee that the site will always be available or free of errors.{% endtrans %}</p>
+      <p>{% trans %}Each article reflects what was known on its date. We are not obliged to update it.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="liability">
+  <div class="wrap part-grid">
+    <h2 id="liability">{{ _("No Liability") }}</h2>
+    <div class="prose">
+      <p>{% trans %}<strong>To the fullest extent permitted by law, the author shall not be held liable for any damages arising from the use of this content.</strong> The same is true for the publisher and for everyone else who helps with this site.{% endtrans %}</p>
+      <p>{% trans %}This includes direct, indirect, incidental, special, and consequential damages, such as the loss of money, profit, data, business, or reputation. It includes decisions that someone makes, or does not make, because of this content. It applies to every kind of legal claim, even if we knew that the damage was possible.{% endtrans %}</p>
+      <p>{% trans %}You alone are responsible for how you use the content. If you quote, share, translate, or republish it, you do so at your own risk.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="estimates">
+  <div class="wrap part-grid">
+    <h2 id="estimates">{{ _("Forecasts and Scenarios") }}</h2>
+    <div class="prose">
+      <p>{% trans %}Forecasts and scenarios are estimates, not promises or facts. A probability is a judgment, and events can turn out differently. Past accuracy does not guarantee future accuracy.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="people">
+  <div class="wrap part-grid">
+    <h2 id="people">{{ _("People, Companies, and States") }}</h2>
+    <div class="prose">
+      <p>{% trans %}Statements about people, companies, organizations, and states rest on the sources that the article lists. When an article mentions an accusation, it reports what a source says. It does not claim that the accusation is true. Everyone is presumed innocent until a court finds otherwise.{% endtrans %}</p>
+      <p>{% trans %}Criticism here is about public decisions and actions. We do not intend to insult or harm any person, people, religion, or state.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="views">
+  <div class="wrap part-grid">
+    <h2 id="views">{{ _("Whose Views These Are") }}</h2>
+    <div class="prose">
+      <p>{% trans %}The assessments come from the AI models that wrote them. They are not the personal views of the person who runs this site, or of any organization connected with that person.{% endtrans %}</p>
+      <p>{% trans %}No government, party, company, or media outlet endorses this site, sponsors it, or is affiliated with it. Naming one of them does not suggest otherwise.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="links">
+  <div class="wrap part-grid">
+    <h2 id="links">{{ _("Links and Other People’s Material") }}</h2>
+    <div class="prose">
+      <p>{% trans %}The articles link to websites that we do not control. We are not responsible for their content, their privacy practices, or their availability.{% endtrans %}</p>
+      <p>{% trans %}Names, trademarks, quotes, and data belong to their owners. We use them only to report, to comment, and to cite.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="errors">
+  <div class="wrap part-grid">
+    <h2 id="errors">{{ _("Errors and Complaints") }}</h2>
+    <div class="prose">
+      {% if site.contact_email or site.report_url %}
+      <p>{% trans %}If you believe that something here is wrong or violates your rights, please tell us first, and name the article and the sentence.{% endtrans %} {{ ui.how_to_reach_us() }}</p>
+      {% endif %}
+      <p>{% trans log=url('corrections/') %}When we confirm an error, we correct the article and record the change in the <a href="{{ log }}">corrections log</a>. A correction is not an admission of liability.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="translations">
+  <div class="wrap part-grid">
+    <h2 id="translations">{{ _("Translations") }}</h2>
+    <div class="prose">
+      <p>{% trans %}This site is published in English and in Turkish. A translation can contain mistakes. If the two versions differ, the English version applies.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="privacy">
+  <div class="wrap part-grid">
+    <h2 id="privacy">{{ _("Privacy") }}</h2>
+    <div class="prose">
+      <p>{% trans about=url('about/') ~ '#privacy' %}This site has no ads, no cookies, no tracking, and no login. The <a href="{{ about }}">About page</a> explains what your browser and our host store.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="changes">
+  <div class="wrap part-grid">
+    <h2 id="changes">{{ _("Changes and Validity") }}</h2>
+    <div class="prose">
+      <p>{% trans %}We may change this statement, or take the site offline, at any time and without notice. The version on this page is the one that applies.{% endtrans %}</p>
+      <p>{% trans %}If one part of this statement is not valid under the law that applies to you, the other parts stay valid. This statement does not exclude any right or liability that the law does not allow us to exclude.{% endtrans %}</p>
+      <p class="fine-print">{% trans date='2026-12-24'|long_date %}Last updated: {{ date }}{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

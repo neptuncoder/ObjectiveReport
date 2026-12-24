@@ -101,6 +101,10 @@ class Page(HTMLParser):
     def text(self) -> str:
         return self.one("body").text
 
+    @property
+    def language(self) -> str:
+        return self.one("html").attrs.get("lang", "")
+
     def shape(self) -> list[tuple]:
         """The page without its words: every tag, the names of its attributes, and what it sits in."""
         return [
@@ -159,10 +163,11 @@ class Site:
         self.base_path = "/" + base_url.split("/", 3)[3] if base_url.count("/") > 2 else ""
         self._pages: dict[str, Page] = {}
 
-    def paths(self) -> list[str]:
-        """The address of every page, written the way build.py writes it."""
+    def paths(self, language: str = "") -> list[str]:
+        """The address of every page, written the way build.py writes it, or only those in "en" or in "tr"."""
         files = (file.relative_to(self.folder).as_posix() for file in self.folder.rglob("*.html"))
-        return sorted(file.removesuffix("index.html") for file in files)
+        paths = sorted(file.removesuffix("index.html") for file in files)
+        return [path for path in paths if not language or path.startswith("tr/") == (language == "tr")]
 
     def page(self, path: str = "") -> Page:
         if path not in self._pages:

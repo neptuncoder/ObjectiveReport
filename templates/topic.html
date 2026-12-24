@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ topic.name }} | {{ site.site_name }}{% endblock %}
-{% block description %}{{ topic.description|typo }}{% endblock %}
+{% block description %}{{ topic.description|plain }}{% endblock %}
 {% block main %}
 <div class="page-head night">
   {{ ui.backdrop() }}
@@ -12,15 +12,15 @@
 <section class="part" aria-labelledby="issues">
   <div class="wrap part-grid">
     {% if topic.issues %}
-    <h2 id="issues">{{ ui.count(topic.issues|length, "Issue") }}</h2>
+    <h2 id="issues">{% trans count=topic.issues|length %}{{ count }} Issue{% pluralize %}{{ count }} Issues{% endtrans %}</h2>
     <div>
       {% for issue in topic.issues %}
       {{ ui.entry(issue) }}
       {% endfor %}
     </div>
     {% else %}
-    <h2 id="issues">No Issues Yet</h2>
-    <p class="plain-text">We have not published anything on this topic so far. The <a href="{{ url('archive/') }}">archive</a> lists every issue.</p>
+    <h2 id="issues">{{ _("No Issues Yet") }}</h2>
+    <p class="plain-text">{% trans archive=url('archive/') %}We have not published anything on this topic so far. The <a href="{{ archive }}">archive</a> lists every issue.{% endtrans %}</p>
     {% endif %}
   </div>
 </section>

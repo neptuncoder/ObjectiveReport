@@ -12,6 +12,7 @@ import pytest
 
 import build
 from conftest import BASE_URL, HOSTILE, ROOT, TODAY, brief_issue, every_kind_of_issue, full_issue
+from languages import ENGLISH, TURKISH
 from pages import Site
 
 BASE = "/some-repo"
@@ -103,7 +104,7 @@ def test_every_page_shows_the_logo_the_name_and_the_tagline(sites):
         head = page.all("header", cls="masthead")[0]
         assert len(head.all("svg", cls="logo")) == 1 and len(page.one("footer").all("svg", cls="logo")) == 1
         assert head.one(cls="brand-name").text == "ObjectiveReport"
-        assert head.one("p", cls="brand-line").text == "One analysis each day"  # from config.yaml
+        assert head.one("p", cls="brand-line").text == ("Her gün yeni bir analiz" if page.language == "tr" else "One analysis each day")
 
 
 def test_the_menu_button_opens_the_menu(sites):
@@ -165,10 +166,10 @@ def test_an_article_has_every_part_in_order(sites):
     page = sites["live"].page("issues/2027-01-04/")
     assert [heading.text for heading in page.all("h2")] == [
         "Key Judgment", "The News", "Analysis", "The Data", "Strongest Counterargument", "Scenarios",
-        "Recommended Actions", "Responses", "Editor’s Note", "Forecast", "Global Brief", "Sources", "Corrections"]
+        "Recommended Actions", "Responses", "Editor’s Note", "Forecast", "Global Brief", "Sources", "Corrections", "Disclaimer"]
     head = page.one("header", cls="issue-head").text
-    for words in ("Velmora Opens Canal Number 4", "January 4, 2027", "Model E | Diplomatic History", "1 min read",
-                  "Written by an AI model from the sources listed below."):
+    for words in ("Velmora Opens Canal Number 4", "January 4, 2027", "Corrected on January 8, 2027",
+                  "Model E | Diplomatic History", "1 min read"):
         assert words in head
     assert "Moderate confidence" in page.one("section", cls="judgment").text
 
@@ -181,7 +182,7 @@ def test_a_subheading_stands_right_above_its_paragraph(sites):
 
 def test_a_brief_has_only_the_brief_parts(sites):
     page = sites["live"].page("issues/2027-01-09/")
-    assert [heading.text for heading in page.all("h2")] == ["Global Brief", "Sources"]
+    assert [heading.text for heading in page.all("h2")] == ["Global Brief", "Sources", "Disclaimer"]
     assert "What the labels mean" in page.text and "speculation" not in page.text
 
 
@@ -221,10 +222,11 @@ def test_every_probability_ring_is_filled_to_its_number(sites):
     rings = [dial for name in ("samples", "live") for page in sites[name].pages() for dial in page.all("p", cls="dial")]
     assert len({dial.text for dial in rings}) >= 4
     for dial in rings:
-        if dial.text == "Accuracy: Not enough data.":
+        if dial.text in ("Accuracy: Not enough data.", "İsabet oranı: Yeterli veri yok."):
             assert not dial.all("circle", cls="ring-fill")
             continue
-        percent = dial.text.removeprefix("Probability: ").removesuffix("%")
+        percent = re.fullmatch("Probability: ([0-9]+)%|Olasılık: %([0-9]+)", dial.text)
+        percent = percent[1] or percent[2]
         ring = dial.one("circle", cls="ring-fill").attrs
         assert (ring["stroke-dasharray"], ring["pathlength"]) == (f"{percent} 100", "100")
 
@@ -409,16 +411,18 @@ def test_the_build_command(project, broken):
     ("Model A met Model F", "Model\u00a0A met Model F"),
     ("by June 30, 2027", "by June\u00a030, 2027"),
     ("in June 2027", "in June 2027"),
+    ("30 Haziran 2027'ye kadar", "30\u00a0Haziran 2027’ye kadar"),
     ("<b>5 > 3</b>", "<b>5 > 3</b>"),
 ])
 def test_print_style(before, after):
     assert build.print_style(before) == after
 
 
-@pytest.mark.parametrize("value, expected", [
-    ("2027-01-05", "January 5, 2027"), ("2026-12", "December 2026"), ("1994", "1994"), (TODAY, "January 10, 2027")])
-def test_long_dates(value, expected):
-    assert build.long_date(value) == expected
+@pytest.mark.parametrize("value, english, turkish", [
+    ("2027-01-05", "January 5, 2027", "5 Ocak 2027"), ("2026-12", "December 2026", "Aralık 2026"),
+    ("1994", "1994", "1994"), (TODAY, "January 10, 2027", "10 Ocak 2027")])
+def test_long_dates(value, english, turkish):
+    assert ENGLISH.long_date(value) == english and TURKISH.long_date(value) == turkish
 
 
 def test_reading_time_counts_what_a_reader_reads(full):

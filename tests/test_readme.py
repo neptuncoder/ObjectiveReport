@@ -81,7 +81,8 @@ def test_every_guide_has_the_same_week():
 def test_claude_duet_finds_every_page_and_name():
     start = "https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/"
     pages = set(re.findall(re.escape(start) + r"([\w./-]+)", README + DUET))
-    assert {"DUET.md", "EDITORIAL.md", "SCHEMA.md", "data/models.json", "content/samples/2026-12-21.json"} == pages
+    assert {"DUET.md", "EDITORIAL.md", "SCHEMA.md", "data/models.json", "content/samples/2026-12-21.json",
+            "content/samples/2026-12-21.tr.json"} == pages
     assert [page for page in pages if not (ROOT / page).is_file()] == []
     check = yaml.safe_load((ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"))["jobs"]["check"]["name"]
     assert f"**{check}**" in DUET and "Never merge" in DUET and "Never merge" in README
@@ -96,7 +97,11 @@ def test_an_issue_goes_online_only_after_the_publisher_approves_it():
     assert "contents: write" not in workflows and "/merge" not in workflows  # GitHub never merges by itself
 
 
-def test_no_text_claims_that_a_person_checks_every_issue():
-    places = [place for place in (ROOT / "templates").rglob("*") if place.is_file()] + [ROOT / "README.md", ROOT / "DUET.md"]
-    claims = "A person reviews|A human reviews|Human [Rr]eview"
-    assert [place.name for place in places if re.search(claims, place.read_text(encoding="utf-8"))] == []
+def test_no_text_claims_that_a_person_checks_the_issues():
+    """Nobody promises that. The site and its guides may not say it, in either language."""
+    places = [place for place in (ROOT / "templates").iterdir()] + [*ROOT.glob("*.md"), ROOT / "data/tr.json"]
+    claims = (r"(A|One) (person|human) (reviews|approves|checks|reads)|(editor|publisher) (reviews|approves|checks|reads)"
+              r"|human (review|approval|check)|(waits for|before|after) (your |an? )?approval"
+              r"|(insan|kişi|editör|yayıncı)[^.\"]{0,40}(inceler|onaylar|denetler|kontrol eder|onayından geç)")
+    assert re.search(claims, "A person approves each issue") and re.search(claims, "Her sayıyı bir insan yayımlanmadan önce onaylar")
+    assert [place.name for place in places if re.search(claims, place.read_text(encoding="utf-8"), re.IGNORECASE)] == []

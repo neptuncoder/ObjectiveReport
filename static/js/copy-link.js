@@ -32,8 +32,8 @@
     var address = location.href.split("#")[0];
     status.textContent = "";
     copy(address).then(
-      function () { status.textContent = "Link copied"; },
-      function () { status.textContent = "Copy this address: " + address; }
+      function () { status.textContent = status.dataset.done; },
+      function () { status.textContent = status.dataset.failed.replace("[address]", function () { return address; }); }
     );
   });
 

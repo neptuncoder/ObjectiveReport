@@ -176,6 +176,12 @@ def test_broken_json_is_explained(text, expected):
     assert expected in str(problem.value)
 
 
+@pytest.mark.parametrize("file", ["content/2027-01-05.json", "data/corrections.json", "data/models.json"])
+def test_a_file_with_nothing_but_null_is_not_ignored(project, file):
+    project.write(file, "null")
+    assert [finding.file for finding in project.check().errors] == [file]
+
+
 def test_broken_json_names_the_line(project, full):
     text = json.dumps(full, indent=2).replace('"type": "full",', '"type": "full"')
     project.write("content/2027-01-05.json", text)

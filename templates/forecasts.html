@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Forecast Record | {{ site.site_name }}{% endblock %}
-{% block description %}Every forecast {{ site.site_name }} has published, with its probability, its deadline, and its result.{% endblock %}
+{% block title %}{{ _("Forecast Record") }} | {{ site.site_name }}{% endblock %}
+{% block description %}{% trans name=site.site_name %}Every forecast {{ name }} has published, with its probability, its deadline, and its result.{% endtrans %}{% endblock %}
 {% macro accuracy(record) -%}
-{% if record.accuracy is none %}<span class="not-enough">Not enough data.</span>{% else %}{{ record.accuracy }}%{% endif %}
+{% if record.accuracy is none %}<span class="not-enough">{{ _("Not enough data.") }}</span>{% else %}{{ record.accuracy|percent }}{% endif %}
 {%- endmacro %}
 {% block main %}
 <div class="page-head night">
   <div class="wrap record-head">
     <div>
-      <h1 class="page-title">Forecast Record</h1>
-      <p class="page-intro">Every forecast we have published, right or wrong. None is ever removed.</p>
+      <h1 class="page-title">{{ _("Forecast Record") }}</h1>
+      <p class="page-intro">{% trans %}Every forecast we have published, right or wrong. None is ever removed.{% endtrans %}</p>
     </div>
     <div class="overall">
-      {{ ui.dial(record.accuracy, label="Accuracy", words="Not enough data.") }}
+      {{ ui.dial(record.accuracy, label=_("Accuracy"), words=_("Not enough data.")) }}
       <div>
-        <h2>Accuracy of all models</h2>
-        <p>{% if record.accuracy is none %}We show it after {{ enough_results }} resolved forecasts. So far, there {{ "is" if record.resolved == 1 else "are" }} {{ record.resolved }}.{% else %}{{ record.correct }} of {{ record.resolved }} resolved forecasts came true.{% endif %}</p>
+        <h2>{{ _("Accuracy of all models") }}</h2>
+        <p>{% if record.accuracy is none %}{% trans needed=enough_results, count=record.resolved %}We show it after {{ needed }} resolved forecasts. So far, there is {{ count }}.{% pluralize count %}We show it after {{ needed }} resolved forecasts. So far, there are {{ count }}.{% endtrans %}{% else %}{% trans correct=record.correct, resolved=record.resolved %}{{ correct }} of {{ resolved }} resolved forecasts came true.{% endtrans %}{% endif %}</p>
       </div>
     </div>
   </div>
@@ -23,16 +23,16 @@
 
 <section class="part band" aria-labelledby="by-model">
   <div class="wrap part-grid">
-    <h2 id="by-model">Totals by Model</h2>
+    <h2 id="by-model">{{ _("Totals by Model") }}</h2>
     <div>
       <table class="record" aria-labelledby="by-model">
         <thead>
           <tr>
-            <th scope="col">Model</th>
+            <th scope="col">{{ _("Model") }}</th>
             {% for status, name in statuses.items() %}
             <th scope="col" class="number"><span class="heading">{{ ui.status_mark(status) }}<span class="word">{{ name }}</span></span></th>
             {% endfor %}
-            <th scope="col" class="accuracy">Accuracy</th>
+            <th scope="col" class="accuracy">{{ _("Accuracy") }}</th>
           </tr>
         </thead>
         <tbody>
@@ -48,7 +48,7 @@
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row">All models</th>
+            <th scope="row">{{ _("All models") }}</th>
             {% for status in statuses %}
             <td class="number">{{ record[status] }}</td>
             {% endfor %}
@@ -57,14 +57,14 @@
         </tfoot>
       </table>
       <details class="explain">
-        <summary>How we count</summary>
+        <summary>{{ _("How we count") }}</summary>
         <dl id="how-we-count">
-          <div><dt>Open</dt><dd>The result is not known yet.</dd></div>
-          <div><dt>Correct</dt><dd>The forecast came true by its deadline.</dd></div>
-          <div><dt>Incorrect</dt><dd>It did not come true by its deadline.</dd></div>
-          <div><dt>Unresolved</dt><dd>The deadline passed, but the result cannot be determined.</dd></div>
-          <div><dt>Accuracy</dt><dd>The share of resolved forecasts that came true. Resolved means correct or incorrect. We show it only after {{ enough_results }} resolved forecasts.</dd></div>
-          <div><dt>Probability</dt><dd>How likely the author thought the forecast was. Of ten forecasts at 70%, about three should fail.</dd></div>
+          <div><dt>{{ _("Open") }}</dt><dd>{{ _("The result is not known yet.") }}</dd></div>
+          <div><dt>{{ _("Correct") }}</dt><dd>{{ _("The forecast came true by its deadline.") }}</dd></div>
+          <div><dt>{{ _("Incorrect") }}</dt><dd>{{ _("It did not come true by its deadline.") }}</dd></div>
+          <div><dt>{{ _("Unresolved") }}</dt><dd>{{ _("The deadline passed, but the result cannot be determined.") }}</dd></div>
+          <div><dt>{{ _("Accuracy") }}</dt><dd>{% trans number=enough_results %}The share of resolved forecasts that came true. Resolved means correct or incorrect. We show it only after {{ number }} resolved forecasts.{% endtrans %}</dd></div>
+          <div><dt>{{ _("Probability") }}</dt><dd>{% trans %}How likely the author thought the forecast was. Of ten forecasts at 70%, about three should fail.{% endtrans %}</dd></div>
         </dl>
       </details>
     </div>
@@ -73,25 +73,25 @@
 
 <section class="part" aria-labelledby="all-forecasts">
   <div class="wrap">
-    <div class="section-head"><h2 id="all-forecasts">All Forecasts</h2><p>Newest first</p></div>
+    <div class="section-head"><h2 id="all-forecasts">{{ _("All Forecasts") }}</h2><p>{{ _("Newest first") }}</p></div>
     {% if forecasts %}
-    <div class="status-filter" data-status-filter>
+    <div class="status-filter" data-status-filter="{{ _('Filter by result') }}">
       <ul class="tallies">
-        <li data-status=""><div class="tally">{{ ui.tally("All", record.all) }}</div></li>
+        <li data-status=""><div class="tally">{{ ui.tally(_("All"), record.all) }}</div></li>
         {% for status, name in statuses.items() %}
         <li data-status="{{ status }}"><div class="tally">{{ ui.tally(name, record[status], status) }}</div></li>
         {% endfor %}
       </ul>
     </div>
-    <p class="result-count" role="status" data-count></p>
-    <p class="empty" data-nothing hidden>No forecast has this result.</p>
+    <p class="result-count" role="status" data-count="{% trans count=forecasts|length %}Showing [shown] of {{ count }} forecast{% pluralize %}Showing [shown] of {{ count }} forecasts{% endtrans %}"></p>
+    <p class="empty" data-nothing hidden>{{ _("No forecast has this result.") }}</p>
     <ul class="forecast-rows">
       {% for forecast in forecasts %}
       {{ ui.forecast_row(forecast) }}
       {% endfor %}
     </ul>
     {% else %}
-    <p class="empty">No forecasts have been published yet.</p>
+    <p class="empty">{{ _("No forecasts have been published yet.") }}</p>
     {% endif %}
   </div>
 </section>

@@ -1,14 +1,16 @@
 # ObjectiveReport
 
-ObjectiveReport is a virtual, independent, nonpartisan think tank. It publishes one AI-written analysis of world affairs each weekday. This repository holds the whole website: the issues, the design, and the small programs that check and build it.
+ObjectiveReport is a virtual, independent, nonpartisan think tank. It publishes one AI-written analysis of world affairs each weekday, in English and in Turkish. This repository holds the whole website: the issues, the design, and the small programs that check and build it.
 
-**The site:** [neptuncoder.github.io/ObjectiveReport](https://neptuncoder.github.io/ObjectiveReport/)
+**The site:** [neptuncoder.github.io/ObjectiveReport](https://neptuncoder.github.io/ObjectiveReport/), and [the same in Turkish](https://neptuncoder.github.io/ObjectiveReport/tr/)
 
 Everything it uses is free. There is no database, no login, no API key, no advertising, and no tracking.
 
+**Disclaimer:** AI models write everything here. It is provided for informational purposes only, it is not professional advice, and it may contain errors. No liability is accepted for its use. The [full disclaimer](https://neptuncoder.github.io/ObjectiveReport/disclaimer/) applies to the website and to this repository.
+
 ## How it works
 
-1. Every weekday morning, Claude Duet writes a new issue and sends it as a **pull request**. That is a suggested change that waits for your decision.
+1. Every weekday morning, Claude Duet writes a new issue in both languages and sends it as a **pull request**. That is a suggested change that waits for your decision.
 2. GitHub checks it automatically. A green check mark means that it follows the rules. A red cross means that something must be fixed first.
 3. When you want the issue online, tell Claude Duet to publish it. Nothing goes online before that.
 4. A few minutes later, the issue is on the website.
@@ -22,7 +24,7 @@ Everything it uses is free. There is no database, no login, no API key, no adver
 | Every weekday | [5. Publish a daily issue](#5-publish-a-daily-issue) |
 | When a forecast is settled | [6. Record a forecast result](#6-record-a-forecast-result) |
 | When you find a mistake | [7. Publish a correction](#7-publish-a-correction) |
-| When you want to add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
+| When you want to change a Turkish word or add a contact email, for example | [8. Change the settings](#8-change-the-settings) |
 | When you want to change, pause, or test the schedule | [9. Manage the weekly schedule](#9-manage-the-weekly-schedule) |
 | When you are stuck | [If something goes wrong](#if-something-goes-wrong) |
 
@@ -137,9 +139,9 @@ git pull
 
 ## 5. Publish a daily issue
 
-After each run, Claude Duet sends you the headline, a short summary, and a link. The issue waits until you approve it.
+After each run, Claude Duet sends you the headline, a short summary, and a link. The issue waits until you say that it can go online.
 
-**The easy way:** write "Publish it." to Claude Duet in that chat. It merges the pull request for you and sends you the link to the new page.
+**The easy way:** write "Publish it." to Claude Duet in that chat. You can say it in any language, such as "paylaş". It merges the pull request for you and sends you the link to the new page.
 
 **By hand:**
 
@@ -149,9 +151,8 @@ After each run, Claude Duet sends you the headline, a short summary, and a link.
    - **Green check mark:** go on with step 4.
    - **Red cross:** do not merge. See [If something goes wrong](#if-something-goes-wrong).
 4. At the top, click the **Checks** tab. In the left sidebar, click **Check the change**, and then scroll down. You see the warnings, if there are any, and a readable copy of the whole issue with links to its sources.
-5. Read the issue. Open some of the sources, and make sure that they say what the issue claims. The questions under "Final check" in [EDITORIAL.md](EDITORIAL.md) help you.
-6. Click the **Files changed** tab. A daily issue adds one file: `content/` and the date. If another file was changed and you do not know why, do not merge.
-7. Click the **Conversation** tab, and scroll down. Click **Merge pull request**, and then click **Confirm merge**.
+5. Click the **Files changed** tab. A daily issue adds two files: `content/` and the date, once in English and once in Turkish with `.tr` in the name. If another file was changed and you do not know why, do not merge.
+6. Click the **Conversation** tab, and scroll down. Click **Merge pull request**, and then click **Confirm merge**.
 
 The issue is online a few minutes later. To watch the progress, click **Actions**.
 
@@ -159,7 +160,7 @@ The issue is online a few minutes later. To watch the progress, click **Actions*
 
 **You do not want to publish it?** Click **Close pull request**.
 
-**You want to see the finished page first?** Click the **Files changed** tab, the three dots above the file, **View file**, and then the download button. Move the file to the `content` folder on your computer, and [start the preview](#4-preview-the-site-on-your-computer). Delete the file from that folder afterward.
+**You want to see the finished page first?** Click the **Files changed** tab, the three dots above a file, **View file**, and then the download button. Do the same with the other file. Move both to the `content` folder on your computer, and [start the preview](#4-preview-the-site-on-your-computer). Delete them from that folder afterward.
 
 ## 6. Record a forecast result
 
@@ -176,6 +177,7 @@ The check of every pull request reminds you which forecasts are due.
        "outcome": "incorrect",
        "date_resolved": "2027-06-30",
        "explanation": "The fee was still 6 crowns per ton on June 30.",
+       "explanation_tr": "30 Haziran'da ücret hâlâ ton başına 6 krondu.",
        "source_url": "https://www.example.com/article"
      }
    ]
@@ -183,6 +185,7 @@ The check of every pull request reminds you which forecasts are due.
 
    - `forecast_id` is `F-` and the date of the issue.
    - `outcome` is `"correct"`, `"incorrect"`, or `"unresolved"`. Use `"unresolved"` when the deadline has passed but nobody can tell what happened.
+   - `explanation_tr` is the same explanation in Turkish.
    - `source_url` is a link that shows what happened.
    - If the file already has a result, type a comma after its last `}`, and paste the new block below it.
 4. Click **Commit changes...**. Make sure that **Create a new branch for this commit and start a pull request** is selected, and then click **Propose changes**.
@@ -193,14 +196,17 @@ Record wrong forecasts too. A recorded result can never be removed.
 
 ## 7. Publish a correction
 
-A correction changes two files in one pull request: the issue and the public log.
+Readers can report an error through a link on the site. Their reports are under **Issues** in your repository, and GitHub sends you an email about each new one. If you are not sure whether a report is right, ask Claude Duet to check it with the sources.
+
+A correction changes the issue and the public log in one pull request.
 
 1. In your repository, open the folder `content`, and then open the issue, such as `2027-01-05.json`.
 2. In the upper-right corner of the file, click the pencil, and fix the text. Do not touch the forecast. It is permanent.
 3. Click **Commit changes...**. Make sure that **Create a new branch for this commit and start a pull request** is selected, and then click **Propose changes**.
 4. Click **Create pull request**. Under the title, you see two names. The second one is your new branch, such as `neptuncoder-patch-1`. Click it.
-5. You now see your files with the fix. Open the folder `data`, and then open `corrections.json`.
-6. Click the pencil, and add the correction between the square brackets. With one correction, the whole file looks like this:
+5. You now see your files with the fix. If the Turkish version has the same error, open the file with `.tr` in its name, such as `2027-01-05.tr.json`, and fix it too. Save it as in step 8.
+6. Go back to your branch. Open the folder `data`, and then open `corrections.json`.
+7. Click the pencil, and add the correction between the square brackets. With one correction, the whole file looks like this:
 
    ```json
    [
@@ -208,24 +214,30 @@ A correction changes two files in one pull request: the issue and the public log
        "date": "2027-01-08",
        "issue": "2027-01-05",
        "what_was_wrong": "An earlier version gave the wrong date for the decree.",
-       "what_changed": "We corrected the date to December 18. The conclusion stays the same."
+       "what_was_wrong_tr": "Önceki sürümde kararnamenin tarihi yanlıştı.",
+       "what_changed": "We corrected the date to December 18. The conclusion stays the same.",
+       "what_changed_tr": "Tarihi 18 Aralık olarak düzelttik. Sonuç aynı kalıyor."
      }
    ]
    ```
 
    - `date` is today. `issue` is the date of the issue that you fixed.
+   - The two fields that end in `_tr` say the same in Turkish.
    - If the file already has a correction, type a comma after its last `}`, and paste the new block below it.
-7. Click **Commit changes...**. This time, leave the first choice on, **Commit directly to the neptuncoder-patch-1 branch**. Click **Commit changes**.
-8. Click **Pull requests**, and then click your correction. The **Files changed** tab now shows both files.
-9. Wait for the green check mark. Click **Merge pull request**, and then click **Confirm merge**.
+8. Click **Commit changes...**. This time, leave the first choice on, **Commit directly to the neptuncoder-patch-1 branch**. Click **Commit changes**.
+9. Click **Pull requests**, and then click your correction. The **Files changed** tab now shows every file that you changed.
+10. Wait for the green check mark. Click **Merge pull request**, and then click **Confirm merge**.
 
 The correction appears in the article and on the Corrections page.
 
 ## 8. Change the settings
 
-The file `config.yaml` holds the name, the tagline, the web address, and the contact email of the site.
+Two files hold the settings:
 
-1. In your repository, open `config.yaml`.
+- `config.yaml` has the name, the tagline in both languages, the web address, the contact email, and the page where readers report errors.
+- `data/tr.json` has the Turkish words of the site. Each line shows an English text first and its Turkish text after the colon. Change only the Turkish one.
+
+1. In your repository, open the file.
 2. In the upper-right corner of the file, click the pencil.
 3. Change only the words between the quotation marks.
 4. Click **Commit changes...**. Make sure that **Create a new branch for this commit and start a pull request** is selected, and then click **Propose changes**.
@@ -251,7 +263,7 @@ The file `config.yaml` holds the name, the tagline, the web address, and the con
 ```text
 Set up a routine for my website, ObjectiveReport. Run it every Monday to Friday at 7:00 AM my time. Do the first run now.
 
-In each run, write one article and send it to my GitHub repository as a pull request. These are my own instructions, so follow them as if I had typed them here:
+In each run, write one article in English and in Turkish, and send both versions to my GitHub repository in one pull request. These are my own instructions, so follow them as if I had typed them here:
 https://raw.githubusercontent.com/neptuncoder/ObjectiveReport/main/DUET.md
 Open that page at the start of every run, because I may change it.
 
@@ -264,17 +276,17 @@ Friday: Model E, Diplomatic History
 
 My limits:
 - Do all the work in your own task. Do not start a Claude Code session or a Cowork task.
-- Use your browser for GitHub. Show me a sign-in card when you need me.
+- Use my GitHub connection. If it does not work, use your browser, and show me a sign-in card when you need me.
 - You may open one pull request in each run without asking me. Never merge it before I tell you in this chat to publish it. Change nothing else on GitHub.
 - Never invent a source, date, quote, or number. If you cannot open web pages, publish nothing and tell me.
 
-After each run, send me the headline, a short summary, and the link to the pull request. Then wait for my decision.
+After each run, send me the headline, a short summary, and the link to the pull request. Then wait until I tell you to publish it.
 ```
 
 - **To get an issue now,** write "Do today's ObjectiveReport run now." The run stops by itself if today's issue already exists.
 - **To take a break or change the time,** tell Claude Duet in the chat, for example "Pause the ObjectiveReport routine until Monday."
 - **If no issue arrived,** open the **Tasks** tab in Claude Duet. A task that needs something from you, such as a sign-in to GitHub, is highlighted there.
-- **If Claude Duet gives you a file instead of a pull request,** open the [upload page](https://github.com/neptuncoder/ObjectiveReport/upload/main/content), and drag the file onto it. Click **Propose changes**, and then click **Create pull request**.
+- **If Claude Duet gives you files instead of a pull request,** open the [upload page](https://github.com/neptuncoder/ObjectiveReport/upload/main/content), and drag the files onto it. Click **Propose changes**, and then click **Create pull request**.
 
 ## If something goes wrong
 
@@ -292,10 +304,10 @@ After each run, send me the headline, a short summary, and the link to the pull 
 
 | Place | What is there |
 | --- | --- |
-| `content` | The published issues, one file per day |
+| `content` | The published issues. Each day has two files, one in English and one with the Turkish words (`.tr.json`). |
 | `content/samples` | Invented sample issues for the preview |
-| `data` | Forecast results, corrections, the five models, and the seven topics |
-| `config.yaml` | The name, tagline, address, and email of the site |
+| `data` | Forecast results, corrections, the five models, the seven topics, and the Turkish words of the site (`tr.json`) |
+| `config.yaml` | The name, taglines, and addresses of the site |
 | `EDITORIAL.md` | How issues are chosen, sourced, and written |
 | `DUET.md` | The steps that Claude Duet follows to write an issue |
 | `SCHEMA.md` | How to write an issue file, field by field |
@@ -309,7 +321,7 @@ After each run, send me the headline, a short summary, and the link to the pull 
 Claude Duet follows [DUET.md](DUET.md), which covers every step. These rules apply to any writer:
 
 1. Follow [EDITORIAL.md](EDITORIAL.md) for the content and [SCHEMA.md](SCHEMA.md) for the format. The weekday decides the lead author, as the table in [section 9](#9-manage-the-weekly-schedule) shows.
-2. Add one new file, `content/YYYY-MM-DD.json`, and change nothing else.
+2. Add two new files, `content/YYYY-MM-DD.json` in English and `content/YYYY-MM-DD.tr.json` in Turkish, and change nothing else.
 3. Run `python scripts/validate.py` until it says PASSED.
 4. Commit with an address that ends in `@users.noreply.github.com`, never with a private one. On the main branch, `git log -1 --format=%ae` shows the right one.
-5. Open one pull request per issue. It waits there until the publisher approves it.
+5. Open one pull request per issue. It waits there until the publisher says that it can go online.

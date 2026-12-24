@@ -1,9 +1,9 @@
 # How to Write an Issue File
 
-Every issue is one JSON file. The website reads the file, checks it, and turns it into pages.
+Every issue is one JSON file in English, and a second one with its Turkish words. The website reads the files, checks them, and turns them into pages.
 
-- **Where it goes:** the `content` folder.
-- **What it is called:** the issue date, such as `content/2027-01-05.json`.
+- **Where they go:** the `content` folder.
+- **What they are called:** the issue date, such as `content/2027-01-05.json` and [content/2027-01-05.tr.json](#the-turkish-file).
 - **A complete example:** [content/samples/2026-12-21.json](content/samples/2026-12-21.json) (a full issue) and [content/samples/2026-12-20.json](content/samples/2026-12-20.json) (a brief).
 - **The exact rules a computer checks:** [scripts/schema.json](scripts/schema.json).
 - **What to write about, and how:** [EDITORIAL.md](EDITORIAL.md).
@@ -218,6 +218,34 @@ The probabilities of all scenarios must total exactly 100. `indicators` are the 
 
 **A published forecast is permanent.** Its statement, probability, deadline, author, and date can never be changed or removed.
 
+## The Turkish file
+
+The second file has the same date in its name, such as `content/2027-01-05.tr.json`. It belongs in the same pull request. Here is a complete example: [content/samples/2026-12-21.tr.json](content/samples/2026-12-21.tr.json).
+
+It holds words only. The sources, the labels, the probabilities, and the deadline come from the English file, so leave them out. Each list needs exactly as many entries as in the English file, in the same order.
+
+| Field | What to write in Turkish |
+| --- | --- |
+| `date` | The date of the issue, the same as in the English file |
+| `headline` | The headline |
+| `key_judgment` | The key judgment |
+| `global_brief` | A list of texts, one for each news item |
+| `news_facts` | A list of texts, one for each fact |
+| `analysis` | A list of entries. Each one has a `text`, and also a `heading` if the English paragraph has one. |
+| `data_table` | Its `title`, `columns`, and `rows`, and its `calculation` if the English table has one. Leave the field out if there is no table. |
+| `counterargument` | One text |
+| `scenarios` | A list of entries with `title`, `description`, and `indicators` |
+| `actions` | A list of entries with `actor` and `action` |
+| `responses` | Two entries with a `challenged_claim` and a list of texts, `paragraphs` |
+| `editor_note` | The editor's note |
+| `forecast` | The statement of the forecast, as one text |
+
+- The Turkish file of a brief has only `date`, `headline`, and `global_brief`.
+- In a text, write numbers the Turkish way: `1.200`, `16,9`, and `%45`.
+- In the rows of the table, copy each number without quotation marks exactly as it is, such as `29.0`. The website shows it as 29,0. Translate only the cells with words, such as `"+4.3%"` to `"+%4,3"`.
+
+Without this file, the Turkish pages show the English text and a short note.
+
 ## Sample issues
 
 Files in `content/samples` appear only in the local preview. Each one must contain `"sample": true`. An issue with that mark is refused in the `content` folder, so a sample can never go live.
@@ -233,6 +261,7 @@ Add one entry when a forecast is settled. Until then, the forecast counts as ope
     "outcome": "correct",
     "date_resolved": "2027-06-12",
     "explanation": "Velmora cut the fee to 5 crowns per ton on June 11.",
+    "explanation_tr": "Velmora 11 Haziran'da ücreti ton başına 5 krona indirdi.",
     "source_url": "https://example.com/article"
   }
 ]
@@ -244,13 +273,14 @@ Add one entry when a forecast is settled. Until then, the forecast counts as ope
 | `outcome` | `"correct"`, `"incorrect"`, or `"unresolved"` (the deadline passed, but the result cannot be determined) |
 | `date_resolved` | The date the result was decided |
 | `explanation` | One or two sentences on what happened |
+| `explanation_tr` | The same in Turkish |
 | `source_url` | A link that shows what happened. Only an unresolved forecast can go without one. |
 
 A recorded outcome cannot be removed.
 
 ## Corrections: data/corrections.json
 
-Add one entry for each correction, and fix the issue file in the same pull request.
+Add one entry for each correction, and fix the issue in the same pull request. If the Turkish file has the same error, fix that too.
 
 ```json
 [
@@ -258,7 +288,9 @@ Add one entry for each correction, and fix the issue file in the same pull reque
     "date": "2027-01-08",
     "issue": "2027-01-05",
     "what_was_wrong": "An earlier version gave the wrong date for the decree.",
-    "what_changed": "We corrected the date to December 18."
+    "what_was_wrong_tr": "Önceki sürümde kararnamenin tarihi yanlıştı.",
+    "what_changed": "We corrected the date to December 18.",
+    "what_changed_tr": "Tarihi 18 Aralık olarak düzelttik."
   }
 ]
 ```
@@ -269,6 +301,7 @@ Add one entry for each correction, and fix the issue file in the same pull reque
 | `issue` | The date of the issue that was corrected |
 | `what_was_wrong` | What the error was |
 | `what_changed` | What was changed, and whether it affects the conclusion |
+| `what_was_wrong_tr`, `what_changed_tr` | The same in Turkish |
 
 ## What the check looks for
 
@@ -282,6 +315,7 @@ Add one entry for each correction, and fix the issue file in the same pull reque
 - A model name is not Model A-E, a responder is also the lead author, or one model wrote both responses.
 - The forecast has no deadline or probability, or its ID is already in use.
 - A published forecast was changed or removed, or a recorded outcome was removed.
+- The Turkish file does not fit the English one: a part is missing or added, a number in the table differs, or there is no English file.
 - A link leads to a page that does not exist (code 404 or 410), or to a website that does not exist.
 
 **Warnings do not stop publication, but please look at them:**
@@ -293,5 +327,8 @@ Add one entry for each correction, and fix the issue file in the same pull reque
 - A direct quote has 15 words or more, or the text contains HTML or Markdown codes.
 - A source is dated after the issue.
 - A published issue was changed, but no correction was logged.
+- A new issue has no Turkish file.
+- A Turkish text has other numbers than the English one, is still in English, or is much shorter or longer.
+- The Turkish text of a published forecast was changed.
 
 Links are tested only in new or changed issues, so an old article that disappears years later never blocks a new issue. To test every link, run `python scripts/validate.py --all-links`.

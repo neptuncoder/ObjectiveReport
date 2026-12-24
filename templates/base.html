@@ -1,6 +1,6 @@
 {% import "_macros.html" as ui %}
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="{{ language.tag }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,34 +9,46 @@
 <meta name="description" content="{% block description %}{{ site.tagline }}.{% endblock %}">
 {% block robots %}{% endblock %}
 <meta name="theme-color" content="#1b2335">
-{% block canonical %}<link rel="canonical" href="{{ absolute(path) }}">{% endblock %}
+{% block canonical %}
+{% if issue is defined and not issue.has_turkish %}
+<link rel="canonical" href="{{ absolute(path, main_language) }}">
+{% else %}
+<link rel="canonical" href="{{ absolute(path) }}">
+{% for each in (language, other_language) %}
+<link rel="alternate" hreflang="{{ each.code }}" href="{{ absolute(path, each) }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ absolute(path, main_language) }}">
+{% endif %}
+{% endblock %}
 
 <link rel="alternate" type="application/rss+xml" title="{{ site.site_name }}" href="{{ url('feed.xml') }}">
 <link rel="icon" href="{{ asset('icons/favicon.svg') }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ asset('icons/touch-icon.png') }}">
 <meta property="og:site_name" content="{{ site.site_name }}">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{{ language.share_tag }}">
 <meta property="og:type" content="{% block share_type %}website{% endblock %}">
 <meta property="og:title" content="{% block share_title %}{{ self.title() }}{% endblock %}">
 <meta property="og:description" content="{{ self.description() }}">
 <meta property="og:url" content="{{ absolute(path) }}">
-<meta property="og:image" content="{{ absolute('static/icons/share.png') }}">
+<meta property="og:image" content="{{ absolute('static/icons/share.png', main_language) }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The {{ site.site_name }} logo in white on navy">
+<meta property="og:image:alt" content="{% trans name=site.site_name %}The {{ name }} logo in white on navy{% endtrans %}">
 <meta name="twitter:card" content="summary_large_image">
 {% block share_more %}{% endblock %}
 
-<link rel="preload" href="{{ url('static/fonts/source-serif-4-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ url('static/fonts/jost-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+{# Some letters of Turkish, such as ğ and ş, are in the second pair of font files. #}
+{% for font in ["source-serif-4-latin", "jost-latin"] + (["source-serif-4-latin-ext", "jost-latin-ext"] if language.code == "tr" else []) %}
+<link rel="preload" href="{{ shared_file('fonts/' ~ font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% endfor %}
 <link rel="stylesheet" href="{{ asset('css/site.css') }}">
 <script src="{{ asset('js/theme.js') }}"></script>
 <script src="{{ asset('js/menu.js') }}"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#main">{{ _("Skip to main content") }}</a>
 {% if shows_samples %}
-<div class="preview-strip"><p class="wrap">Local preview. It includes SAMPLE issues about invented countries, which never appear on the live site.</p></div>
+<div class="preview-strip"><p class="wrap">{% trans %}Local preview. It includes SAMPLE issues about invented countries, which never appear on the live site.{% endtrans %}</p></div>
 {% endif %}
 <header class="masthead night">
   <div class="wrap masthead-row">
@@ -44,17 +56,19 @@
     <{{ brand_tag }} class="brand-name"><a href="{{ url() }}"{% if section == "home" %} aria-current="page"{% endif %}>{{ ui.logo() }}<span>{{ site.site_name }}</span></a></{{ brand_tag }}>
     <p class="brand-line">{{ site.tagline }}</p>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-button hidden>
-      <span class="menu-word">Menu</span>
+      <span class="menu-word">{{ _("Menu") }}</span>
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="when-closed" d="M2 7h16M2 13.5h16"/><path class="when-open" d="M4 4l12 12M16 4L4 16"/></svg>
     </button>
-    <nav class="site-nav" id="menu" aria-label="Main">
+    <nav class="site-nav" id="menu" aria-label="{{ _('Main') }}">
       <ul>
-        {% for page, name in [("archive", "Archive"), ("topics", "Topics"), ("models", "Models"), ("forecasts", "Forecasts"), ("methodology", "Methodology"), ("about", "About")] %}
+        {% for page, name in [("archive", _("Archive")), ("topics", _("Topics")), ("models", _("Models")), ("forecasts", _("Forecasts")), ("methodology", _("Methodology")), ("about", _("About"))] %}
         <li><a href="{{ url(page ~ '/') }}"{% if section == page %} aria-current="{{ 'page' if path == page ~ '/' else 'true' }}"{% endif %}>{{ name }}</a></li>
         {% endfor %}
       </ul>
     </nav>
-    <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" data-theme-switch hidden>
+    {# A real link to the same page in the other language, so it works without any script. #}
+    <a class="language-switch" href="{{ url('' if path == '404.html' else path, other_language) }}" hreflang="{{ other_language.code }}" lang="{{ other_language.code }}"><span class="code">{{ other_language.code|upper }}</span> <span class="word">{{ other_language.name }}</span></a>
+    <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="{{ _('Dark mode') }}" title="{{ _('Dark mode') }}" data-theme-switch hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="moon" d="M20.4 14.3A8.7 8.7 0 1 1 9.7 3.6a7 7 0 0 0 10.7 10.7z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2"/></g></svg>
     </button>
   </div>
@@ -69,18 +83,18 @@
       <p class="colophon-name">{{ site.site_name }}</p>
     </div>
     <div class="colophon-text">
-      <p>AI models write every analysis on this site. A person approves each issue before it is published.</p>
+      <p>{% trans %}AI models write every analysis on this site. The content is for information only, may contain errors, and is not professional advice. No liability is accepted for its use.{% endtrans %}</p>
       {% if site.contact_email %}
-      <p>Write to us: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+      <p>{{ _("Write to us:") }} <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
       {% endif %}
-      <p class="small">No ads, no cookies, no tracking.</p>
+      <p class="small">{{ _("No ads, no cookies, no tracking.") }}</p>
     </div>
-    <nav aria-label="Footer">
+    <nav aria-label="{{ _('Footer') }}">
       <ul>
-        {% for page, name in [("archive", "Archive"), ("topics", "Topics"), ("models", "Models"), ("forecasts", "Forecast Record"), ("methodology", "Methodology"), ("corrections", "Corrections"), ("about", "About")] %}
+        {% for page, name in [("archive", _("Archive")), ("topics", _("Topics")), ("models", _("Models")), ("forecasts", _("Forecast Record")), ("methodology", _("Methodology")), ("corrections", _("Corrections")), ("about", _("About")), ("disclaimer", _("Disclaimer"))] %}
         <li><a href="{{ url(page ~ '/') }}">{{ name }}</a></li>
         {% endfor %}
-        <li><a href="{{ url('feed.xml') }}">RSS Feed</a></li>
+        <li><a href="{{ url('feed.xml') }}">{{ _("RSS Feed") }}</a></li>
       </ul>
     </nav>
   </div>

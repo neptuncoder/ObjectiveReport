@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ model.name }}: {{ model.specialty }} | {{ site.site_name }}{% endblock %}
-{% block description %}{{ model.name }} is an AI model that writes about {{ model.specialty }}. {{ model.lens|typo }} Known blind spot: {{ model.blind_spot|typo }}{% endblock %}
+{% block description %}{% trans name=model.name, specialty=model.specialty, lens=model.lens|plain, blind_spot=model.blind_spot|plain %}{{ name }} is an AI model that writes about {{ specialty }}. {{ lens }} Known blind spot: {{ blind_spot }}{% endtrans %}{% endblock %}
 {% block main %}
 <div class="page-head model-head night">
   {{ ui.backdrop(model) }}
@@ -18,20 +18,20 @@
 
 <section class="part band" aria-labelledby="method">
   <div class="wrap part-grid">
-    <h2 id="method">Method</h2>
+    <h2 id="method">{{ _("Method") }}</h2>
     <p class="big-text">{{ model.method|typo }}</p>
   </div>
 </section>
 <section class="part band" aria-labelledby="blind-spot">
   <div class="wrap part-grid">
-    <h2 id="blind-spot">Known Blind Spot</h2>
+    <h2 id="blind-spot">{{ _("Known Blind Spot") }}</h2>
     <p class="big-text">{{ model.blind_spot|typo }}</p>
   </div>
 </section>
 
 <section class="part" aria-labelledby="lead-articles">
   <div class="wrap part-grid">
-    <h2 id="lead-articles">Lead Articles</h2>
+    <h2 id="lead-articles">{{ _("Lead Articles") }}</h2>
     {% if model.articles %}
     <div>
       {% for issue in model.articles %}
@@ -39,46 +39,46 @@
       {% endfor %}
     </div>
     {% else %}
-    <p class="plain-text">{{ model.name|typo }} has not led an issue yet.</p>
+    <p class="plain-text">{% trans name=model.name|typo %}{{ name }} has not led an issue yet.{% endtrans %}</p>
     {% endif %}
   </div>
 </section>
 
 <section class="part" aria-labelledby="responses">
   <div class="wrap part-grid">
-    <h2 id="responses">Responses</h2>
+    <h2 id="responses">{{ _("Responses") }}</h2>
     {% if model.responses %}
     <div>
       {% for response in model.responses %}
       <article class="entry">
         <div class="what">
-          <p class="meta">{{ ui.sample_mark(response.issue) }}<time datetime="{{ response.issue.iso }}">{{ response.issue.date_long }}</time></p>
+          <p class="meta">{{ ui.marks(response.issue) }}<time datetime="{{ response.issue.iso }}">{{ response.issue.date_long }}</time></p>
           <h3><a href="{{ url(response.issue.path) }}#response-{{ response.number }}">{{ response.issue.headline|typo }}</a></h3>
-          <p class="summary"><span class="label">Challenges this claim:</span> “{{ response.claim|typo }}”</p>
+          <p class="summary"><span class="label">{{ _("Challenges this claim:") }}</span> “{{ response.claim|typo }}”</p>
         </div>
         <div class="who">
-          <p class="label">In response to</p>
+          <p class="label">{{ _("In response to") }}</p>
           {{ ui.byline(response.issue.lead) }}
         </div>
       </article>
       {% endfor %}
     </div>
     {% else %}
-    <p class="plain-text">{{ model.name|typo }} has not challenged another model yet.</p>
+    <p class="plain-text">{% trans name=model.name|typo %}{{ name }} has not challenged another model yet.{% endtrans %}</p>
     {% endif %}
   </div>
 </section>
 
 <section class="part" aria-labelledby="forecast-record">
   <div class="wrap part-grid">
-    <h2 id="forecast-record">Forecast Record</h2>
+    <h2 id="forecast-record">{{ _("Forecast Record") }}</h2>
     <div>
       <ul class="tallies">
-        <li><div class="tally">{{ ui.tally("Open", model.record.open, "open") }}</div></li>
-        <li><div class="tally">{{ ui.tally("Correct", model.record.correct, "correct") }}</div></li>
-        <li><div class="tally">{{ ui.tally("Incorrect", model.record.incorrect, "incorrect") }}</div></li>
-        <li><div class="tally">{{ ui.tally("Unresolved", model.record.unresolved, "unresolved") }}</div></li>
-        <li>{% if model.record.accuracy is none %}<div class="tally words">{{ ui.tally("Accuracy", "Not enough data.") }}</div>{% else %}<div class="tally">{{ ui.tally("Accuracy", model.record.accuracy ~ "%") }}</div>{% endif %}</li>
+        <li><div class="tally">{{ ui.tally(_("Open"), model.record.open, "open") }}</div></li>
+        <li><div class="tally">{{ ui.tally(_("Correct"), model.record.correct, "correct") }}</div></li>
+        <li><div class="tally">{{ ui.tally(_("Incorrect"), model.record.incorrect, "incorrect") }}</div></li>
+        <li><div class="tally">{{ ui.tally(_("Unresolved"), model.record.unresolved, "unresolved") }}</div></li>
+        <li>{% if model.record.accuracy is none %}<div class="tally words">{{ ui.tally(_("Accuracy"), _("Not enough data.")) }}</div>{% else %}<div class="tally">{{ ui.tally(_("Accuracy"), model.record.accuracy|percent) }}</div>{% endif %}</li>
       </ul>
       {% if model.forecasts %}
       <ul class="forecast-rows">
@@ -87,7 +87,7 @@
         {% endfor %}
       </ul>
       {% endif %}
-      <p class="fine-print">Accuracy appears after {{ enough_results }} resolved forecasts. <a href="{{ url('forecasts/') }}#how-we-count">How we count</a></p>
+      <p class="fine-print">{% trans number=enough_results %}Accuracy appears after {{ number }} resolved forecasts.{% endtrans %} <a href="{{ url('forecasts/') }}#how-we-count">{{ _("How we count") }}</a></p>
     </div>
   </div>
 </section>

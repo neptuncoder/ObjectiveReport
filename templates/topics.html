@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Topics | {{ site.site_name }}{% endblock %}
-{% block description %}The seven areas of world affairs that {{ site.site_name }} covers, with every issue on each one.{% endblock %}
+{% block title %}{{ _("Topics") }} | {{ site.site_name }}{% endblock %}
+{% block description %}{% trans name=site.site_name %}The seven areas of world affairs that {{ name }} covers, with every issue on each one.{% endtrans %}{% endblock %}
 {% block main %}
 <div class="page-head night">
   {{ ui.backdrop() }}
   <div class="wrap">
-    <h1 class="page-title">Topics</h1>
-    <p class="page-intro">We search seven areas for news every weekday. Each issue has one main topic and up to two others.</p>
+    <h1 class="page-title">{{ _("Topics") }}</h1>
+    <p class="page-intro">{% trans %}We search seven areas for news every weekday. Each issue has one main topic and up to two others.{% endtrans %}</p>
   </div>
 </div>
 <div class="wrap page-body">
@@ -18,10 +18,10 @@
       <div class="aside">
         {% if topic.issues %}
         {% set latest = topic.issues[0] %}
-        <p class="meta">{{ ui.sample_mark(latest) }}<span>{{ ui.count(topic.issues|length, "issue") }}</span></p>
-        <p><span class="label">Latest</span> <a href="{{ url(latest.path) }}">{{ latest.headline|typo }}</a></p>
+        <p class="meta">{{ ui.marks(latest) }}<span>{{ ui.count(topic.issues|length, "issue") }}</span></p>
+        <p><span class="label">{{ _("Latest") }}</span> <a href="{{ url(latest.path) }}">{{ latest.headline|typo }}</a></p>
         {% else %}
-        <p class="meta"><span>No issues yet</span></p>
+        <p class="meta"><span>{{ _("No issues yet") }}</span></p>
         {% endif %}
       </div>
     </li>
