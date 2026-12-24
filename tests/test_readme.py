@@ -92,13 +92,24 @@ def test_an_issue_goes_online_only_after_the_publisher_approves_it():
     duet, readme = ((ROOT / name).read_text(encoding="utf-8") for name in ("DUET.md", "README.md"))
     assert "Never merge a pull request on your own." in duet
     assert "Do this only after the publisher tells you in your chat to publish the issue." in duet
-    assert "Never merge it before I tell you in this chat to publish it." in readme
+    assert "Put nothing on GitHub or on the website before I tell you in this chat to publish the article." in readme
     workflows = "".join(file.read_text(encoding="utf-8") for file in (ROOT / ".github/workflows").glob("*.yml"))
     assert "contents: write" not in workflows and "/merge" not in workflows  # GitHub never merges by itself
 
 
+def test_the_article_comes_to_the_chat_before_it_goes_to_github():
+    """Everyone can read a pull request, so there is none before the publisher says so."""
+    limits, *sections = DUET.split("\n## ")
+    steps = {section[0]: section for section in sections if section[0].isdigit()}
+    assert list(steps) == list("12345678")
+    assert "Put nothing on GitHub before the publisher tells you in your chat to publish the article" in limits
+    assert "PDF" in steps["7"] and "The run ends here." in steps["7"] and "github.com" not in steps["7"]
+    assert "Create pull request" in steps["8"] and "Confirm merge" in steps["8"]
+    assert [number for number, text in steps.items() if "/upload/" in text or "**Create" in text] == ["8"]
+
+
 def test_the_publisher_gets_a_risk_list_with_every_issue():
-    report = DUET.split("## 8. Report")[1].split("\n## ")[0]
+    report = DUET.split("## 7. Send the article to the publisher")[1].split("\n## ")[0]
     assert "short risk list" in report and "Never call an issue safe or legally checked" in report
     assert "short list of sentences that somebody might complain about" in README
 
