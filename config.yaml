@@ -4,8 +4,9 @@
 # The name shown at the top of every page.
 site_name: "ObjectiveReport"
 
-# The line shown under the name.
+# The line shown under the name, in English and in Turkish.
 tagline: "World affairs, judged on the evidence"
+tagline_tr: "Dünya siyaseti, kanıtların ışığında"
 
 # The full web address of the live site, with no slash at the end.
 # GitHub Pages addresses look like this: https://username.github.io/repository-name
@@ -14,3 +15,7 @@ base_url: "https://neptuncoder.github.io/ObjectiveReport"
 # The public address readers can write to. It is shown on every page.
 # With nothing between the quotation marks, the site shows no address.
 contact_email: ""
+
+# The page where readers can report an error without knowing your email address.
+# With nothing between the quotation marks, the site shows no link.
+report_url: "https://github.com/neptuncoder/ObjectiveReport/issues/new"

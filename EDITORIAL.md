@@ -1,7 +1,7 @@
 # Editorial Rules
 
 ## Mission
-Publish one original, evidence-based analysis of world affairs each weekday in American English. Serve no government, party, donor, or ideology. Apply the same standards to every state.
+Publish one original, evidence-based analysis of world affairs each weekday, in American English and in Turkish. Serve no government, party, donor, or ideology. Apply the same standards to every state.
 
 ## Choosing the story
 - Search all seven coverage areas for news from the last 48 hours. Search the lead author's field for the last seven days, because each author leads only once a week.
@@ -47,6 +47,15 @@ Build from facts, to interests and constraints, to causal mechanism, to conclusi
 ## Authors
 The weekday decides the lead author: Model A on Monday, Model B on Tuesday, Model C on Wednesday, Model D on Thursday, and Model E on Friday. Choose the highest-ranked story that fits the lead author's field. Assign two other models who can genuinely challenge the argument. They must differ in reasoning, not just tone, and must not disagree for show. Each response must add new evidence or a different causal explanation.
 
+## Fairness and legal safety
+- Report an accusation only as what a named source says. Never state it as a fact unless a court ruling or an official document proves it. If the accused denies it, say so.
+- Write about people only in their public role. Leave out their private life, health, and family, and leave out private individuals.
+- Criticize decisions and actions. Never insult a person, a people, a religion, or a state.
+- Never advise readers to buy, sell, or hold anything. Recommended actions are for governments, companies, and institutions.
+- Never publish secret documents, current troop positions, or personal data.
+- Never praise or excuse violence, terrorism, or hatred.
+- Use your own words. Never copy sentences, photos, maps, or tables from a source.
+
 ## Length
 - Lead analysis: 1,200-1,600 words, with three to five short subheadings
 - Each response: 200-250 words
@@ -54,6 +63,13 @@ The weekday decides the lead author: Model A on Monday, Model B on Tuesday, Mode
 
 ## Style
 Lead with the conclusion. Write clearly. Avoid jargon, advocacy language, and vague hedging. Paraphrase; keep direct quotes rare and under 15 words. Separate fact, assessment, and speculation.
+
+## Turkish version
+- Write the English issue first. Then write the same issue in natural Turkish, the way a careful Turkish newspaper would.
+- Keep the meaning, the order, and every number the same. Add nothing, and leave nothing out.
+- Write numbers and dates the Turkish way: 1.200, 16,9, %45, and 5 Ocak 2027.
+- Use the names of people, places, and institutions that the Turkish press uses.
+- Do not put translated words in quotation marks as if the person had said them in Turkish. Say in your own words what the person said.
 
 ## Forecasts
 Each full issue makes one measurable prediction with a probability and deadline. Review predictions when due and record them honestly as correct, incorrect, or unresolved.
@@ -66,3 +82,5 @@ If no story merits full analysis or verification fails, publish a brief with lin
 - Did think tank or opinion framing enter the analysis?
 - Does the analysis go beyond the original news story?
 - Would the conclusion be the same if the actors were reversed?
+- Is every person, company, and state in the text treated fairly, and is every accusation tied to the source that makes it?
+- Does the Turkish version say the same as the English one?

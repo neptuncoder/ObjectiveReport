@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
+import languages  # noqa: E402
 import validate  # noqa: E402
 from pages import Site  # noqa: E402
 
@@ -105,6 +107,48 @@ def brief_issue(day: str = "2027-01-06") -> dict:
     }
 
 
+# The Turkish words for every text of the issues above.
+IN_TURKISH = {
+    "Velmora Opens a Second Canal": "Velmora İkinci Bir Kanal Açıyor",
+    "Velmora Plans a Canal": "Velmora Bir Kanal Planlıyor",
+    "A Quiet Day in Velmora": "Velmora'da Sakin Bir Gün",
+    "The canal will open late and cost more than planned.": "Kanal geç açılacak ve planlanandan pahalıya mal olacak.",
+    "Brief one.": "Birinci haber.", "Brief two.": "İkinci haber.", "Brief three.": "Üçüncü haber.",
+    "Brief four.": "Dördüncü haber.", "Brief five.": "Beşinci haber.",
+    "Velmora announced the canal.": "Velmora kanalı duyurdu.",
+    "The law sets a budget.": "Yasa bir bütçe belirliyor.",
+    "Why the Budget Matters": "Bütçe Neden Önemli",
+    "The budget is too small.": "Bütçe çok küçük.",
+    "It may double.": "İki katına çıkabilir.",
+    "Ships per day": "Günlük gemi sayısı", "Year": "Yıl", "Ships": "Gemi", "Share": "Pay",
+    "2025": "2025", "2026": "2026", "40%": "%40",
+    "Ships divided by days.": "Gemi sayısı gün sayısına bölündü.",
+    "The canal may open on time.": "Kanal zamanında açılabilir.",
+    "Late": "Geç", "It opens late.": "Kanal geç açılır.", "Work stops.": "Çalışmalar durur.",
+    "On time": "Zamanında", "It opens on time.": "Kanal zamanında açılır.", "Water flows.": "Su akar.",
+    "Velmora": "Velmora", "Publish the costs.": "Maliyeti yayımlasın.",
+    "The law allows more money.": "Yasa daha fazla paraya izin veriyor.",
+    "The canal will open late.": "Kanal geç açılacak.",
+    "Trade could speed it up.": "Ticaret süreci hızlandırabilir.",
+    "The authors disagree about the schedule.": "Yazarlar takvim konusunda ayrılıyor.",
+    "The canal will open after June 30, 2027.": "Kanal 30 Haziran 2027'den sonra açılacak.",
+}
+
+
+def turkish_words(issue: dict) -> dict:
+    """The Turkish file of one of the issues above. A text without a translation stops the test."""
+    def translated(value):
+        if isinstance(value, dict):
+            return {name: item if name == "date" else translated(item) for name, item in value.items()}
+        if isinstance(value, list):
+            return [translated(item) for item in value]
+        if not isinstance(value, str):
+            return value
+        number = re.fullmatch(r"Velmora Opens Canal Number ([0-9]+)", value)
+        return f"Velmora {number[1]} Numaralı Kanalı Açıyor" if number else IN_TURKISH[value]
+    return translated(languages.words_of(issue))
+
+
 class Project:
     """A temporary copy of the project."""
 
@@ -115,7 +159,7 @@ class Project:
         self.write("data/forecast_outcomes.json", [])
         self.write("data/corrections.json", [])
         (root / "config.yaml").write_text(
-            'site_name: "ObjectiveReport"\ntagline: "One analysis each day"\n'
+            'site_name: "ObjectiveReport"\ntagline: "One analysis each day"\ntagline_tr: "Her gün yeni bir analiz"\n'
             f'base_url: "{BASE_URL}"\ncontact_email: "desk@example.com"\n',
             encoding="utf-8",
         )
@@ -126,6 +170,9 @@ class Project:
 
     def add(self, issue: dict, name: str | None = None) -> None:
         self.write(f"content/{name or issue['date']}.json", issue)
+
+    def add_turkish(self, words: dict, name: str | None = None) -> None:
+        self.write(f"content/{name or words['date']}.tr.json", words)
 
     def add_sample(self, issue: dict) -> None:
         self.write(f"content/samples/{issue['date']}.json", {"sample": True, **issue})
@@ -168,7 +215,8 @@ class Project:
 HOSTILE = "\"'><script>alert(1)</script><img src=x onerror=alert(1)></p></title><!-- {{ 7*7 }} {% raw %} &lt;b&gt; &amp;"
 FREE_TEXT = {"heading", "headline", "key_judgment", "text", "title", "columns", "rows", "calculation", "label_column",
              "value_column", "description", "indicators", "actor", "action", "challenged_claim", "editor_note",
-             "statement", "outlet", "explanation", "what_was_wrong", "what_changed"}
+             "statement", "outlet", "explanation", "what_was_wrong", "what_changed", "explanation_tr", "what_was_wrong_tr",
+             "what_changed_tr", "global_brief", "news_facts", "counterargument", "paragraphs", "forecast"}
 
 
 def with_text_added(value, extra: str, field: str = ""):
@@ -180,8 +228,16 @@ def with_text_added(value, extra: str, field: str = ""):
     return value + extra if isinstance(value, str) and field in FREE_TEXT else value
 
 
+NOT_TRANSLATED = "2027-01-03"  # this one of the issues below has no Turkish file
+
+
 def every_kind_of_issue(project: Project, extra: str = "") -> None:
     """Ten issues: all authors, all forecast results, a correction, and a brief as the newest one."""
+    def add(issue: dict) -> None:
+        project.add(with_text_added(issue, extra))
+        if issue["date"] != NOT_TRANSLATED:
+            project.add_turkish(with_text_added(turkish_words(issue), extra))
+
     letters = "ABCDE"
     topics = ["Middle East", "Western Europe and EU Policy", "Eastern Europe", "NATO", "Russia", "China", "Japan", "NATO"]
     for number, topic in enumerate(topics, start=1):
@@ -193,13 +249,13 @@ def every_kind_of_issue(project: Project, extra: str = "") -> None:
         for response, step in zip(issue["responses"], (1, 2)):
             response["model"] = f"Model {letters[(lead + step) % 5]}"
         issue["forecast"]["deadline"] = f"2027-{12 - number:02}-15"
-        project.add(with_text_added(issue, extra))
-    project.add(with_text_added(brief_issue("2027-01-09"), extra))
+        add(issue)
+    add(brief_issue("2027-01-09"))
 
     late = full_issue("2026-12-30")
     late["headline"] = "Velmora Plans a Canal"
     late["forecast"].update(deadline="2027-01-05")
-    project.add(with_text_added(late, extra))
+    add(late)
 
     results = [
         {"forecast_id": f"F-2027-01-0{number}", "outcome": outcome, "date_resolved": "2027-01-09",
@@ -207,10 +263,12 @@ def every_kind_of_issue(project: Project, extra: str = "") -> None:
         for number, outcome in [(1, "correct"), (2, "incorrect"), (3, "unresolved")]
     ]
     del results[2]["source_url"]
+    results[0]["explanation_tr"] = "Tahmin bu yüzden doğru."  # the others have no Turkish text
     project.write("data/forecast_outcomes.json", with_text_added(results, extra))
     project.write("data/corrections.json", with_text_added([
         {"date": "2027-01-08", "issue": "2027-01-04", "what_was_wrong": "The budget figure was wrong.",
-         "what_changed": "We replaced it with the right one."},
+         "what_changed": "We replaced it with the right one.",
+         "what_was_wrong_tr": "Bütçe rakamı yanlıştı.", "what_changed_tr": "Doğrusunu yazdık."},
     ], extra))
 
 

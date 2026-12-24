@@ -1,55 +1,55 @@
 {% extends "base.html" %}
-{% block title %}Archive | {{ site.site_name }}{% endblock %}
-{% block description %}Every issue of {{ site.site_name }}, newest first.{% endblock %}
+{% block title %}{{ _("Archive") }} | {{ site.site_name }}{% endblock %}
+{% block description %}{% trans name=site.site_name %}Every issue of {{ name }}, newest first.{% endtrans %}{% endblock %}
 {% block main %}
 <div class="page-head night">
   <div class="wrap">
-    <h1 class="page-title">Archive</h1>
+    <h1 class="page-title">{{ _("Archive") }}</h1>
     {% if not issues %}
-    <p class="page-intro">Every issue will be listed here, newest first.</p>
+    <p class="page-intro">{{ _("Every issue will be listed here, newest first.") }}</p>
     {% else %}
-    <p class="page-intro">Every issue, newest first.</p>
-    <form class="filters" data-filters hidden aria-label="Search and filter the archive">
+    <p class="page-intro">{{ _("Every issue, newest first.") }}</p>
+    <form class="filters" data-filters hidden aria-label="{{ _('Search and filter the archive') }}">
       <div class="field wide">
-        <label for="q">Search headlines and summaries</label>
+        <label for="q">{{ _("Search headlines and summaries") }}</label>
         <input id="q" name="q" type="search" autocomplete="off" spellcheck="false">
       </div>
       <div class="field wide">
-        <label for="topic">Topic</label>
+        <label for="topic">{{ _("Topic") }}</label>
         <select id="topic" name="topic">
-          <option value="">All topics</option>
+          <option value="">{{ _("All topics") }}</option>
           {% for topic in topics.values() %}<option value="{{ topic.slug }}">{{ topic.name }}</option>
           {% endfor %}
         </select>
       </div>
       <div class="field">
-        <label for="model">Lead author</label>
+        <label for="model">{{ _("Lead author") }}</label>
         <select id="model" name="model">
-          <option value="">All models</option>
+          <option value="">{{ _("All models") }}</option>
           {% for model in models.values() %}<option value="{{ model.slug }}">{{ model.name }}</option>
           {% endfor %}
         </select>
       </div>
       <div class="field">
-        <label for="month">Month</label>
+        <label for="month">{{ _("Month") }}</label>
         <select id="month" name="month">
-          <option value="">All months</option>
+          <option value="">{{ _("All months") }}</option>
           {% for month in months %}<option value="{{ month.key }}">{{ month.name }}</option>
           {% endfor %}
         </select>
       </div>
-      <button class="button" type="reset">Clear all</button>
+      <button class="button" type="reset">{{ _("Clear all") }}</button>
     </form>
     {% endif %}
   </div>
 </div>
 {% if not issues %}
-<div class="wrap page-body"><p class="plain-text">No issues have been published yet.</p></div>
+<div class="wrap page-body"><p class="plain-text">{{ _("No issues have been published yet.") }}</p></div>
 {% else %}
 <div class="results">
   <div class="wrap">
-    <p class="result-count" role="status" data-count></p>
-    <p class="empty" data-nothing hidden>No issue matches this search. Try fewer words, or clear the filters.</p>
+    <p class="result-count" role="status" data-count="{% trans count=issues|length %}Showing [shown] of {{ count }} issue{% pluralize %}Showing [shown] of {{ count }} issues{% endtrans %}"></p>
+    <p class="empty" data-nothing hidden>{% trans %}No issue matches this search. Try fewer words, or clear the filters.{% endtrans %}</p>
   </div>
   {% for month in months %}
   <section class="part month" aria-labelledby="month-{{ month.key }}" data-month-group>

@@ -59,6 +59,7 @@ def test_pages_and_files(project, start):
     assert status == 200 and headers["Content-Type"].startswith("text/html") and "A Quiet Day in Velmora" in body
     assert ask(f"{BASE}/issues/sample-2026-01-05/")[0] == 200
     assert ask(f"{BASE}/archive")[1]["Location"] == f"{BASE}/archive/"
+    assert ask(f"{BASE}/tr")[1]["Location"] == f"{BASE}/tr/" and "A Quiet Day in Velmora" in ask(f"{BASE}/tr/")[2]
     assert ask(f"{BASE}/static/css/site.css")[1]["Content-Type"].startswith("text/css")
     assert ask(f"{BASE}/", "HEAD")[2] == ""
     assert ask(f"{BASE}/no-such-page/")[0] == 404

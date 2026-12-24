@@ -1,7 +1,8 @@
 """Every finished page must be well made: valid, safe, and usable by everyone.
 
-Each test looks at every page of four sites: the preview with the samples, a
-site with every kind of issue, a site full of hostile text, and an empty site.
+Each test looks at every page of four sites, in English and in Turkish: the preview
+with the samples, a site with every kind of issue, a site full of hostile text, and
+an empty site.
 """
 
 from __future__ import annotations
@@ -12,6 +13,9 @@ from datetime import date
 
 import pytest
 
+from languages import load_words
+
+TURKISH = load_words()
 SITES = ["samples", "live", "hostile", "empty"]
 
 
@@ -35,22 +39,24 @@ def test_every_page_has_the_basics(site):
     for path in site.paths():
         page = site.page(path)
         title = page.one("title").text
-        titles[title] += 1
+        titles[page.language, title] += 1
         meta = {item.attrs.get("name"): item.attrs.get("content", "") for item in page.all("meta")}
         lost = path == "404.html"  # this page has no address of its own
         private = lost or "/sample-" in path  # search engines must skip these
+        own = f"{site.base_url}/{path}"
         checks = {
             "is not marked as a modern web page": page.doctype == "DOCTYPE html",
-            "does not say that it is in American English": page.one("html").attrs.get("lang") == "en-US",
+            "does not say which language it is in": page.language == ("tr" if path.startswith("tr/") else "en-US"),
             "has no title": bool(title),
             "has no description": bool(meta.get("description", "").strip()),
             "does not adapt to phones": "width=device-width" in meta.get("viewport", ""),
             "blocks zooming": not re.search("user-scalable|maximum-scale", meta.get("viewport", "")),
-            "has the wrong main address": canonical(page) == (None if lost else f"{site.base_url}/{path}"),
+            # An article that is not translated yet names its English page. test_languages.py checks which ones do.
+            "has the wrong main address": canonical(page) in ({None} if lost else {own, own.replace("/tr/issues/", "/issues/")}),
             "gives search engines the wrong advice": meta.get("robots") == ("noindex" if private else None),
         }
         problems += [f"{page.path} {problem}" for problem, good in checks.items() if not good]
-    problems += [f"{count} pages share the title {title!r}" for title, count in titles.items() if count > 1]
+    problems += [f"{count} pages share the title {title!r}" for (_, title), count in titles.items() if count > 1]
     no_problems(problems)
 
 
@@ -158,10 +164,11 @@ def test_tables_have_names_and_headings(sites):
     ("archive/", [("Archive", "page")]), ("topics/", [("Topics", "page")]), ("topics/nato/", [("Topics", "true")]),
     ("models/", [("Models", "page")]), ("models/model-a/", [("Models", "true")]), ("forecasts/", [("Forecasts", "page")]),
     ("methodology/", [("Methodology", "page")]), ("about/", [("About", "page")]), ("404.html", []),
+    ("tr/archive/", [("Arşiv", "page")]), ("tr/topics/nato/", [("Konular", "true")]),
 ])
 def test_the_menu_marks_the_current_page(sites, path, marked):
     """A page inside a section, such as one topic, marks its section with "true" instead of "page"."""
-    menu = next(nav for nav in sites["live"].page(path).all("nav") if nav.attrs["aria-label"] == "Main")
+    menu = sites["live"].page(path).one("nav", cls="site-nav")
     assert [(link.text, link.attrs["aria-current"]) for link in menu.all("a", has="aria-current")] == marked
 
 
@@ -170,9 +177,10 @@ def test_dark_mode_is_ready_before_the_page_appears(site):
     problems = []
     for page in site.pages():
         first, switch = page.one("head").all("script")[0], page.one("button", has="data-theme-switch")
+        name = TURKISH["Dark mode"] if page.language == "tr" else "Dark mode"
         if "/static/js/theme.js?" not in first.attrs["src"] or {"defer", "async", "type"} & set(first.attrs):
             problems.append(f"{page.path}: theme.js must be the first script, and nothing may delay it")
-        if (switch.attrs["role"], switch.attrs["aria-label"]) != ("switch", "Dark mode") or "aria-checked" not in switch.attrs:
+        if (switch.attrs["role"], switch.attrs["aria-label"]) != ("switch", name) or "aria-checked" not in switch.attrs:
             problems.append(f"{page.path}: a screen reader cannot tell what the dark mode switch does")
         if "hidden" not in switch.attrs:
             problems.append(f"{page.path}: the switch shows up even if scripts are turned off, but then it does nothing")
@@ -189,7 +197,8 @@ def test_only_our_own_files_are_loaded(site):
             if element.tag in ("iframe", "object", "embed", "audio", "video", "img"):
                 problems.append(f"{page.path}: {element} is not used on this site")
             address = element.attrs.get("src") or (element.attrs.get("href") if element.tag == "link" else "") or ""
-            if address and element.attrs.get("rel") != "canonical" and not address.startswith(site.base_path + "/"):
+            only_named = element.attrs.get("rel") == "canonical" or "hreflang" in element.attrs  # nothing is loaded from there
+            if address and not only_named and not address.startswith(site.base_path + "/"):
                 problems.append(f"{page.path}: {element.tag} loads {address}")
     no_problems(problems)
 

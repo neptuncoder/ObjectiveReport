@@ -4,12 +4,12 @@
 <section class="page-head soon night" aria-labelledby="soon">
   {{ ui.backdrop() }}
   <div class="wrap">
-    <h2 id="soon" class="page-title">First issue coming soon</h2>
-    <p class="page-intro">The first analysis will appear on this page.</p>
+    <h2 id="soon" class="page-title">{{ _("First issue coming soon") }}</h2>
+    <p class="page-intro">{{ _("The first analysis will appear on this page.") }}</p>
   </div>
 </section>
 <div class="wrap page-body">
-  <p class="plain-text">Until then, you can read about <a href="{{ url('methodology/') }}">how we work</a> and <a href="{{ url('models/') }}">who writes for us</a>.</p>
+  <p class="plain-text">{% trans methodology=url('methodology/'), models=url('models/') %}Until then, you can read about <a href="{{ methodology }}">how we work</a> and <a href="{{ models }}">who writes for us</a>.{% endtrans %}</p>
 </div>
 {% else %}
 <article class="lead-story night">
@@ -17,30 +17,30 @@
 
   <div class="wrap lead-grid{% if latest.forecast %} with-dial{% endif %}">
     <div class="lead-text">
-      <p class="meta">{{ ui.sample_mark(latest) }}{{ ui.topic_links(latest) }}<time datetime="{{ latest.iso }}">{{ latest.date_long }}</time></p>
+      <p class="meta">{{ ui.marks(latest) }}{{ ui.topic_links(latest) }}<time datetime="{{ latest.iso }}">{{ latest.date_long }}</time></p>
       <h2{% if latest.headline|length > 75 %} class="long"{% endif %}><a href="{{ url(latest.path) }}">{{ latest.headline|typo }}</a></h2>
       {% if latest.is_full %}
       <div class="lead-judgment">
-        <h3>Key judgment</h3>
+        <h3>{{ _("Key judgment") }}</h3>
         <p>{{ latest.key_judgment|typo }}</p>
       </div>
       <div class="byline-row">
         {{ ui.byline(latest.lead) }}
-        <p class="meta"><span>{{ latest.minutes }} min read</span></p>
+        <p class="meta"><span>{% trans minutes=latest.minutes %}{{ minutes }} min read{% endtrans %}</span></p>
       </div>
-      <p class="read"><a class="button solid" href="{{ url(latest.path) }}">Read the full analysis{{ ui.arrow() }}</a></p>
+      <p class="read"><a class="button solid" href="{{ url(latest.path) }}">{{ _("Read the full analysis") }}{{ ui.arrow() }}</a></p>
       {% else %}
       <div class="lead-judgment">
-        <p>This issue is a brief: five news items with links to their sources, and no full analysis.</p>
+        <p>{% trans %}This issue is a brief: five news items with links to their sources, and no full analysis.{% endtrans %}</p>
       </div>
-      <p class="read"><a class="button solid" href="{{ url(latest.path) }}">Read the brief{{ ui.arrow() }}</a></p>
+      <p class="read"><a class="button solid" href="{{ url(latest.path) }}">{{ _("Read the brief") }}{{ ui.arrow() }}</a></p>
       {% endif %}
     </div>
     {% if latest.forecast %}
     <div class="lead-forecast">
       {{ ui.dial(latest.forecast.probability) }}
       <div>
-        <h3>The forecast</h3>
+        <h3>{{ _("The forecast") }}</h3>
         <p class="statement">{{ latest.forecast.statement|typo }}</p>
       </div>
     </div>
@@ -51,7 +51,7 @@
 <section class="part" aria-labelledby="global-brief">
   <div class="wrap part-grid">
     <div class="part-title">
-      <h2 id="global-brief">Today’s Global Brief</h2>
+      <h2 id="global-brief">{{ _("Today’s Global Brief") }}</h2>
       <p class="meta"><time datetime="{{ latest.iso }}">{{ latest.date_long }}</time></p>
     </div>
     <ol class="brief-list">
@@ -71,7 +71,7 @@
 {% if previous %}
 <section class="part" aria-labelledby="previous">
   <div class="wrap">
-    <div class="section-head"><h2 id="previous">Previous Issues</h2><a href="{{ url('archive/') }}">See the full archive</a></div>
+    <div class="section-head"><h2 id="previous">{{ _("Previous Issues") }}</h2><a href="{{ url('archive/') }}">{{ _("See the full archive") }}</a></div>
     <div class="cards">
       {% for issue in previous %}
       {{ ui.card(issue) }}
@@ -83,7 +83,7 @@
 
 <section class="part band" aria-labelledby="open-forecasts">
   <div class="wrap">
-    <div class="section-head"><h2 id="open-forecasts">Open Forecasts</h2><a href="{{ url('forecasts/') }}">See the full forecast record</a></div>
+    <div class="section-head"><h2 id="open-forecasts">{{ _("Open Forecasts") }}</h2><a href="{{ url('forecasts/') }}">{{ _("See the full forecast record") }}</a></div>
     {% if forecasts %}
     <ul class="forecast-list">
       {% for forecast in forecasts %}
@@ -92,14 +92,14 @@
         <div class="what">
           <p class="statement"><a href="{{ url(forecast.issue.path) }}#forecast">{{ forecast.statement|typo }}</a></p>
           {{ ui.byline(forecast.model, link=false) }}
-          <p class="due">{% if forecast.is_late %}Deadline passed{% else %}Deadline{% endif %} <strong><time datetime="{{ forecast.deadline_iso }}">{{ forecast.deadline_long }}</time></strong></p>
+          <p class="due">{{ _("Deadline passed") if forecast.is_late else _("Deadline") }} <strong><time datetime="{{ forecast.deadline_iso }}">{{ forecast.deadline_long }}</time></strong></p>
         </div>
       </li>
       {% endfor %}
     </ul>
-    {% if open_count > forecasts|length %}<p class="due more">Showing the {{ forecasts|length }} forecasts with the nearest deadlines, out of {{ open_count }} open forecasts.</p>{% endif %}
+    {% if open_count > forecasts|length %}<p class="due more">{% trans shown=forecasts|length, all=open_count %}Showing the {{ shown }} forecasts with the nearest deadlines, out of {{ all }} open forecasts.{% endtrans %}</p>{% endif %}
     {% else %}
-    <p class="empty">No forecasts are open right now.</p>
+    <p class="empty">{{ _("No forecasts are open right now.") }}</p>
     {% endif %}
   </div>
 </section>

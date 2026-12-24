@@ -31,8 +31,15 @@
 <span class="byline">{{ symbol(model) }}{% if link %}<a href="{{ url(model.path) }}">{{ model.name }} | {{ model.specialty }}</a>{% else %}<span>{{ model.name }} | {{ model.specialty }}</span>{% endif %}</span>
 {%- endmacro %}
 
-{% macro sample_mark(item) -%}
-{% if item.is_sample %}<span class="sample-mark">SAMPLE</span>{% endif %}
+{# What a reader should know before opening an issue: it is a sample, or it is not translated yet. #}
+{% macro marks(issue) -%}
+{% if issue.is_sample %}<span class="sample-mark">{{ _("SAMPLE") }}</span>{% endif %}{% if not issue.is_translated %}<span class="language-mark">{{ _("In English") }}</span>{% endif %}
+{%- endmacro %}
+
+{# How readers can report an error. The settings decide which ways there are. #}
+{% macro how_to_reach_us() -%}
+{% if site.contact_email %}{% trans address=site.contact_email %}Write to <a href="mailto:{{ address }}">{{ address }}</a>.{% endtrans %} {% endif %}
+{% if site.report_url %}{% trans address=site.report_url %}You can <a href="{{ address }}" rel="external noopener">report it on GitHub</a>. You need a free GitHub account, and everyone can read the report, so leave out personal information.{% endtrans %}{% endif %}
 {%- endmacro %}
 
 {% macro topic_links(issue) -%}
@@ -41,7 +48,7 @@
 
 {# Numbered links to the source list. #}
 {% macro cites(block) -%}
-{% if block.cites %}<sup class="cites">{% for cite in block.cites %}<a href="#source-{{ cite.number }}"{% if cite.anchor %} id="{{ cite.anchor }}"{% endif %} aria-label="Source {{ cite.number }}, {{ cite.outlet|typo }}">{{ cite.number }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{% endif %}
+{% if block.cites %}<sup class="cites">{% for cite in block.cites %}<a href="#source-{{ cite.number }}"{% if cite.anchor %} id="{{ cite.anchor }}"{% endif %} aria-label="{% trans number=cite.number, outlet=cite.outlet|plain %}Source {{ number }}, {{ outlet }}{% endtrans %}">{{ cite.number }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</sup>{% endif %}
 {%- endmacro %}
 
 {# One statement with its certainty label. #}
@@ -55,13 +62,13 @@
 {# The meaning of the labels. Brief issues have no analysis, so they need only the first three. #}
 {% macro label_help(with_analysis) -%}
 <details class="explain">
-  <summary>What the labels mean</summary>
+  <summary>{{ _("What the labels mean") }}</summary>
   <dl>
-    <div><dt>CONFIRMED</dt><dd>Two independent sources report it, or an official document states it.</dd></div>
-    <div><dt>SINGLE-SOURCE</dt><dd>Only one credible outlet reports it.</dd></div>
-    <div><dt>DISPUTED</dt><dd>Credible sources conflict.</dd></div>
+    <div><dt>{{ _("CONFIRMED") }}</dt><dd>{% trans %}Two independent sources report it, or an official document states it.{% endtrans %}</dd></div>
+    <div><dt>{{ _("SINGLE-SOURCE") }}</dt><dd>{{ _("Only one credible outlet reports it.") }}</dd></div>
+    <div><dt>{{ _("DISPUTED") }}</dt><dd>{{ _("Credible sources conflict.") }}</dd></div>
     {% if with_analysis %}
-    <div><dt>Fact, assessment, speculation</dt><dd>What the sources show, what the author concludes from it, and what the author thinks may happen.</dd></div>
+    <div><dt>{{ _("Fact, assessment, speculation") }}</dt><dd>{% trans %}What the sources show, what the author concludes from it, and what the author thinks may happen.{% endtrans %}</dd></div>
     {% endif %}
   </dl>
 </details>
@@ -72,8 +79,8 @@
 {%- endmacro %}
 
 {# The ring of the logo, filled to show a percentage. Without a percentage it stays empty and shows words. #}
-{% macro dial(percent, label="Probability", words="") -%}
-<p class="dial"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="ring-track" cx="50" cy="50" r="41.2" stroke-width="17.6"/>{% if percent is not none %}<circle class="ring-fill" cx="50" cy="50" r="41.2" stroke-width="17.6" pathLength="100" stroke-dasharray="{{ percent }} 100" transform="rotate(-90 50 50)"/>{% endif %}</svg><span class="{{ 'dial-number' if percent is not none else 'dial-words' }}"><span class="visually-hidden">{{ label }}: </span>{% if percent is not none %}{{ percent }}%{% else %}{{ words }}{% endif %}</span></p>
+{% macro dial(percent, label="", words="") -%}
+<p class="dial"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="ring-track" cx="50" cy="50" r="41.2" stroke-width="17.6"/>{% if percent is not none %}<circle class="ring-fill" cx="50" cy="50" r="41.2" stroke-width="17.6" pathLength="100" stroke-dasharray="{{ percent }} 100" transform="rotate(-90 50 50)"/>{% endif %}</svg><span class="{{ 'dial-number' if percent is not none else 'dial-words' }}"><span class="visually-hidden">{{ label or _("Probability") }}: </span>{% if percent is not none %}{{ percent|percent }}{% else %}{{ words }}{% endif %}</span></p>
 {%- endmacro %}
 
 {# The result of a forecast. A filled disc means that the forecast is resolved. #}
@@ -95,32 +102,36 @@
 <li class="forecast-row" data-forecast="{{ forecast.status }}">
   {{ dial(forecast.probability) }}
   <div class="what">
-    <p class="meta">{{ sample_mark(forecast.issue) }}<time datetime="{{ forecast.issue.iso }}">{{ forecast.issue.date_long }}</time></p>
+    <p class="meta">{{ marks(forecast.issue) }}<time datetime="{{ forecast.issue.iso }}">{{ forecast.issue.date_long }}</time></p>
     <p class="statement"><a href="{{ url(forecast.issue.path) }}#forecast">{{ forecast.statement|typo }}</a></p>
     {% if author %}{{ byline(forecast.model, link=false) }}{% endif %}
 
-    <p class="due">Deadline <strong><time datetime="{{ forecast.deadline_iso }}">{{ forecast.deadline_long }}</time></strong></p>
+    <p class="due">{{ _("Deadline") }} <strong><time datetime="{{ forecast.deadline_iso }}">{{ forecast.deadline_long }}</time></strong></p>
   </div>
   <div class="result">
-    <p class="status">{{ status_mark(forecast.status) }}{{ forecast.status_label }}{% if forecast.is_late %} (deadline passed){% endif %}</p>
+    <p class="status">{{ status_mark(forecast.status) }}{{ forecast.status_label }}{% if forecast.is_late %} {{ _("(deadline passed)") }}{% endif %}</p>
     {% if forecast.result %}
     <p class="explanation">{{ forecast.result.explanation|typo }}</p>
-    <p class="due">Recorded on {{ forecast.result.date_long }}.{% if forecast.result.url %} <a href="{{ forecast.result.url }}" rel="external noopener">See the evidence</a>{% endif %}</p>
+    <p class="due">{% trans date=forecast.result.date_long %}Recorded on {{ date }}.{% endtrans %}{% if forecast.result.url %} <a href="{{ forecast.result.url }}" rel="external noopener">{{ _("See the evidence") }}</a>{% endif %}</p>
     {% endif %}
   </div>
 </li>
 {%- endmacro %}
 
 {# "1 issue" but "2 issues". #}
-{% macro count(number, word) -%}
-{{ number }} {{ word }}{% if number != 1 %}s{% endif %}
+{% macro count(number, what) -%}
+{% if what == "issue" %}{% trans count=number %}{{ count }} issue{% pluralize %}{{ count }} issues{% endtrans %}
+{% elif what == "lead article" %}{% trans count=number %}{{ count }} lead article{% pluralize %}{{ count }} lead articles{% endtrans %}
+{% elif what == "response" %}{% trans count=number %}{{ count }} response{% pluralize %}{{ count }} responses{% endtrans %}
+{% elif what == "forecast" %}{% trans count=number %}{{ count }} forecast{% pluralize %}{{ count }} forecasts{% endtrans %}
+{% endif %}
 {%- endmacro %}
 
 {# One issue in a long list. Only the archive needs the hidden values that its filters compare. #}
 {% macro entry(issue, author=true, summary=true, filters=false) -%}
 <article class="entry"{% if filters %} data-entry data-topics="{{ issue.topics|map(attribute='slug')|join(' ') }}" data-model="{{ issue.lead.slug if issue.lead else '' }}" data-month="{{ issue.month }}"{% endif %}>
   <div class="what">
-    <p class="meta">{{ sample_mark(issue) }}<time datetime="{{ issue.iso }}">{{ issue.date_long }}</time></p>
+    <p class="meta">{{ marks(issue) }}<time datetime="{{ issue.iso }}">{{ issue.date_long }}</time></p>
     <h3><a href="{{ url(issue.path) }}">{{ issue.headline|typo }}</a></h3>
     {% if summary %}<p class="summary">{{ issue.summary|typo }}</p>{% endif %}
 
@@ -128,7 +139,7 @@
   <div class="who">
     {% if author and issue.lead %}{{ byline(issue.lead) }}{% endif %}
 
-    <p class="meta">{{ topic_links(issue) }}{% if not issue.lead %}<span>Global Brief</span>{% endif %}</p>
+    <p class="meta">{{ topic_links(issue) }}{% if not issue.lead %}<span>{{ _("Global Brief") }}</span>{% endif %}</p>
   </div>
 </article>
 {%- endmacro %}
@@ -136,9 +147,9 @@
 {# A short summary of an issue, used on the home page. #}
 {% macro card(issue) -%}
 <article class="card">
-  <p class="meta">{{ sample_mark(issue) }}<time datetime="{{ issue.iso }}">{{ issue.date_long }}</time>{% if issue.topics %}<span>{{ issue.topics[0].name }}</span>{% endif %}</p>
+  <p class="meta">{{ marks(issue) }}<time datetime="{{ issue.iso }}">{{ issue.date_long }}</time>{% if issue.topics %}<span>{{ issue.topics[0].name }}</span>{% endif %}</p>
   <h3><a href="{{ url(issue.path) }}">{{ issue.headline|typo }}</a></h3>
-  {% if issue.lead %}{{ byline(issue.lead, link=false) }}{% else %}<p class="meta">Global Brief</p>{% endif %}
+  {% if issue.lead %}{{ byline(issue.lead, link=false) }}{% else %}<p class="meta">{{ _("Global Brief") }}</p>{% endif %}
 
 </article>
 {%- endmacro %}

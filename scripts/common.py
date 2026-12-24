@@ -135,6 +135,8 @@ class Config:
     tagline: str
     base_url: str
     contact_email: str
+    tagline_tr: str = ""
+    report_url: str = ""
 
     @property
     def base_path(self) -> str:
@@ -157,9 +159,10 @@ def load_config(root: Path = ROOT) -> Config:
         raise FileProblem("config.yaml is empty or damaged.")
 
     values = {}
-    for name in ("site_name", "tagline", "base_url", "contact_email"):
+    optional = ("tagline_tr", "contact_email", "report_url")
+    for name in ("site_name", "tagline", "base_url", *optional):
         value = raw.get(name) or ""
-        if not isinstance(value, str) or not value.strip() and name != "contact_email":
+        if not isinstance(value, str) or not value.strip() and name not in optional:
             raise FileProblem(f'config.yaml needs a value for "{name}".')
         values[name] = value.strip()
 
@@ -177,6 +180,9 @@ def load_config(root: Path = ROOT) -> Config:
     # The contact email may stay empty. The site then shows no address.
     if values["contact_email"] and not re.fullmatch(r"[^@\s<>\"']+@[^@\s<>\"']+\.[^@\s<>\"']+", values["contact_email"]):
         raise FileProblem("The contact_email in config.yaml is not an email address.")
+    # So may the page where readers report an error.
+    if values["report_url"] and not re.fullmatch(r"https://[^\s\"'<>\\]+\.[^\s\"'<>\\]+", values["report_url"]):
+        raise FileProblem("The report_url in config.yaml must be a full web address that starts with https://")
     return Config(**values)
 
 
@@ -184,14 +190,17 @@ def load_config(root: Path = ROOT) -> Config:
 # Issues
 # --------------------------------------------------------------------------
 
-def issue_files(root: Path = ROOT, *, samples: bool = False) -> list[Path]:
+TURKISH_END = ".tr.json"  # the Turkish words of 2027-01-05.json are in 2027-01-05.tr.json
+
+
+def issue_files(root: Path = ROOT, *, samples: bool = False, end: str = ".json") -> list[Path]:
     """Every issue file, oldest first. Sample issues are kept fully separate."""
     folder = root / "content" / "samples" if samples else root / "content"
     if not folder.is_dir():
         return []
     return sorted(
         path for path in folder.iterdir()
-        if path.is_file() and path.suffix == ".json" and DATE_NAME.fullmatch(path.stem)
+        if path.is_file() and path.name.endswith(end) and DATE_NAME.fullmatch(path.name.removesuffix(end))
     )
 
 

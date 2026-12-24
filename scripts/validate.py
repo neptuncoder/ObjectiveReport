@@ -4,7 +4,7 @@
     python scripts/validate.py --skip-links    the same, without visiting any website
     python scripts/validate.py --all-links     test the links in every issue
 
-PROBLEMS stop publication. WARNINGS do not; they are for the human reviewer.
+PROBLEMS stop publication. WARNINGS do not; they point at places that need a second look.
 """
 
 from __future__ import annotations
@@ -28,9 +28,10 @@ from jsonschema import Draft202012Validator, FormatChecker, ValidationError, val
 
 import linkcheck
 from common import (
-    DATE_NAME, ROOT, SCHEMA_FILE, Config, FileProblem, cited_blocks, count_words, dict_items,
+    DATE_NAME, ROOT, SCHEMA_FILE, TURKISH_END, Config, FileProblem, cited_blocks, count_words, dict_items,
     issue_files, load_config, parse_date, parse_json, read_json, source_ids, today_utc,
 )
+from languages import ENGLISH, TURKISH, numbers_in, text_pairs, with_words, words_of
 from reading_copy import as_written, reading_copy
 
 OUTCOMES_FILE = "data/forecast_outcomes.json"
@@ -82,6 +83,8 @@ class Content:
     """Everything that was loaded, for later checks and for the site builder."""
     issues: dict[str, dict] = field(default_factory=dict)     # date -> issue
     samples: dict[str, dict] = field(default_factory=dict)
+    turkish: dict[str, dict] = field(default_factory=dict)    # date -> the Turkish words of that issue
+    sample_turkish: dict[str, dict] = field(default_factory=dict)
     models: list[dict] = field(default_factory=list)
     topics: list[dict] = field(default_factory=list)
     outcomes: list[dict] = field(default_factory=list)
@@ -89,6 +92,7 @@ class Content:
     sample_outcomes: list[dict] = field(default_factory=list)
     sample_corrections: list[dict] = field(default_factory=list)
     changed: list[str] = field(default_factory=list)          # dates of issues that are not published yet, or differ
+    changed_turkish: list[str] = field(default_factory=list)  # the same for the Turkish files
 
 
 def show(value: Any, limit: int = 70) -> str:
@@ -537,9 +541,8 @@ def length_reminders(issue: dict) -> list[str]:
     return found
 
 
-def _editorial_reminders(issue, file, report) -> None:
-    for message in length_reminders(issue):
-        report.warning(file, message)
+def _text_reminders(issue, file, report) -> None:
+    """Reminders for the texts themselves, in either language."""
     headline = issue.get("headline")
     if isinstance(headline, str) and len(headline) > 110:
         report.warning(file, f"The headline has {len(headline)} characters. Under 110 reads better.")
@@ -552,12 +555,93 @@ def _editorial_reminders(issue, file, report) -> None:
             if words >= 15:
                 report.warning(file, f"A direct quote has {words} words. The limit is under 15: {show(match.group(0))}.",
                                "Paraphrase it.")
+
+
+def _editorial_reminders(issue, file, report) -> None:
+    for message in length_reminders(issue):
+        report.warning(file, message)
+    _text_reminders(issue, file, report)
     made = parse_date(issue.get("date"))
     for number, source in dict_items(issue.get("sources")):
         published = parse_date(source.get("date"))
         if made and published and published > made + timedelta(days=1):
             report.warning(file, f"Source {number} ({show(source.get('id', ''))[1:-1]}) is dated {published}, which is after the issue date.",
                            "Check the date.")
+
+
+# --------------------------------------------------------------------------
+# The Turkish file of an issue: does it fit the English one?
+# --------------------------------------------------------------------------
+
+def check_turkish(words: Any, issue: dict, name: str, file: str, report: Report, *, sample: bool = False) -> bool:
+    """Compare a Turkish file with its English issue, which has no problems. Return True if they fit together."""
+    before = len(report.errors)
+    if not isinstance(words, dict):
+        report.error(file, "The file must hold the Turkish words inside braces { }.")
+        return False
+    if not check_format(words, f"turkish_{issue['type']}_issue", file, report):
+        return False
+    if words["date"] != name:
+        report.error(file, f"The file name says {name}, but the date inside says {words['date']}.", "Make them the same.")
+    _check_same_parts(words_of(issue), words, file, report)
+    if len(report.errors) > before:
+        return False
+    if not sample:
+        _text_reminders(words, file, report)
+        _translation_reminders(words_of(issue), words, file, report)
+    return True
+
+
+def _check_same_parts(english: Any, turkish: Any, file: str, report: Report, path: tuple = ()) -> None:
+    """Every English part needs its Turkish part, in the same place. The numbers in the table stay the same."""
+    where = place(path, None)
+    if isinstance(english, dict):
+        owner = _PART.get(path[0], where) if len(path) == 1 else where or "The file"
+        for name in dict.fromkeys([*english, *turkish]):
+            if name == "date":
+                continue
+            if name not in turkish:
+                report.error(file, f'{owner} has no "{name}", but the English file has one.', "Add its Turkish text.")
+            elif name not in english:
+                report.error(file, f'{owner} has a "{name}", but the English file has none.', "Delete it, or add it to the English file too.")
+            else:
+                _check_same_parts(english[name], turkish[name], file, report, (*path, name))
+    elif isinstance(english, list):
+        if len(turkish) != len(english):
+            count = f"{len(turkish)} {'entry' if len(turkish) == 1 else 'entries'}"
+            report.error(file, f"{where} has {count}, but the English file has {len(english)}.",
+                         "Each English entry needs one Turkish entry, in the same order.")
+            return
+        for number, item in enumerate(english):
+            _check_same_parts(item, turkish[number], file, report, (*path, number))
+    elif isinstance(english, str) != isinstance(turkish, str) or not isinstance(english, str) and turkish != english:
+        ours, theirs = (json.dumps(value, ensure_ascii=False) for value in (turkish, english))  # with quotation marks only for words
+        report.error(file, f"{where} is {ours}, but the English file has {theirs}.",
+                     "Translate words only. Copy a number or null exactly as it is, without quotation marks.")
+
+
+def _translation_reminders(english: dict, turkish: dict, file: str, report: Report) -> None:
+    """Point at places where the two versions may say different things."""
+    for path, text, translation in text_pairs(english, turkish):
+        where = place(path, None)
+        if translation.casefold() == text.casefold():
+            if count_words(text) >= 4:
+                report.warning(file, f"{where} is the same in both files: {show(translation)}.", "Write its Turkish text.")
+            continue
+        ours, theirs = numbers_in(text, ENGLISH), numbers_in(translation, TURKISH)
+        only_english = {number: ours[number] for number in ours if number not in theirs}
+        only_turkish = {number: theirs[number] for number in theirs if number not in ours}
+        one_sided = not only_english or not only_turkish
+        if one_sided and all(number <= 12 and number == int(number) for number in {**only_english, **only_turkish}):
+            pass  # a small number that is probably written as a word in the other language
+        else:
+            found = [f"{join_words(numbers.values())} only in {language}"
+                     for numbers, language in ((only_english, "English"), (only_turkish, "Turkish")) if numbers]
+            report.warning(file, f"{where} does not have the same numbers in both files: {join_words(found)}.",
+                           "Check the translation.")
+        if len(text) >= 80 and not 0.6 <= len(translation) / len(text) <= 1.7:
+            size = "shorter" if len(translation) < len(text) else "longer"
+            report.warning(file, f"{where} is much {size} than the English text.", "Nothing may be left out or added.")
 
 
 # --------------------------------------------------------------------------
@@ -580,19 +664,22 @@ def check_folder(root: Path, report: Report) -> None:
                     report.error(file, "This folder does not belong here.", "Issue files go directly in the content folder.")
             elif item.name in extra or item.name in (".DS_Store", "Thumbs.db", "desktop.ini"):
                 continue
-            elif item.suffix != ".json" or not DATE_NAME.fullmatch(item.stem):
+            elif not any(item.name.endswith(end) and DATE_NAME.fullmatch(item.name.removesuffix(end)) for end in (".json", TURKISH_END)):
                 report.error(file, "The file name is not correct, so this file would be ignored.",
-                             "Name it YYYY-MM-DD.json, such as 2027-01-05.json.")
+                             "Name it YYYY-MM-DD.json, such as 2027-01-05.json. Its Turkish file is 2027-01-05.tr.json.")
 
 
 def _load(root: Path, file: str, report: Report, *, required: bool = True) -> Any:
     if not required and not (root / file).exists():
         return []
     try:
-        return read_json(root / file)
+        data = read_json(root / file)
     except FileProblem as problem:
         report.error(file, str(problem))
         return None
+    if data is None:
+        report.error(file, 'The file holds only the word "null".', "Copy the whole text into it again.")
+    return data
 
 
 def _load_issues(root: Path, report: Report, *, samples: bool, today: date) -> tuple[dict[str, dict], set[str]]:
@@ -609,6 +696,51 @@ def _load_issues(root: Path, report: Report, *, samples: bool, today: date) -> t
         if isinstance(issue, dict):
             readable[path.stem] = issue
     return readable, names
+
+
+def _load_turkish(root: Path, report: Report, issues: dict[str, dict], names: set[str], *, samples: bool) -> tuple[dict[str, dict], set[str]]:
+    """Check every Turkish file. Return the good ones, plus the names of all files found."""
+    good: dict[str, dict] = {}
+    found: set[str] = set()
+    for path in issue_files(root, samples=samples, end=TURKISH_END):
+        file, name = path.relative_to(root).as_posix(), path.name.removesuffix(TURKISH_END)
+        found.add(name)
+        words = _load(root, file, report)
+        if name not in names:
+            report.error(file, f"There is no English file for this issue, {name}.json.",
+                         "Add the English file, or correct the date in the name of this one.")
+        elif words is not None and name in issues and not _has_problems(report, file.replace(TURKISH_END, ".json")):
+            if check_turkish(words, issues[name], name, file, report, sample=samples):
+                good[name] = words
+    return good, found
+
+
+def _has_problems(report: Report, file: str) -> bool:
+    return any(finding.file == file for finding in report.errors)
+
+
+def _untranslated(issues: Iterable[str], found: set[str], changes: dict[str, str] | None, report: Report) -> None:
+    """A new issue should come in both languages. Older ones may get their Turkish file later."""
+    waiting = []
+    for name in issues:
+        if name in found:
+            continue
+        if changes is not None and f"content/{name}.json" in changes:
+            report.warning(f"content/{name}.json", "This issue has no Turkish file. The Turkish pages will show its English text.",
+                           f"Add content/{name}{TURKISH_END}.")
+        else:
+            waiting.append(name)
+    if waiting:
+        report.note(f"Issues without a Turkish file: {', '.join(waiting)}.")
+
+
+def _missing_turkish(entries: list[dict], names: tuple[str, ...], owner: str, file: str, report: Report) -> None:
+    """Remind of the Turkish texts in the corrections log and in the forecast results."""
+    for entry in entries:
+        missing = [f'"{name}_tr"' for name in names if f"{name}_tr" not in entry]
+        if missing:
+            report.warning(file, f"The entry for {entry[owner]} has no {join_words(missing, 'or')}. The Turkish pages will show its English text.",
+                           "Add the Turkish text.")
 
 
 def forecast_table(issues: dict[str, dict]) -> dict[str, dict]:
@@ -844,6 +976,22 @@ def check_history(root: Path, base: str, changes: dict[str, str], content: Conte
         elif content.issues.get(name) != old and name not in logged:
             report.warning(file, "A published issue was changed, but no correction was logged.",
                            f"If this fixes an error, add an entry to {CORRECTIONS_FILE}.")
+        turkish = f"content/{name}{TURKISH_END}"
+        if name in content.turkish and turkish not in changes and list(_all_texts(content.issues.get(name))) != list(_all_texts(old)):
+            report.warning(file, "The English text of a published issue was changed, but its Turkish text was not.",
+                           f"If the meaning changed, correct {turkish} too.")
+
+    for file, status in changes.items():
+        path = Path(file)
+        if status == "A" or path.parent.as_posix() != "content" or not path.name.endswith(TURKISH_END):
+            continue
+        if status == "D":
+            report.warning(file, "The Turkish file of a published issue was deleted.", "The Turkish pages will show the English text.")
+            continue
+        old, new = _published(root, base, file), content.turkish.get(path.name.removesuffix(TURKISH_END))
+        if isinstance(old, dict) and new and new.get("forecast") != old.get("forecast"):
+            report.warning(file, f"The Turkish text of a published forecast was changed from {show(old.get('forecast'))} to {show(new.get('forecast'))}.",
+                           "Change it only to correct the translation. The meaning must stay the same.")
 
 
 # --------------------------------------------------------------------------
@@ -905,6 +1053,8 @@ def run(root: Path = ROOT, *, base: str | None = None, links: str = "changed", h
     check_folder(root, report)
     content.issues, names = _load_issues(root, report, samples=False, today=today)
     content.samples, sample_names = _load_issues(root, report, samples=True, today=today)
+    content.turkish, turkish_names = _load_turkish(root, report, content.issues, names, samples=False)
+    content.sample_turkish, _ = _load_turkish(root, report, content.samples, sample_names, samples=True)
     _check_forecast_ids(content.issues, "content", report)
     _check_forecast_ids(content.samples, "content/samples", report)
 
@@ -914,6 +1064,8 @@ def run(root: Path = ROOT, *, base: str | None = None, links: str = "changed", h
         _load(root, SAMPLE_OUTCOMES_FILE, report, required=False), content.samples, SAMPLE_OUTCOMES_FILE, report, today)
     content.sample_corrections = _check_corrections(
         _load(root, SAMPLE_CORRECTIONS_FILE, report, required=False), sample_names, content.samples, SAMPLE_CORRECTIONS_FILE, report)
+    _missing_turkish(content.outcomes, ("explanation",), "forecast_id", OUTCOMES_FILE, report)
+    _missing_turkish(content.corrections, ("what_was_wrong", "what_changed"), "issue", CORRECTIONS_FILE, report)
 
     _due_forecasts(content.issues, content.outcomes, report, today)
 
@@ -924,7 +1076,9 @@ def run(root: Path = ROOT, *, base: str | None = None, links: str = "changed", h
         if commit:
             changes = changed_files(root, commit)
             content.changed = [name for name in content.issues if f"content/{name}.json" in changes]
+            content.changed_turkish = [name for name in content.turkish if f"content/{name}{TURKISH_END}" in changes]
             check_history(root, commit, changes, content, report, unreadable=names - set(content.issues))
+    _untranslated(content.issues, turkish_names, changes, report)
 
     if links != "none":
         only = set(changes) if links == "changed" and changes is not None else None
@@ -1017,6 +1171,8 @@ def publish_to_github(report: Report, content: Content) -> None:
             if os.environ.get("GITHUB_EVENT_NAME") == "pull_request" and not report.errors:
                 for name in content.changed:
                     output.write(f"\n---\n\n{reading_copy(content.issues[name])}")
+                for name in content.changed_turkish:
+                    output.write(f"\n---\n\n{reading_copy(with_words(content.issues[name], content.turkish[name]))}")
 
 
 def safe_console() -> None:

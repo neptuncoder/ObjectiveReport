@@ -41,7 +41,7 @@
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.value === status));
     });
-    count.textContent = "Showing " + shown + " of " + rows.length + (rows.length === 1 ? " forecast" : " forecasts");
+    count.textContent = count.dataset.count.replace("[shown]", shown);
     nothing.hidden = shown !== 0;
   }
 
@@ -53,7 +53,7 @@
   });
 
   filter.setAttribute("role", "group");
-  filter.setAttribute("aria-label", "Filter by result");
+  filter.setAttribute("aria-label", filter.dataset.statusFilter);
 
   // Open a shared address such as ?status=incorrect with that filter already set.
   var start = new URLSearchParams(location.search).get("status") || "";

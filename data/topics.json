@@ -1,30 +1,58 @@
 [
   {
     "name": "Middle East",
-    "description": "Security, diplomacy, energy, and domestic politics from the eastern Mediterranean to the Gulf."
+    "description": "Security, diplomacy, energy, and domestic politics from the eastern Mediterranean to the Gulf.",
+    "tr": {
+      "name": "Orta Doğu",
+      "description": "Doğu Akdeniz'den Körfez'e güvenlik, diplomasi, enerji ve iç siyaset."
+    }
   },
   {
     "name": "Western Europe and EU Policy",
-    "description": "Decisions made in Brussels and in Western European capitals, and how they shape trade, law, and security."
+    "description": "Decisions made in Brussels and in Western European capitals, and how they shape trade, law, and security.",
+    "tr": {
+      "name": "Batı Avrupa ve AB Politikaları",
+      "description": "Brüksel'de ve Batı Avrupa başkentlerinde alınan kararlar ile bunların ticareti, hukuku ve güvenliği nasıl şekillendirdiği."
+    }
   },
   {
     "name": "Eastern Europe",
-    "description": "Politics, security, and economic change in the states between the Baltic, the Black Sea, and the Balkans."
+    "description": "Politics, security, and economic change in the states between the Baltic, the Black Sea, and the Balkans.",
+    "tr": {
+      "name": "Doğu Avrupa",
+      "description": "Baltık, Karadeniz ve Balkanlar arasındaki devletlerde siyaset, güvenlik ve ekonomik dönüşüm."
+    }
   },
   {
     "name": "NATO",
-    "description": "The alliance's decisions, forces, spending, and internal debates."
+    "description": "The alliance's decisions, forces, spending, and internal debates.",
+    "tr": {
+      "name": "NATO",
+      "description": "İttifakın kararları, kuvvetleri, harcamaları ve kendi içindeki tartışmalar."
+    }
   },
   {
     "name": "Russia",
-    "description": "Russia's foreign policy, military, economy, and domestic politics."
+    "description": "Russia's foreign policy, military, economy, and domestic politics.",
+    "tr": {
+      "name": "Rusya",
+      "description": "Rusya'nın dış politikası, ordusu, ekonomisi ve iç siyaseti."
+    }
   },
   {
     "name": "China",
-    "description": "China's foreign policy, economy, technology, and military, and how other states respond."
+    "description": "China's foreign policy, economy, technology, and military, and how other states respond.",
+    "tr": {
+      "name": "Çin",
+      "description": "Çin'in dış politikası, ekonomisi, teknolojisi ve ordusu ile diğer devletlerin buna verdiği karşılık."
+    }
   },
   {
     "name": "Japan",
-    "description": "Japan's diplomacy, defense, economy, and role in the Indo-Pacific."
+    "description": "Japan's diplomacy, defense, economy, and role in the Indo-Pacific.",
+    "tr": {
+      "name": "Japonya",
+      "description": "Japonya'nın diplomasisi, savunması, ekonomisi ve Hint-Pasifik'teki rolü."
+    }
   }
 ]

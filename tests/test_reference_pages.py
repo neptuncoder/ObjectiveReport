@@ -9,6 +9,7 @@ import pytest
 
 import build
 from conftest import BASE_URL, ROOT, brief_issue, full_issue
+from languages import load_words
 
 MODELS = json.loads((ROOT / "data/models.json").read_text(encoding="utf-8"))
 TOPICS = json.loads((ROOT / "data/topics.json").read_text(encoding="utf-8"))
@@ -213,8 +214,9 @@ def test_the_record_before_the_first_forecast(sites, project, brief):
     ("which material is excluded", "Think tank reports, commentary, podcasts, and social media posts"),
     ("how raw data is used", "We take the numbers, not the story told about them."),
     ("all analysis is AI-written", "AI models write every analysis on this site."),
-    ("a human reviews each issue", "A person reviews each issue before it is published."),
+    ("a program checks the form", "The program checks the form, not the truth."),
     ("the limits of the approach", "AI makes mistakes."),
+    ("no guarantee", "Nobody guarantees the content."),
 ])
 def test_the_methodology_covers_every_required_point(sites, point, sentence):
     assert sentence in sites["empty"].page("methodology/").one("main").text, point
@@ -233,9 +235,9 @@ def test_the_labels_mean_the_same_everywhere(sites):
 
 def test_about_says_who_writes_and_how_to_reach_us(sites):
     page = sites["empty"].page("about/")
-    assert "Five AI models write under code names" in page.text and "A person reviews each issue" in page.one("main").text
+    assert "Five AI models write under code names" in page.text and "it may contain errors" in page.one("main").text
     addresses = [link.attrs["href"] for link in page.one("main").all("a")]
-    assert "mailto:desk@example.com" in addresses and f"{BASE}/feed.xml" in addresses
+    assert {"mailto:desk@example.com", f"{BASE}/feed.xml", f"{BASE}/disclaimer/"} <= set(addresses)
 
 
 def test_without_an_address_nobody_is_asked_to_write(project):
@@ -243,9 +245,23 @@ def test_without_an_address_nobody_is_asked_to_write(project):
     settings.write_text(settings.read_text(encoding="utf-8").replace("desk@example.com", ""), encoding="utf-8")
     project.add(full_issue("2027-01-05"))
     site = project.build()
-    assert [path for path in site.paths() if re.search("mailto:|write to", site.file(path).read_text(encoding="utf-8"), re.IGNORECASE)] == []
+    asks = ["Write to", "please tell us", "Tell us", "report it on GitHub"]
+    asks += [re.split("[{<]", turkish)[0].strip() for text, turkish in load_words().items() if any(ask in text for ask in asks)]
+    assert [(path, ask) for path in site.paths() for ask in asks if ask and ask in site.page(path).text] == []
+    assert "mailto:" not in "".join(site.file(path).read_text(encoding="utf-8") for path in site.paths())
     assert site.page("about/").by_id("contact").text == "New Issues"
     assert site.page("corrections/").one("p", cls="page-intro").text.endswith("record the change here.")
+
+
+def test_readers_can_report_an_error_on_github_instead(project):
+    """The publisher does not have to show an email address."""
+    settings, page = project.root / "config.yaml", "https://github.com/someone/some-repo/issues/new"
+    settings.write_text(settings.read_text(encoding="utf-8").replace('contact_email: "desk@example.com"', f'report_url: "{page}"'), encoding="utf-8")
+    site = project.build()
+    for path in ("about/", "corrections/", "disclaimer/", "tr/about/", "tr/corrections/", "tr/disclaimer/"):
+        link = next(link for link in site.page(path).one("main").all("a") if link.attrs["href"] == page)
+        assert "GitHub" in link.text and "noopener" in link.attrs["rel"], path
+    assert "mailto:" not in "".join(site.file(path).read_text(encoding="utf-8") for path in site.paths())
 
 
 # --- Corrections ----------------------------------------------------------------------
@@ -278,8 +294,10 @@ def test_the_not_found_page_works_from_any_address(sites):
     page = sites["live"].page("404.html")
     assert page.one("h1").text == "Page Not Found"
     links = [link.attrs["href"] for link in page.one("main").all("a")]
-    assert links == [f"{BASE}/", f"{BASE}/archive/"]
+    assert links == [f"{BASE}/", f"{BASE}/archive/", f"{BASE}/tr/"]
+    assert page.one("main").one("p", has="lang").attrs["lang"] == "tr"  # one page for both languages
     assert BASE_URL + "/404.html" not in (sites["live"].folder / "sitemap.xml").read_text(encoding="utf-8")
+    assert not sites["live"].file("tr/404.html").exists()
 
 
 # --- Scripts and pages belong together ------------------------------------------------------
