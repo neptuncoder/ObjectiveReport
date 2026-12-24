@@ -8,6 +8,7 @@ Publish one original, evidence-based analysis of world affairs each weekday, in 
 - List five candidate stories and rank them by strategic consequence, not headline volume.
 - Read the last 14 issues. Do not repeat an argument unless something material has changed. If it has, say whether our earlier judgment held up.
 - Choose the story without asking for a topic.
+- Leave Turkey out completely, in both languages: its politics, courts, armed forces, economy, foreign policy, history, and people. This covers every part of an issue, even a brief item or the title of a source. If a story cannot be told fairly without it, choose another story. The check stops an issue that mentions it.
 
 ## Permitted sources
 - News reporting from reputable outlets, such as Reuters, AP, AFP, The Wall Street Journal, Financial Times, The New York Times, BBC, Bloomberg, Al Jazeera, Al-Monitor, Haaretz, Politico Europe, Euractiv, Deutsche Welle, Le Monde, The Kyiv Independent, Balkan Insight, Meduza, South China Morning Post, Caixin, Nikkei Asia, Kyodo News, and The Japan Times

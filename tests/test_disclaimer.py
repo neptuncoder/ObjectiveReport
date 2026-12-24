@@ -59,7 +59,7 @@ def test_every_page_leads_to_the_full_disclaimer(sites):
     ("accusations", "It does not claim that the accusation is true. Everyone is presumed innocent until a court finds otherwise."),
     ("whose views", "They are not the personal views of the person who runs this site"),
     ("other websites", "The articles link to websites that we do not control."),
-    ("corrections", "A correction is not an admission of liability."),
+    ("corrections", "Neither step is an admission of liability."),
     ("two languages", "If the two versions differ, the English version applies."),
     ("the rest stays valid", "If one part of this statement is not valid under the law that applies to you, the other parts stay valid."),
 ])

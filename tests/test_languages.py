@@ -14,7 +14,7 @@ import build
 import languages
 import validate
 from common import FileProblem, load_config
-from conftest import BASE_URL, IN_TURKISH, NOT_TRANSLATED, ROOT, TODAY, brief_issue, every_kind_of_issue, full_issue, turkish_words
+from conftest import BASE_URL, IN_TURKISH, NOT_TRANSLATED, ROOT, TODAY, brief_issue, every_kind_of_issue, full_issue, turkish_words, withdrawn
 from languages import ENGLISH, TURKISH
 
 BASE = "/some-repo"
@@ -27,7 +27,7 @@ def texts_of_the_site() -> set[str]:
     """Every English text in the templates, and every label that build.py puts into a page."""
     env = build.template_reader(ROOT / "templates")
     found = {*build.SOURCE_TYPES.values(), *build.ACCESS.values(), *build.CONFIDENCE.values(), *build.STATUS_LABELS.values(),
-             build.NO_VALUE, "CONFIRMED", "SINGLE-SOURCE", "DISPUTED", "Fact", "Assessment", "Speculation"}
+             build.NO_VALUE, build.NO_STATEMENT, "CONFIRMED", "SINGLE-SOURCE", "DISPUTED", "Fact", "Assessment", "Speculation"}
     for file in (ROOT / "templates").iterdir():
         for _, _, message in env.extract_translations(file.read_text(encoding="utf-8")):
             found.add(languages.plain_message(message if isinstance(message, str) else message[0]))
@@ -89,7 +89,8 @@ class Marked(dict):
 def marked(value, field: str = ""):
     """The same signs around every text of the content."""
     same = {"id", "source_ids", "date", "type", "url", "access", "verification", "kind", "primary_topic", "secondary_topics",
-            "lead_model", "model", "confidence", "deadline", "forecast_id", "outcome", "date_resolved", "source_url", "issue", "symbol"}
+            "lead_model", "model", "confidence", "deadline", "forecast_id", "outcome", "date_resolved", "source_url", "issue", "symbol",
+            "withdrawn_on"}
     if isinstance(value, dict):
         return {name: marked(item, name) for name, item in value.items()}
     if isinstance(value, list):
@@ -129,6 +130,11 @@ def test_no_text_was_forgotten_in_a_template(project, with_issues):
     if with_issues:
         every_kind_of_issue(project)
         project.add_sample(full_issue("2026-12-29"))
+        taken_down = withdrawn(full_issue("2026-12-28")), withdrawn(full_issue("2026-12-27"))
+        del taken_down[1]["forecast"]["statement"]
+        for issue in taken_down:
+            project.add(issue)
+            project.add_turkish(turkish_words(issue))
     project.build()
     _, content = validate.run(project.root, links="none", history=False, today=TODAY)
     names = [{**entry, "tr": marked(entry["tr"])} for entry in content.models], [{**entry, "tr": marked(entry["tr"])} for entry in content.topics]

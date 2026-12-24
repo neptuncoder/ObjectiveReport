@@ -79,7 +79,7 @@ def test_unknown_type_is_explained_once(project, full):
     full["type"] = "long"
     project.add(full)
     report = project.check()
-    assert len(report.errors) == 1 and 'must be "full" or "brief"' in errors(report)
+    assert len(report.errors) == 1 and 'must be "full", "brief", or "withdrawn"' in errors(report)
 
 
 @pytest.mark.parametrize("count", [4, 6])

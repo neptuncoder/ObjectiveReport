@@ -118,6 +118,12 @@ def words_of(issue: dict) -> dict:
     def texts(items: list[dict]) -> list[str]:
         return [item["text"] for item in items]
 
+    if issue["type"] == "withdrawn":
+        words = parts(issue, "date", "reason")
+        if "statement" in issue.get("forecast", {}):
+            words["forecast"] = issue["forecast"]["statement"]
+        return words
+
     words = {**parts(issue, "date", "headline"), "global_brief": texts(issue["global_brief"])}
     if issue["type"] != "full":
         return words
@@ -145,6 +151,12 @@ def with_words(issue: dict, words: dict) -> dict:
             item["text"] = text
 
     issue = copy.deepcopy(issue)
+    if issue["type"] == "withdrawn":
+        issue["reason"] = words["reason"]
+        if "forecast" in words:
+            issue["forecast"]["statement"] = words["forecast"]
+        return issue
+
     issue["headline"] = words["headline"]
     put(issue["global_brief"], words["global_brief"])
     if issue["type"] != "full":

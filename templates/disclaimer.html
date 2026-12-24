@@ -122,7 +122,7 @@
       {% if site.contact_email or site.report_url %}
       <p>{% trans %}If you believe that something here is wrong or violates your rights, please tell us first, and name the article and the sentence.{% endtrans %} {{ ui.how_to_reach_us() }}</p>
       {% endif %}
-      <p>{% trans log=url('corrections/') %}When we confirm an error, we correct the article and record the change in the <a href="{{ log }}">corrections log</a>. A correction is not an admission of liability.{% endtrans %}</p>
+      <p>{% trans log=url('corrections/') %}When we confirm an error, we correct the article or take it down, and we record it in the <a href="{{ log }}">corrections log</a>. Neither step is an admission of liability.{% endtrans %}</p>
     </div>
   </div>
 </section>

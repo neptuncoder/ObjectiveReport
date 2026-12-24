@@ -98,7 +98,7 @@
       {% endfor %}
     </ul>
     {% if open_count > forecasts|length %}<p class="due more">{% trans shown=forecasts|length, all=open_count %}Showing the {{ shown }} forecasts with the nearest deadlines, out of {{ all }} open forecasts.{% endtrans %}</p>{% endif %}
-    {% else %}
+    {% elif not open_count %}
     <p class="empty">{{ _("No forecasts are open right now.") }}</p>
     {% endif %}
   </div>

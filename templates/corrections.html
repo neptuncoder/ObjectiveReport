@@ -6,7 +6,7 @@
   {{ ui.backdrop() }}
   <div class="wrap">
     <h1 class="page-title">{{ _("Corrections") }}</h1>
-    <p class="page-intro">{% trans %}When we get something wrong, we fix the article and record the change here.{% endtrans %}</p>
+    <p class="page-intro">{% trans %}When we get something wrong, we fix the article or take it down, and we record it here.{% endtrans %}</p>
     {% if site.contact_email or site.report_url %}
     <p class="fine-print">{% trans %}Tell us if you find an error, or if an article affects your rights.{% endtrans %} {{ ui.how_to_reach_us() }}</p>
     {% endif %}
@@ -19,11 +19,19 @@
     <li>
       <p class="meta"><time datetime="{{ entry.date }}">{{ entry.date_long }}</time>{{ ui.marks(entry.article) }}</p>
       <div>
+        {% if entry.article.is_withdrawn %}
+        <h2><a href="{{ url(entry.article.path) }}">{% trans date=entry.article.date_long %}The article of {{ date }}{% endtrans %}</a></h2>
+        <dl>
+          <div><dt>{{ _("Reason") }}</dt><dd>{{ entry.article.reason|typo }}</dd></div>
+          <div><dt>{{ _("What changed") }}</dt><dd>{{ _("We took the article down.") }}</dd></div>
+        </dl>
+        {% else %}
         <h2><a href="{{ url(entry.article.path) }}">{{ entry.article.headline|typo }}</a></h2>
         <dl>
           <div><dt>{{ _("What was wrong") }}</dt><dd>{{ entry.what_was_wrong|typo }}</dd></div>
           <div><dt>{{ _("What changed") }}</dt><dd>{{ entry.what_changed|typo }}</dd></div>
         </dl>
+        {% endif %}
       </div>
     </li>
     {% endfor %}

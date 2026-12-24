@@ -132,7 +132,14 @@ IN_TURKISH = {
     "Trade could speed it up.": "Ticaret süreci hızlandırabilir.",
     "The authors disagree about the schedule.": "Yazarlar takvim konusunda ayrılıyor.",
     "The canal will open after June 30, 2027.": "Kanal 30 Haziran 2027'den sonra açılacak.",
+    "A reader disputed a figure.": "Bir okur bir rakama itiraz etti.",
 }
+
+
+def withdrawn(issue: dict, **fields) -> dict:
+    """The same issue after its article was taken down."""
+    kept = {name: copy.deepcopy(issue[name]) for name in ("date", "lead_model", "forecast") if name in issue}
+    return {**kept, "type": "withdrawn", "withdrawn_on": "2027-01-10", "reason": "A reader disputed a figure.", **fields}
 
 
 def turkish_words(issue: dict) -> dict:

@@ -137,6 +137,12 @@ class Config:
     contact_email: str
     tagline_tr: str = ""
     report_url: str = ""
+    off_limits: str = ""
+
+    @property
+    def off_limits_words(self) -> tuple[str, ...]:
+        """The words that no article may contain, such as the name of a country that the site leaves out."""
+        return tuple(word.strip() for word in self.off_limits.split(",") if word.strip())
 
     @property
     def base_path(self) -> str:
@@ -159,7 +165,7 @@ def load_config(root: Path = ROOT) -> Config:
         raise FileProblem("config.yaml is empty or damaged.")
 
     values = {}
-    optional = ("tagline_tr", "contact_email", "report_url")
+    optional = ("tagline_tr", "contact_email", "report_url", "off_limits")
     for name in ("site_name", "tagline", "base_url", *optional):
         value = raw.get(name) or ""
         if not isinstance(value, str) or not value.strip() and name not in optional:

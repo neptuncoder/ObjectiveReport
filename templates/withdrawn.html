@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Withdrawn Article") }} | {{ site.site_name }}{% endblock %}
+{% block description %}{% trans date=issue.date_long %}The article of {{ date }} is no longer available.{% endtrans %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<div class="page-head night">
+  {{ ui.backdrop() }}
+  <div class="wrap">
+    <p class="meta">{{ ui.marks(issue) }}<time datetime="{{ issue.iso }}">{{ issue.date_long }}</time></p>
+    <h1 class="page-title">{{ _("Withdrawn Article") }}</h1>
+    <p class="page-intro">{% trans date=issue.withdrawn_long %}We took this article down on {{ date }}.{% endtrans %}</p>
+    <p class="choices"><a class="button solid" href="{{ url('archive/') }}">{{ _("See the full archive") }}{{ ui.arrow() }}</a></p>
+  </div>
+</div>
+
+<section class="part band" aria-labelledby="reason">
+  <div class="wrap part-grid">
+    <h2 id="reason">{{ _("Reason") }}</h2>
+    <p class="big-text">{{ issue.reason|typo }}</p>
+  </div>
+</section>
+{% if issue.forecast %}
+
+<section class="part" aria-labelledby="forecast">
+  <div class="wrap">
+    <div class="section-head"><h2 id="forecast">{{ _("Forecast") }}</h2><a href="{{ url('forecasts/') }}">{{ _("See the full forecast record") }}</a></div>
+    <p class="plain-text">{% trans %}The forecast stays in our record, because published forecasts are permanent.{% endtrans %}</p>
+    <ul class="forecast-rows">
+      {{ ui.forecast_row(issue.forecast) }}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{{ ui.short_disclaimer() }}
+{% endblock %}

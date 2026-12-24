@@ -97,6 +97,12 @@ def test_an_issue_goes_online_only_after_the_publisher_approves_it():
     assert "contents: write" not in workflows and "/merge" not in workflows  # GitHub never merges by itself
 
 
+def test_the_publisher_gets_a_risk_list_with_every_issue():
+    report = DUET.split("## 8. Report")[1].split("\n## ")[0]
+    assert "short risk list" in report and "Never call an issue safe or legally checked" in report
+    assert "short list of sentences that somebody might complain about" in README
+
+
 def test_no_text_claims_that_a_person_checks_the_issues():
     """Nobody promises that. The site and its guides may not say it, in either language."""
     places = [place for place in (ROOT / "templates").iterdir()] + [*ROOT.glob("*.md"), ROOT / "data/tr.json"]

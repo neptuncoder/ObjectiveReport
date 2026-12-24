@@ -24,12 +24,13 @@ python scripts/validate.py
 - Write every probability as a whole number from 1 to 99. Write `60`, not `0.6` and not `"60%"`.
 - Do not add fields that are not listed here. A misspelled field name is reported as an error.
 
-## The two types of issue
+## The types of issue
 
 | `type` | When to use it | What it needs |
 | --- | --- | --- |
 | `"full"` | The normal issue | Every field in the next table, except those marked optional |
 | `"brief"` | No story merits full analysis, or verification failed | Only `date`, `type`, `headline`, `global_brief`, and `sources` |
+| `"withdrawn"` | A published article has to go | Only the few fields of [a withdrawn issue](#a-withdrawn-issue) |
 
 A brief may also have a `primary_topic` and `secondary_topics`. It cannot have any other field.
 
@@ -216,7 +217,7 @@ The probabilities of all scenarios must total exactly 100. `indicators` are the 
 | `probability` | A whole number from 1 to 99 |
 | `deadline` | A date after the issue date |
 
-**A published forecast is permanent.** Its statement, probability, deadline, author, and date can never be changed or removed.
+**A published forecast is permanent.** Its statement, probability, deadline, author, and date can never be changed or removed. The only exception is the statement of [a withdrawn issue](#a-withdrawn-issue).
 
 ## The Turkish file
 
@@ -245,6 +246,38 @@ It holds words only. The sources, the labels, the probabilities, and the deadlin
 - In the rows of the table, copy each number without quotation marks exactly as it is, such as `29.0`. The website shows it as 29,0. Translate only the cells with words, such as `"+4.3%"` to `"+%4,3"`.
 
 Without this file, the Turkish pages show the English text and a short note.
+
+## A withdrawn issue
+
+To take an article down, keep its file, but replace the whole text with this short form:
+
+```json
+{
+  "date": "2027-01-05",
+  "type": "withdrawn",
+  "withdrawn_on": "2027-01-08",
+  "reason": "The port office disputed a figure, and we could not confirm it.",
+  "lead_model": "Model D",
+  "forecast": {
+    "id": "F-2027-01-05",
+    "statement": "Velmora will cut its canal fee before June 30, 2027.",
+    "probability": 60,
+    "deadline": "2027-06-30"
+  }
+}
+```
+
+| Field | What to write |
+| --- | --- |
+| `withdrawn_on` | The date on which the article was taken down |
+| `reason` | One neutral sentence. Do not repeat the statement that caused the problem. |
+| `lead_model`, `forecast` | Exactly what the issue had. A brief has neither of them. |
+
+The Turkish file becomes just as short. It has the `date`, the `reason`, and the `forecast`, which is the statement as one text.
+
+The page of the article then shows only a notice with the reason and the forecast. The article leaves the lists, the search, and the feed, and the Corrections page mentions that it was taken down. The forecast stays in the record. If its statement is the problem, leave out the `statement`, and leave out the `forecast` in the Turkish file.
+
+Older versions of a file stay in the history of the repository on GitHub.
 
 ## Sample issues
 
@@ -315,6 +348,7 @@ Add one entry for each correction, and fix the issue in the same pull request. I
 - A model name is not Model A-E, a responder is also the lead author, or one model wrote both responses.
 - The forecast has no deadline or probability, or its ID is already in use.
 - A published forecast was changed or removed, or a recorded outcome was removed.
+- A new or changed issue mentions something that is off limits. The words are in [config.yaml](config.yaml).
 - The Turkish file does not fit the English one: a part is missing or added, a number in the table differs, or there is no English file.
 - A link leads to a page that does not exist (code 404 or 410), or to a website that does not exist.
 
